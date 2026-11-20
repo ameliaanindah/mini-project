@@ -1,0 +1,100 @@
+<?php
+
+namespace App\Controllers\Master;
+
+use App\Controllers\BaseController;
+use App\Models\CategoryModel;
+
+class Categories extends BaseController
+{
+    private CategoryModel $m;
+
+    public function __construct()
+    {
+        $this->m = new CategoryModel();
+    }
+
+    public function index()
+    {
+        $rows = $this->m->orderBy('name')->findAll();
+        foreach ($rows as &$r) {
+            $r['is_active'] = in_array($r['is_active'], [true, 't', 'true', 1, '1'], true);
+        }
+
+        return view('master/categories', [
+            'title' => 'Kategori',
+            'rows'  => $rows,
+            'newId' => session()->getFlashdata('new_id'),
+        ]);
+    }
+
+    public function store()
+    {
+        $data = $this->clean();
+        if ($err = $this->check($data, null)) {
+            return redirect()->to('master/categories')->withInput()->with('error', $err);
+        }
+
+        $id = $this->m->insert($data);
+
+        return redirect()->to('master/categories')
+            ->with('success', 'Kategori "' . $data['name'] . '" ditambahkan')
+            ->with('new_id', $id);
+    }
+
+    public function update($id)
+    {
+        if (! $this->m->find($id)) {
+            return redirect()->to('master/categories')->with('error', 'Data tidak ditemukan');
+        }
+
+        $data = $this->clean();
+        if ($err = $this->check($data, (int) $id)) {
+            return redirect()->to('master/categories')->withInput()->with('error', $err);
+        }
+
+        $data['updated_at'] = date('c');
+        $this->m->update($id, $data);
+
+        return redirect()->to('master/categories')
+            ->with('success', 'Kategori diperbarui')
+            ->with('new_id', $id);
+    }
+
+    public function toggle($id)
+    {
+        \Config\Database::connect()->query(
+            'UPDATE categories SET is_active = NOT is_active, updated_at = now() WHERE id = ?',
+            [$id]
+        );
+
+        return redirect()->to('master/categories')->with('success', 'Status kategori diubah')->with('new_id', $id);
+    }
+
+    private function clean(): array
+    {
+        $in = $this->request->getPost(['name', 'description']);
+
+        return [
+            'name'        => trim((string) $in['name']),
+            'description' => trim((string) $in['description']) ?: null,
+        ];
+    }
+
+    private function check(array $data, ?int $ignoreId): ?string
+    {
+        if (! $this->validateData($data, [
+            'name'        => 'required|max_length[100]',
+            'description' => 'permit_empty|max_length[255]',
+        ])) {
+            return implode(' ', $this->validator->getErrors());
+        }
+
+        $dup = \Config\Database::connect()->query(
+            'SELECT 1 FROM categories WHERE lower(name) = lower(?) AND id <> ?',
+            [$data['name'], $ignoreId ?? 0]
+        )->getRow();
+
+        return $dup ? 'Nama kategori sudah ada' : null;
+    }
+}
