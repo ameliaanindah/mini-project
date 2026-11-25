@@ -1,0 +1,451 @@
+<?php
+
+namespace App\Controllers\Purchasing;
+
+use App\Controllers\BaseController;
+use App\Libraries\DocumentNumber;
+use App\Models\ProductModel;
+use App\Models\PurchaseOrderItemModel;
+use App\Models\PurchaseOrderModel;
+use App\Models\SupplierModel;
+use CodeIgniter\Exceptions\PageNotFoundException;
+
+class PurchaseOrders extends BaseController
+{
+    protected $helpers = ['form', 'erp'];
+
+    private const STATUSES = ['Draft', 'Pending', 'Approved', 'Partially Received', 'Received', 'Cancelled', 'Rejected'];
+    private const PER_PAGE = 10;
+
+    private PurchaseOrderModel $pos;
+    private PurchaseOrderItemModel $items;
+
+    public function __construct()
+    {
+        $this->pos   = new PurchaseOrderModel();
+        $this->items = new PurchaseOrderItemModel();
+    }
+
+    public function index()
+    {
+        $status = (string) $this->request->getGet('status');
+        $status = in_array($status, self::STATUSES, true) ? $status : '';
+        $search = trim((string) $this->request->getGet('q'));
+        $page   = max(1, (int) $this->request->getGet('page'));
+
+        $all   = $this->pos->listWithSummary($status ?: null, $search ?: null);
+        $total = count($all);
+        $pages = max(1, (int) ceil($total / self::PER_PAGE));
+        $page  = min($page, $pages);
+
+        return view('purchasing/orders/index', [
+            'title'    => 'Purchase Order',
+            'rows'     => array_slice($all, ($page - 1) * self::PER_PAGE, self::PER_PAGE),
+            'total'    => $total,
+            'page'     => $page,
+            'pages'    => $pages,
+            'status'   => $status,
+            'search'   => $search,
+            'statuses' => self::STATUSES,
+        ]);
+    }
+
+    public function approval()
+    {
+        $all   = $this->pos->listWithSummary('Pending', null); 
+        return view('purchasing/orders/approval', [
+            'title'    => 'Persetujuan Purchase Order',
+            'rows'     => $all,
+        ]);
+    }
+
+    public function show(int $id)
+    {
+        $po = $this->pos->findDetail($id);
+        if (! $po) throw PageNotFoundException::forPageNotFound();
+
+        $role   = session('role') ?? '';
+        $status = $po['status'];
+
+        $isManager = in_array($role, ['Manajer', 'Admin'], true);
+        $isStaff   = in_array($role, ['Staf Pembelian', 'Admin'], true);
+
+        return view('purchasing/orders/show', [
+            'title'      => 'Detail ' . $po['po_number'],
+            'po'         => $po,
+            'canEdit'    => $status === 'Draft' && $isStaff,
+            'canSubmit'  => $status === 'Draft' && $isStaff,
+            'canApprove' => $status === 'Pending' && $isManager, 
+            'canReject'  => $status === 'Pending' && $isManager, 
+            'canCancel'  => in_array($status, ['Draft', 'Pending'], true) && $isStaff,
+        ]);
+    }
+
+    public function create()
+    {
+        return $this->renderForm(null);
+    }
+
+    public function store()
+    {
+        $result = $this->validateInput();
+        if (isset($result['errors'])) {
+            return redirect()->to('/purchasing/orders/new')->withInput()->with('errors', $result['errors']);
+        }
+
+        $db = db_connect();
+        $db->transStart();
+
+        $number = DocumentNumber::next('purchase_orders', 'po_number', 'PO');
+        $poId   = $this->pos->insert($result['header'] + [
+            'po_number'  => $number,
+            'status'     => 'Draft',
+            'created_by' => session('user_id'),
+        ]);
+        $this->insertItems((int) $poId, $result['items']);
+
+        $db->transComplete();
+
+        if (! $db->transStatus()) {
+            return redirect()->to('/purchasing/orders/new')->withInput()
+                ->with('error', 'PO gagal disimpan. Silakan coba lagi.');
+        }
+
+        return redirect()->to('/purchasing/orders/' . $poId)
+            ->with('success', "PO {$number} berhasil dibuat dengan status Draft.");
+    }
+
+    public function edit(int $id)
+    {
+        $po = $this->pos->findDetail($id);
+        if (! $po) throw PageNotFoundException::forPageNotFound();
+        if ($po['status'] !== 'Draft') {
+            return redirect()->to('/purchasing/orders/' . $id)
+                ->with('error', 'Hanya PO berstatus Draft yang dapat diubah.');
+        }
+
+        return $this->renderForm($po);
+    }
+
+    public function update(int $id)
+    {
+        $po = $this->pos->find($id);
+        if (! $po) throw PageNotFoundException::forPageNotFound();
+        if ($po['status'] !== 'Draft') {
+            return redirect()->to('/purchasing/orders/' . $id)
+                ->with('error', 'Hanya PO berstatus Draft yang dapat diubah.');
+        }
+
+        $result = $this->validateInput();
+        if (isset($result['errors'])) {
+            return redirect()->to("/purchasing/orders/{$id}/edit")->withInput()->with('errors', $result['errors']);
+        }
+
+        $db = db_connect();
+        $db->transStart();
+
+        $this->pos->update($id, $result['header'] + ['updated_at' => date('c')]);
+        $this->items->where('purchase_order_id', $id)->delete();
+        $this->insertItems($id, $result['items']);
+
+        $db->transComplete();
+
+        if (! $db->transStatus()) {
+            return redirect()->to("/purchasing/orders/{$id}/edit")->withInput()
+                ->with('error', 'Perubahan PO gagal disimpan. Silakan coba lagi.');
+        }
+
+        return redirect()->to('/purchasing/orders/' . $id)
+            ->with('success', "PO {$po['po_number']} berhasil diperbarui.");
+    }
+
+    public function submit(int $id)
+    {
+        $po = $this->pos->find($id);
+        if (! $po) throw PageNotFoundException::forPageNotFound();
+
+        $db = db_connect();
+        $db->table('purchase_orders')
+            ->where('id', $id)
+            ->where('status', 'Draft')
+            ->update([
+                'status'     => 'Pending',
+                'updated_at' => date('c'),
+            ]);
+
+        if ($db->affectedRows() === 0) {
+            return redirect()->back()->with('error', 'Gagal mengajukan. PO ini bukan berstatus Draft.');
+        }
+
+        return redirect()->back()->with('success', "PO {$po['po_number']} berhasil diajukan ke Manajer.");
+    }
+
+    public function approve(int $id)
+    {
+        $po = $this->pos->find($id);
+        if (! $po) throw PageNotFoundException::forPageNotFound();
+
+        $db = db_connect();
+        $db->table('purchase_orders')
+            ->where('id', $id)
+            ->where('status', 'Pending')
+            ->update([
+                'status'      => 'Approved',
+                'approved_by' => session('user_id'),
+                'approved_at' => date('c'),
+                'updated_at'  => date('c'),
+            ]);
+
+        if ($db->affectedRows() === 0) {
+            return redirect()->back()->with('error', 'Gagal menyetujui. Pastikan status PO saat ini adalah Pending.');
+        }
+
+        return redirect()->back()->with('success', "PO {$po['po_number']} telah disetujui.");
+    }
+
+    public function reject(int $id)
+    {
+        $po = $this->pos->find($id);
+        if (! $po) throw PageNotFoundException::forPageNotFound();
+
+        $rules = ['cancel_reason' => 'required|min_length[5]|max_length[500]'];
+        if (! $this->validate($rules)) {
+            return redirect()->back()->withInput()->with('error', implode(' ', $this->validator->getErrors()));
+        }
+
+        $db = db_connect();
+        $db->table('purchase_orders')
+            ->where('id', $id)
+            ->where('status', 'Pending')
+            ->update([
+                'status'        => 'Rejected',
+                'cancel_reason' => trim((string) $this->request->getPost('cancel_reason')),
+                'updated_at'    => date('c'),
+            ]);
+
+        if ($db->affectedRows() === 0) {
+            return redirect()->back()->with('error', 'Gagal menolak. Pastikan status PO saat ini adalah Pending.');
+        }
+
+        return redirect()->back()->with('success', "PO {$po['po_number']} telah ditolak.");
+    }
+
+    public function cancel(int $id)
+    {
+        $po = $this->pos->find($id);
+        if (! $po) throw PageNotFoundException::forPageNotFound();
+
+        $rules = [
+            'cancel_reason' => [
+                'label'  => 'Alasan pembatalan',
+                'rules'  => 'required|min_length[5]|max_length[500]',
+                'errors' => [
+                    'required'   => 'Alasan pembatalan wajib diisi.',
+                    'min_length' => 'Alasan pembatalan minimal 5 karakter.',
+                    'max_length' => 'Alasan pembatalan maksimal 500 karakter.',
+                ],
+            ],
+        ];
+        if (! $this->validate($rules)) {
+            return redirect()->to('/purchasing/orders/' . $id)
+                ->with('error', implode(' ', $this->validator->getErrors()));
+        }
+
+        $db = db_connect();
+        $db->table('purchase_orders')
+            ->where('id', $id)
+            ->whereIn('status', ['Draft', 'Pending'])
+            ->update([
+                'status'        => 'Cancelled',
+                'cancel_reason' => trim((string) $this->request->getPost('cancel_reason')),
+                'updated_at'    => date('c'),
+            ]);
+
+        if ($db->affectedRows() === 0) {
+            return redirect()->to('/purchasing/orders/' . $id)
+                ->with('error', 'PO tidak dapat dibatalkan pada status ' . $po['status'] . '.');
+        }
+
+        return redirect()->to('/purchasing/orders/' . $id)
+            ->with('success', "PO {$po['po_number']} telah dibatalkan.");
+    }
+
+    private function renderForm(?array $po)
+    {
+        $products = (new ProductModel())
+            ->select('id, code, name, unit, purchase_price, max_stock, min_stock, stock')
+            ->where('is_active', true)
+            ->orderBy('code')
+            ->findAll();
+
+        $suppliers = (new SupplierModel())
+            ->select('id, name')
+            ->where('is_active', true)
+            ->orderBy('name')
+            ->findAll();
+
+        return view('purchasing/orders/form', [
+            'title'     => $po ? 'Ubah ' . $po['po_number'] : 'Buat Purchase Order',
+            'po'        => $po,
+            'products'  => $products,
+            'suppliers' => $suppliers,
+            'rows'      => $this->formRows($po),
+        ]);
+    }
+
+    private function formRows(?array $po): array
+    {
+        $pids = $this->request->getOldInput('product_id');
+        if (is_array($pids)) {
+            $qtys   = (array) $this->request->getOldInput('quantity');
+            $prices = (array) $this->request->getOldInput('unit_price');
+            $notes  = (array) $this->request->getOldInput('item_notes');
+            $rows   = [];
+            foreach ($pids as $i => $pid) {
+                $rows[] = [
+                    'product_id' => $pid,
+                    'quantity'   => $qtys[$i] ?? 1,
+                    'unit_price' => $prices[$i] ?? '',
+                    'item_notes' => $notes[$i] ?? '',
+                ];
+            }
+            return $rows ?: [['product_id' => '', 'quantity' => 1, 'unit_price' => '', 'item_notes' => '']];
+        }
+
+        if ($po && ! empty($po['items'])) {
+            return array_map(static fn ($it) => [
+                'product_id' => $it['product_id'],
+                'quantity'   => $it['quantity'],
+                'unit_price' => $it['unit_price'],
+                'item_notes' => $it['notes'] ?? '',
+            ], $po['items']);
+        }
+
+        return [['product_id' => '', 'quantity' => 1, 'unit_price' => '', 'item_notes' => '']];
+    }
+
+    private function validateInput(): array
+    {
+        $rules = [
+            'supplier_id' => [
+                'label'  => 'Supplier',
+                'rules'  => 'required|is_natural_no_zero',
+                'errors' => ['required' => 'Supplier wajib dipilih.', 'is_natural_no_zero' => 'Supplier tidak valid.'],
+            ],
+            'order_date' => [
+                'label'  => 'Tanggal PO',
+                'rules'  => 'required|valid_date[Y-m-d]',
+                'errors' => ['required' => 'Tanggal PO wajib diisi.', 'valid_date' => 'Format tanggal PO tidak valid.'],
+            ],
+            'notes' => [
+                'label'  => 'Catatan',
+                'rules'  => 'permit_empty|max_length[500]',
+                'errors' => ['max_length' => 'Catatan maksimal 500 karakter.'],
+            ],
+        ];
+
+        if (! $this->validate($rules)) {
+            return ['errors' => array_values($this->validator->getErrors())];
+        }
+
+        $errors = [];
+        $supplierId = (int) $this->request->getPost('supplier_id');
+        $supplier   = (new SupplierModel())->where('id', $supplierId)->where('is_active', true)->first();
+        if (! $supplier) {
+            $errors[] = 'Supplier tidak ditemukan atau sudah nonaktif.';
+        }
+
+        $activeIds = array_map('intval', array_column(
+            (new ProductModel())->select('id')->where('is_active', true)->findAll(),
+            'id'
+        ));
+
+        $pids   = (array) $this->request->getPost('product_id');
+        $qtys   = (array) $this->request->getPost('quantity');
+        $prices = (array) $this->request->getPost('unit_price');
+        $notes  = (array) $this->request->getPost('item_notes');
+
+        $items = [];
+        $no    = 0;
+
+        foreach ($pids as $i => $rawPid) {
+            $pid   = (int) $rawPid;
+            $qty   = trim((string) ($qtys[$i] ?? ''));
+            $price = trim((string) ($prices[$i] ?? ''));
+            $note  = trim((string) ($notes[$i] ?? ''));
+
+            if ($pid === 0 && $price === '') {
+                continue;
+            }
+            $no++;
+
+            if ($pid === 0) {
+                $errors[] = "Item {$no}: produk belum dipilih.";
+                continue;
+            }
+            if (! in_array($pid, $activeIds, true)) {
+                $errors[] = "Item {$no}: produk tidak ditemukan atau sudah nonaktif.";
+                continue;
+            }
+
+            $product = (new ProductModel())->find($pid);
+            $maxStock = (int) ($product['max_stock'] ?? 0);
+
+            if ($maxStock > 0 && (int) $qty > $maxStock) {
+                $errors[] = "Item {$no}: kuantitas ({$qty}) melebihi batas maksimum stok ({$maxStock}).";
+                continue;
+            }
+
+            if (! ctype_digit($qty) || (int) $qty < 1) {
+                $errors[] = "Item {$no}: kuantitas harus bilangan bulat lebih dari 0.";
+                continue;
+            }
+            if (! is_numeric($price) || (float) $price < 0) {
+                $errors[] = "Item {$no}: harga harus berupa angka dan tidak boleh negatif.";
+                continue;
+            }
+
+            // ✅ OTOMATIS EKSTRAK VARIAN DARI NAMA PRODUK
+            // Contoh: "Hydrating Toner (Wardah)" -> "Wardah"
+            $extractedVariant = '';
+            if (preg_match('/\((.*?)\)/', $product['name'] ?? '', $matches)) {
+                $extractedVariant = trim($matches[1]);
+            }
+
+            $items[] = [
+                'product_id' => $pid,
+                'quantity'   => (int) $qty,
+                'unit_price' => round((float) $price, 2),
+                'notes'      => !empty($note) ? $note : ($extractedVariant ?: null),
+            ];
+        }
+
+        if (! $items && ! $errors) {
+            $errors[] = 'Minimal satu item produk harus diisi.';
+        }
+
+        if ($errors) {
+            return ['errors' => $errors];
+        }
+
+        return [
+            'header' => [
+                'supplier_id' => $supplierId,
+                'order_date'  => $this->request->getPost('order_date'),
+                'notes'       => trim((string) $this->request->getPost('notes')) ?: null,
+            ],
+            'items' => $items,
+        ];
+    }
+
+    private function insertItems(int $poId, array $items): void
+    {
+        $this->items->insertBatch(array_map(static fn ($it) => [
+            'purchase_order_id' => $poId,
+            'product_id'        => $it['product_id'],
+            'quantity'          => $it['quantity'],
+            'unit_price'        => $it['unit_price'],
+            'notes'             => $it['notes'],
+        ], $items));
+    }
+}

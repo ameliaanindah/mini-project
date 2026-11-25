@@ -46,6 +46,18 @@ abstract class PartyController extends BaseController
         return redirect()->to("master/{$this->path}")
             ->with('success', "{$this->label} \"{$data['name']}\" berhasil disimpan")
             ->with('new_id', $id);
+
+        $validation = \Config\Services::validation();
+
+        $validation->setRules([
+            'name'  => 'required|min_length[3]',
+            'phone' => 'required|numeric|min_length[10]|max_length[15]',  // Validasi No HP
+            'email' => 'permit_empty|valid_email',
+        ]);
+
+        if (!$validation->withRequest($this->request)->run()) {
+            return redirect()->back()->withInput()->with('error', 'Periksa kembali inputan Anda. Pastikan No HP hanya angka.');
+        }
     }
 
     public function update($id)
@@ -65,7 +77,19 @@ abstract class PartyController extends BaseController
         return redirect()->to("master/{$this->path}")
             ->with('success', "{$this->label} berhasil disimpan")
             ->with('new_id', $id);
+
+    $validation = \Config\Services::validation();
+            $validation->setRules([
+    'name'  => 'required|min_length[3]',
+    'phone' => 'required|numeric|min_length[10]|max_length[20]', // Validasi No HP
+    'email' => 'permit_empty|valid_email',
+]);
+
+if (!$validation->withRequest($this->request)->run()) {
+    return redirect()->back()->withInput()->with('error', 'Periksa kembali inputan Anda. Pastikan No HP hanya angka.');
+}
     }
+    
 
     public function toggle($id)
     {

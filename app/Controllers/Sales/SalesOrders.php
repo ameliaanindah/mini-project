@@ -1,0 +1,463 @@
+<?php
+
+namespace App\Controllers\Sales;
+
+use App\Controllers\BaseController;
+use App\Models\SalesOrderModel;
+use App\Models\CustomerModel;
+use App\Libraries\DocumentNumber;
+use App\Libraries\StockReservation;
+use CodeIgniter\Exceptions\PageNotFoundException;
+
+class SalesOrders extends BaseController
+{
+    protected $helpers = ['form', 'erp'];
+    private SalesOrderModel $sos;
+
+    public function __construct()
+    {
+        $this->sos = new SalesOrderModel();
+    }
+
+    public function index()
+    {
+        $search      = trim((string) $this->request->getGet('q'));
+        $productId   = $this->request->getGet('product_id');
+        $warehouseId = $this->request->getGet('warehouse_id');
+
+        $rows = $this->sos->listWithSummary($search ?: null);
+
+        $db = db_connect();
+
+        $products = $db->table('products')
+            ->select('id AS product_id, code, name')
+            ->orderBy('name', 'ASC')
+            ->get()->getResultArray();
+
+        $warehouses = $db->table('warehouses')
+            ->select('id, name')
+            ->orderBy('name', 'ASC')
+            ->get()->getResultArray();
+
+        return view('sales/orders/index', [
+            'title'       => 'Sales Order',
+            'rows'        => $rows,
+            'search'      => $search,
+            'products'    => $products,
+            'warehouses'  => $warehouses,
+            'productId'   => $productId,
+            'warehouseId' => $warehouseId,
+        ]);
+    }
+
+    public function create()
+    {
+        return $this->renderForm(null);
+    }
+
+    public function store()
+    {
+        $result = $this->validateInput();
+        if (isset($result['errors'])) {
+            return redirect()->to('/sales/orders/new')->withInput()->with('errors', $result['errors']);
+        }
+
+        $db = db_connect();
+        $db->transException(true);
+        $db->transBegin();
+
+        try {
+            // Kunci baris produk agar dua transaksi tidak mengambil stok yang sama
+            $ids = array_unique(array_column($result['items'], 'product_id'));
+            sort($ids);
+            $db->query('SELECT id FROM products WHERE id IN (' . implode(',', $ids) . ') ORDER BY id FOR UPDATE');
+
+            $number = DocumentNumber::next('sales_orders', 'so_number', 'SO');
+            $soId = (int) $this->sos->insert($result['header'] + [
+                'so_number'  => $number,
+                'status'     => 'Open',
+                'created_by' => session('user_id'),
+            ]);
+
+            if (! $soId) {
+                throw new \RuntimeException('Header SO gagal disimpan.');
+            }
+
+            $this->insertItems($soId, $result['items']);
+
+            // Potong stok dari gudang terbanyak, varian sama, tidak sampai minus
+            foreach ($result['items'] as $it) {
+                StockReservation::reserve(
+                    $soId,
+                    $it['product_id'],
+                    $it['variant'],
+                    $it['quantity'],
+                    'Pemesanan ' . $number
+                );
+            }
+
+            $db->transCommit();
+        } catch (\Throwable $e) {
+            $db->transRollback();
+            log_message('error', 'Gagal membuat SO: {msg}', ['msg' => $e->getMessage()]);
+
+            return redirect()->to('/sales/orders/new')->withInput()
+                ->with('error', 'SO gagal disimpan: ' . $e->getMessage());
+        }
+
+        return redirect()->to('/sales/orders/' . $soId)
+            ->with('success', "SO {$number} berhasil dibuat dengan status Open.");
+    }
+
+    public function show($id)
+    {
+        $db = db_connect();
+        $id = (int) $id;
+
+        $so = $db->query("
+            SELECT so.*,
+                   c.name AS customer_name,
+                   u.full_name AS created_by_name
+            FROM sales_orders so
+            LEFT JOIN customers c ON c.id = so.customer_id
+            LEFT JOIN users u ON u.id = so.created_by
+            WHERE so.id = ?
+        ", [$id])->getRowArray();
+
+        if (! $so) {
+            throw PageNotFoundException::forPageNotFound("SO ID $id tidak ada di database.");
+        }
+
+        $so['items'] = $db->query("
+            SELECT soi.*,
+                   p.code AS product_code,
+                   p.name AS product_name,
+                   p.unit AS unit,
+                   w.name AS warehouse_name
+            FROM sales_order_items soi
+            JOIN products p ON p.id = soi.product_id
+            LEFT JOIN warehouses w ON w.id = soi.warehouse_id
+            WHERE soi.sales_order_id = ?
+            ORDER BY soi.id
+        ", [$id])->getResultArray();
+
+        foreach ($so['items'] as &$it) {
+            $it['warehouse_name'] = $it['warehouse_name'] ?? '-';
+        }
+        unset($it);
+
+        // Alert stok hanya relevan selama SO masih Open
+        $shortages = [];
+
+        if ($so['status'] === 'Open' && $so['items']) {
+            $reservedLeft = [];
+            $freeLeft     = [];
+
+            foreach ($so['items'] as &$it) {
+                $pid     = (int) $it['product_id'];
+                $variant = (string) ($it['variant'] ?? '');
+                $key     = $pid . '|' . $variant;
+                $qty     = (int) $it['quantity'];
+
+                $reservedLeft[$key] ??= StockReservation::reserved($id, $pid, $variant);
+                $freeLeft[$key]     ??= max(0, StockReservation::stock($pid, $variant));
+
+                // Yang sudah dipotong untuk SO ini, ditambah stok bebas
+                $fromReserved = min($qty, $reservedLeft[$key]);
+                $fromFree     = min($qty - $fromReserved, $freeLeft[$key]);
+                $reservedLeft[$key] -= $fromReserved;
+                $freeLeft[$key]     -= $fromFree;
+                $allocated = $fromReserved + $fromFree;
+
+                // Stok dalam perjalanan: PO yang belum diterima penuh
+                $incoming = (int) $db->query("
+                    SELECT COALESCE(SUM(GREATEST(poi.quantity - COALESCE(poi.received_quantity, 0), 0)), 0) AS incoming
+                    FROM purchase_order_items poi
+                    JOIN purchase_orders po ON po.id = poi.purchase_order_id
+                    WHERE poi.product_id = ?
+                      AND COALESCE(TRIM(poi.notes), '') = ?
+                      AND po.status IN ('Approved', 'Partially Received')
+                ", [$pid, $variant])->getRowArray()['incoming'];
+
+                $it['stock_now']       = $allocated;
+                $it['incoming_stock']  = $incoming;
+                $it['total_available'] = $allocated + $incoming;
+
+                $shortage = $qty - $allocated - $incoming;
+
+                if ($shortage > 0) {
+                    $shortages[] = [
+                        'product_name'   => $it['product_name'] . ($variant !== '' ? " ({$variant})" : ''),
+                        'quantity'       => $qty,
+                        'stock_now'      => $allocated,
+                        'incoming_stock' => $incoming,
+                        'shortage'       => $shortage,
+                    ];
+                }
+            }
+            unset($it);
+        }
+
+        $so['shortages'] = $shortages;
+
+        if (! empty($so['cancelled_by'])) {
+            $cu = $db->query('SELECT full_name FROM users WHERE id = ?', [(int) $so['cancelled_by']])->getRowArray();
+            $so['cancelled_by_name'] = $cu['full_name'] ?? '-';
+        }
+
+        return view('sales/orders/show', [
+            'title' => 'Detail ' . $so['so_number'],
+            'so'    => $so,
+        ]);
+    }
+
+    public function cancel(int $id)
+    {
+        $reason = trim((string) $this->request->getPost('cancel_reason'));
+
+        if (mb_strlen($reason) < 5 || mb_strlen($reason) > 255) {
+            return redirect()->to('/sales/orders')
+                ->with('error', 'Alasan pembatalan wajib diisi, 5 sampai 255 karakter.');
+        }
+
+        $db = db_connect();
+        $db->transException(true);
+        $db->transBegin();
+
+        try {
+            // Kunci baris SO agar tidak bentrok dengan proses Delivery
+            $so = $db->query(
+                'SELECT id, so_number, status FROM sales_orders WHERE id = ? FOR UPDATE',
+                [$id]
+            )->getRowArray();
+
+            if (! $so) {
+                $db->transRollback();
+                return redirect()->to('/sales/orders')->with('error', 'Sales Order tidak ditemukan.');
+            }
+
+            if ($so['status'] !== 'Open') {
+                $db->transRollback();
+                return redirect()->to('/sales/orders')->with(
+                    'error',
+                    "SO {$so['so_number']} berstatus {$so['status']} dan tidak dapat dibatalkan. Hanya SO berstatus Open yang bisa dibatalkan."
+                );
+            }
+
+            $hasDelivery = $db->table('deliveries')
+                ->where('sales_order_id', $id)
+                ->countAllResults() > 0;
+
+            if ($hasDelivery) {
+                $db->transRollback();
+                return redirect()->to('/sales/orders')->with(
+                    'error',
+                    "SO {$so['so_number']} sudah memiliki Delivery dan tidak dapat dibatalkan."
+                );
+            }
+
+            $this->sos->update($id, [
+                'status'        => 'Cancelled',
+                'cancel_reason' => $reason,
+                'cancelled_at'  => date('c'),
+                'cancelled_by'  => session('user_id'),
+            ]);
+
+            // Kembalikan stok yang dipotong saat SO dibuat
+            StockReservation::release($id, 'Pembatalan ' . $so['so_number']);
+
+            $db->transCommit();
+        } catch (\Throwable $e) {
+            $db->transRollback();
+            log_message('error', 'Gagal membatalkan SO {id}: {msg}', ['id' => $id, 'msg' => $e->getMessage()]);
+
+            return redirect()->to('/sales/orders')
+                ->with('error', 'Terjadi kesalahan saat membatalkan SO. Silakan coba lagi.');
+        }
+
+        return redirect()->to('/sales/orders')
+            ->with('success', "SO {$so['so_number']} berhasil dibatalkan.");
+    }
+
+    // ------------------------------------------------------------------
+    // Helper stok: satu pilihan = produk + varian
+    // ------------------------------------------------------------------
+
+    private static function stockKey(int $productId, string $variant): string
+    {
+        return $productId . '|' . rawurlencode($variant);
+    }
+
+    /** Stok total per produk dan varian. Rincian per gudang hanya info. */
+    private function stockOptions(): array
+    {
+        $rows = db_connect()->query("
+            WITH per_wh AS (
+                SELECT product_id, COALESCE(variant, '') AS variant, warehouse_id,
+                       SUM(quantity_change) AS qty
+                FROM stock_movements
+                GROUP BY 1, 2, 3
+            )
+            SELECT s.product_id, s.variant, p.code, p.name, p.unit, p.selling_price,
+                   SUM(s.qty) AS stock,
+                   STRING_AGG(w.name || ': ' || s.qty, ', ' ORDER BY w.name) AS warehouse_name
+            FROM per_wh s
+            JOIN products p ON p.id = s.product_id
+            LEFT JOIN warehouses w ON w.id = s.warehouse_id
+            WHERE p.is_active = TRUE
+            GROUP BY s.product_id, s.variant, p.code, p.name, p.unit, p.selling_price
+            ORDER BY p.code, s.variant
+        ")->getResultArray();
+
+        foreach ($rows as &$r) {
+            $r['stock']        = max(0, (int) $r['stock']);
+            $r['warehouse_id'] = 0;
+            $r['key']          = self::stockKey((int) $r['product_id'], (string) $r['variant']);
+        }
+        unset($r);
+
+        return $rows;
+    }
+
+    private function renderForm(?array $so)
+    {
+        $customers = (new CustomerModel())
+            ->select('id, name')
+            ->where('is_active', true)
+            ->orderBy('name')
+            ->findAll();
+
+        return view('sales/orders/form', [
+            'title'     => $so ? 'Ubah ' . $so['so_number'] : 'Buat Sales Order',
+            'so'        => $so,
+            'options'   => $this->stockOptions(),
+            'customers' => $customers,
+            'rows'      => $this->formRows($so),
+        ]);
+    }
+
+    private function formRows(?array $so): array
+    {
+        $empty = [['stock_key' => '', 'quantity' => 1, 'unit_price' => '']];
+
+        $keys = $this->request->getOldInput('stock_key');
+        if (is_array($keys)) {
+            $qtys   = (array) $this->request->getOldInput('quantity');
+            $prices = (array) $this->request->getOldInput('unit_price');
+            $rows   = [];
+            foreach ($keys as $i => $key) {
+                $rows[] = [
+                    'stock_key'  => $key,
+                    'quantity'   => $qtys[$i] ?? 1,
+                    'unit_price' => $prices[$i] ?? '',
+                ];
+            }
+            return $rows ?: $empty;
+        }
+
+        if ($so && ! empty($so['items'])) {
+            return array_map(static fn ($it) => [
+                'stock_key'  => self::stockKey((int) $it['product_id'], (string) ($it['variant'] ?? '')),
+                'quantity'   => $it['quantity'],
+                'unit_price' => $it['unit_price'],
+            ], $so['items']);
+        }
+
+        return $empty;
+    }
+
+    private function validateInput(): array
+    {
+        $rules = [
+            'customer_id' => [
+                'label'  => 'Customer',
+                'rules'  => 'required|is_natural_no_zero',
+                'errors' => ['required' => 'Customer wajib dipilih.'],
+            ],
+            'order_date' => [
+                'label'  => 'Tanggal SO',
+                'rules'  => 'required|valid_date[Y-m-d]',
+                'errors' => ['required' => 'Tanggal SO wajib diisi.'],
+            ],
+        ];
+
+        if (! $this->validate($rules)) {
+            return ['errors' => array_values($this->validator->getErrors())];
+        }
+
+        $errors = [];
+        $keys   = (array) $this->request->getPost('stock_key');
+        $qtys   = (array) $this->request->getPost('quantity');
+        $prices = (array) $this->request->getPost('unit_price');
+
+        $optMap = [];
+        foreach ($this->stockOptions() as $o) {
+            $optMap[$o['key']] = $o;
+        }
+
+        $items = [];
+        $no    = 0;
+
+        foreach ($keys as $i => $rawKey) {
+            $key   = trim((string) $rawKey);
+            $qty   = trim((string) ($qtys[$i] ?? ''));
+            $price = trim((string) ($prices[$i] ?? ''));
+
+            if ($key === '' && $price === '') continue;
+            $no++;
+
+            if ($key === '') { $errors[] = "Item {$no}: produk belum dipilih."; continue; }
+            if (! ctype_digit($qty) || (int) $qty < 1) { $errors[] = "Item {$no}: kuantitas minimal 1."; continue; }
+            if (! is_numeric($price) || (float) $price < 0) { $errors[] = "Item {$no}: harga tidak valid."; continue; }
+
+            if (! isset($optMap[$key])) {
+                $errors[] = "Item {$no}: pilihan produk tidak valid.";
+                continue;
+            }
+
+            if (isset($items[$key])) {
+                $errors[] = "Item {$no}: produk dan varian yang sama sudah dipilih. Gabungkan kuantitasnya.";
+                continue;
+            }
+
+            $opt = $optMap[$key];
+
+            $items[$key] = [
+                'product_id'   => (int) $opt['product_id'],
+                'warehouse_id' => null,
+                'variant'      => (string) $opt['variant'],
+                'quantity'     => (int) $qty,
+                'unit_price'   => round((float) $price, 2),
+            ];
+        }
+
+        if (! $items && ! $errors) $errors[] = 'Minimal satu item produk harus diisi.';
+        if ($errors) return ['errors' => $errors];
+
+        return [
+            'header' => [
+                'customer_id' => (int) $this->request->getPost('customer_id'),
+                'order_date'  => $this->request->getPost('order_date'),
+                'notes'       => trim((string) $this->request->getPost('notes')) ?: null,
+            ],
+            'items' => array_values($items),
+        ];
+    }
+
+    private function insertItems(int $soId, array $items): void
+    {
+        // Lewat query builder supaya kolom warehouse_id dan variant tidak terbuang
+        $now = date('c');
+
+        db_connect()->table('sales_order_items')->insertBatch(array_map(static fn ($it) => [
+            'sales_order_id' => $soId,
+            'product_id'     => $it['product_id'],
+            'warehouse_id'   => $it['warehouse_id'],
+            'variant'        => $it['variant'],
+            'quantity'       => $it['quantity'],
+            'unit_price'     => $it['unit_price'],
+            'created_at'     => $now,
+            'updated_at'     => $now,
+        ], $items));
+    }
+}
