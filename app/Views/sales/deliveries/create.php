@@ -32,6 +32,11 @@
       <?= csrf_field() ?>
       <input type="hidden" name="sales_order_id" value="<?= (int) $so['id'] ?>">
 
+           <?php
+        $today   = (new DateTime('now', new DateTimeZone('Asia/Jakarta')))->format('Y-m-d');
+        $tglForm = old('delivery_date', $today);
+        $hariIni = $tglForm === $today;
+      ?>
       <div class="row g-3 mb-3">
         <div class="col-md-4">
           <label for="warehouse_id" class="form-label">Gudang Asal <span class="text-danger">*</span></label>
@@ -47,14 +52,39 @@
         <div class="col-md-3">
           <label for="delivery_date" class="form-label">Tanggal Delivery <span class="text-danger">*</span></label>
           <input type="date" name="delivery_date" id="delivery_date" class="form-control"
-                 value="<?= esc(old('delivery_date', date('Y-m-d'))) ?>" required>
+                 value="<?= esc($tglForm) ?>" required>
         </div>
-        <div class="col-md-5">
+        <div class="col-md-2 <?= $hariIni ? 'd-none' : '' ?>" id="wrapJam">
+          <label for="delivery_time" class="form-label">Jam Kirim <span class="text-danger">*</span></label>
+          <input type="time" name="delivery_time" id="delivery_time" class="form-control"
+                 value="<?= esc(old('delivery_time', '')) ?>" <?= $hariIni ? 'disabled' : 'required' ?>>
+        </div>
+        <div class="col-md-3">
           <label for="notes" class="form-label">Catatan</label>
           <input type="text" name="notes" id="notes" class="form-control"
                  value="<?= esc(old('notes', '')) ?>" placeholder="Opsional">
         </div>
       </div>
+
+      <script>
+      (function () {
+        var tgl  = document.getElementById('delivery_date');
+        var wrap = document.getElementById('wrapJam');
+        var jam  = document.getElementById('delivery_time');
+
+        function aturJam() {
+          var hariIni = tgl.value === '<?= $today ?>';
+          wrap.classList.toggle('d-none', hariIni);
+          jam.disabled = hariIni;
+          jam.required = !hariIni;
+          if (hariIni) jam.value = '';
+        }
+
+        tgl.addEventListener('input', aturJam);
+        tgl.addEventListener('change', aturJam);
+        aturJam();
+      })();
+      </script>
 
       <div class="table-responsive mb-3">
         <table class="table align-middle mb-0">

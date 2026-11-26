@@ -1,0 +1,1274 @@
+DEBUG - 2026-11-26 07:37:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:37:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:37:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:37:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:37:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:37:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:37:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:37:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:38:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:38:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:38:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:38:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:38:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:38:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:38:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:38:21 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:38:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:38:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:38:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:38:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:38:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:38:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:38:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-26 07:38:51 --> ErrorException: Undefined array key "so_number"
+[Method: GET, Route: purchasing/orders]
+in APPPATH\Views\partials\stock_shortage_alert.php on line 15.
+ 1 APPPATH\Views\partials\stock_shortage_alert.php(15): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "so_number"', 'C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\partials\\stock_shortage_alert.php', 15)
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\partials\\stock_shortage_alert.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('partials/stock_shortage_alert', [], true)
+ 5 APPPATH\Views\purchasing\orders\index.php(4): view('partials/stock_shortage_alert', [...])
+ 6 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\purchasing\\orders\\index.php')
+ 7 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 8 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('purchasing/orders/index', [], true)
+ 9 APPPATH\Controllers\Purchasing\PurchaseOrders.php(41): view('purchasing/orders/index', [...])
+10 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Purchasing\PurchaseOrders->index()
+11 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Purchasing\PurchaseOrders))
+12 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+13 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+14 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+15 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+16 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-26 07:41:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-26 07:41:27 --> ErrorException: Undefined array key "so_number"
+[Method: GET, Route: purchasing/orders]
+in APPPATH\Views\partials\stock_shortage_alert.php on line 15.
+ 1 APPPATH\Views\partials\stock_shortage_alert.php(15): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "so_number"', 'C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\partials\\stock_shortage_alert.php', 15)
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\partials\\stock_shortage_alert.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('partials/stock_shortage_alert', [], true)
+ 5 APPPATH\Views\purchasing\orders\index.php(4): view('partials/stock_shortage_alert', [...])
+ 6 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\purchasing\\orders\\index.php')
+ 7 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 8 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('purchasing/orders/index', [], true)
+ 9 APPPATH\Controllers\Purchasing\PurchaseOrders.php(41): view('purchasing/orders/index', [...])
+10 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Purchasing\PurchaseOrders->index()
+11 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Purchasing\PurchaseOrders))
+12 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+13 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+14 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+15 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+16 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-26 07:41:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:41:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-26 07:41:33 --> ErrorException: Undefined array key "so_number"
+[Method: GET, Route: purchasing/orders]
+in APPPATH\Views\partials\stock_shortage_alert.php on line 15.
+ 1 APPPATH\Views\partials\stock_shortage_alert.php(15): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "so_number"', 'C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\partials\\stock_shortage_alert.php', 15)
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\partials\\stock_shortage_alert.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('partials/stock_shortage_alert', [], true)
+ 5 APPPATH\Views\purchasing\orders\index.php(4): view('partials/stock_shortage_alert', [...])
+ 6 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\purchasing\\orders\\index.php')
+ 7 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 8 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('purchasing/orders/index', [], true)
+ 9 APPPATH\Controllers\Purchasing\PurchaseOrders.php(41): view('purchasing/orders/index', [...])
+10 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Purchasing\PurchaseOrders->index()
+11 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Purchasing\PurchaseOrders))
+12 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+13 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+14 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+15 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+16 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-26 07:42:45 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-26 07:42:45 --> ErrorException: Undefined array key "so_number"
+[Method: GET, Route: purchasing/orders]
+in APPPATH\Views\partials\stock_shortage_alert.php on line 15.
+ 1 APPPATH\Views\partials\stock_shortage_alert.php(15): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "so_number"', 'C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\partials\\stock_shortage_alert.php', 15)
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\partials\\stock_shortage_alert.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('partials/stock_shortage_alert', [], true)
+ 5 APPPATH\Views\purchasing\orders\index.php(4): view('partials/stock_shortage_alert', [...])
+ 6 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\purchasing\\orders\\index.php')
+ 7 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 8 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('purchasing/orders/index', [], true)
+ 9 APPPATH\Controllers\Purchasing\PurchaseOrders.php(41): view('purchasing/orders/index', [...])
+10 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Purchasing\PurchaseOrders->index()
+11 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Purchasing\PurchaseOrders))
+12 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+13 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+14 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+15 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+16 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-26 07:44:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-26 07:44:33 --> ErrorException: Undefined array key "so_number"
+[Method: GET, Route: purchasing/orders]
+in APPPATH\Views\partials\stock_shortage_alert.php on line 15.
+ 1 APPPATH\Views\partials\stock_shortage_alert.php(15): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "so_number"', 'C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\partials\\stock_shortage_alert.php', 15)
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\partials\\stock_shortage_alert.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('partials/stock_shortage_alert', [], true)
+ 5 APPPATH\Views\purchasing\orders\index.php(4): view('partials/stock_shortage_alert', [...])
+ 6 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\purchasing\\orders\\index.php')
+ 7 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 8 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('purchasing/orders/index', [], true)
+ 9 APPPATH\Controllers\Purchasing\PurchaseOrders.php(41): view('purchasing/orders/index', [...])
+10 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Purchasing\PurchaseOrders->index()
+11 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Purchasing\PurchaseOrders))
+12 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+13 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+14 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+15 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+16 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-26 07:44:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-26 07:44:34 --> ErrorException: Undefined array key "so_number"
+[Method: GET, Route: purchasing/orders]
+in APPPATH\Views\partials\stock_shortage_alert.php on line 15.
+ 1 APPPATH\Views\partials\stock_shortage_alert.php(15): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "so_number"', 'C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\partials\\stock_shortage_alert.php', 15)
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\partials\\stock_shortage_alert.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('partials/stock_shortage_alert', [], true)
+ 5 APPPATH\Views\purchasing\orders\index.php(4): view('partials/stock_shortage_alert', [...])
+ 6 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\purchasing\\orders\\index.php')
+ 7 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 8 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('purchasing/orders/index', [], true)
+ 9 APPPATH\Controllers\Purchasing\PurchaseOrders.php(41): view('purchasing/orders/index', [...])
+10 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Purchasing\PurchaseOrders->index()
+11 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Purchasing\PurchaseOrders))
+12 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+13 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+14 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+15 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+16 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-26 07:44:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-26 07:44:34 --> ErrorException: Undefined array key "so_number"
+[Method: GET, Route: purchasing/orders]
+in APPPATH\Views\partials\stock_shortage_alert.php on line 15.
+ 1 APPPATH\Views\partials\stock_shortage_alert.php(15): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "so_number"', 'C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\partials\\stock_shortage_alert.php', 15)
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\partials\\stock_shortage_alert.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('partials/stock_shortage_alert', [], true)
+ 5 APPPATH\Views\purchasing\orders\index.php(4): view('partials/stock_shortage_alert', [...])
+ 6 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\purchasing\\orders\\index.php')
+ 7 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 8 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('purchasing/orders/index', [], true)
+ 9 APPPATH\Controllers\Purchasing\PurchaseOrders.php(41): view('purchasing/orders/index', [...])
+10 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Purchasing\PurchaseOrders->index()
+11 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Purchasing\PurchaseOrders))
+12 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+13 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+14 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+15 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+16 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-26 07:44:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:44:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:44:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:44:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-26 07:44:49 --> ErrorException: Undefined array key "so_number"
+[Method: GET, Route: purchasing/orders]
+in APPPATH\Views\partials\stock_shortage_alert.php on line 15.
+ 1 APPPATH\Views\partials\stock_shortage_alert.php(15): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "so_number"', 'C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\partials\\stock_shortage_alert.php', 15)
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\partials\\stock_shortage_alert.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('partials/stock_shortage_alert', [], true)
+ 5 APPPATH\Views\purchasing\orders\index.php(4): view('partials/stock_shortage_alert', [...])
+ 6 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\purchasing\\orders\\index.php')
+ 7 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 8 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('purchasing/orders/index', [], true)
+ 9 APPPATH\Controllers\Purchasing\PurchaseOrders.php(41): view('purchasing/orders/index', [...])
+10 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Purchasing\PurchaseOrders->index()
+11 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Purchasing\PurchaseOrders))
+12 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+13 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+14 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+15 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+16 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-26 07:45:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-26 07:45:25 --> ErrorException: Undefined array key "so_number"
+[Method: GET, Route: purchasing/orders]
+in APPPATH\Views\partials\stock_shortage_alert.php on line 15.
+ 1 APPPATH\Views\partials\stock_shortage_alert.php(15): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "so_number"', 'C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\partials\\stock_shortage_alert.php', 15)
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\partials\\stock_shortage_alert.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('partials/stock_shortage_alert', [], true)
+ 5 APPPATH\Views\purchasing\orders\index.php(4): view('partials/stock_shortage_alert', [...])
+ 6 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\purchasing\\orders\\index.php')
+ 7 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 8 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('purchasing/orders/index', [], true)
+ 9 APPPATH\Controllers\Purchasing\PurchaseOrders.php(41): view('purchasing/orders/index', [...])
+10 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Purchasing\PurchaseOrders->index()
+11 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Purchasing\PurchaseOrders))
+12 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+13 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+14 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+15 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+16 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-26 07:45:26 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-26 07:45:26 --> ErrorException: Undefined array key "so_number"
+[Method: GET, Route: purchasing/orders]
+in APPPATH\Views\partials\stock_shortage_alert.php on line 15.
+ 1 APPPATH\Views\partials\stock_shortage_alert.php(15): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "so_number"', 'C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\partials\\stock_shortage_alert.php', 15)
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\partials\\stock_shortage_alert.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('partials/stock_shortage_alert', [], true)
+ 5 APPPATH\Views\purchasing\orders\index.php(4): view('partials/stock_shortage_alert', [...])
+ 6 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\purchasing\\orders\\index.php')
+ 7 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 8 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('purchasing/orders/index', [], true)
+ 9 APPPATH\Controllers\Purchasing\PurchaseOrders.php(41): view('purchasing/orders/index', [...])
+10 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Purchasing\PurchaseOrders->index()
+11 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Purchasing\PurchaseOrders))
+12 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+13 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+14 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+15 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+16 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-26 07:46:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-26 07:46:08 --> ErrorException: Undefined array key "so_number"
+[Method: GET, Route: purchasing/orders]
+in APPPATH\Views\partials\stock_shortage_alert.php on line 15.
+ 1 APPPATH\Views\partials\stock_shortage_alert.php(15): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "so_number"', 'C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\partials\\stock_shortage_alert.php', 15)
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\partials\\stock_shortage_alert.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('partials/stock_shortage_alert', [], true)
+ 5 APPPATH\Views\purchasing\orders\index.php(4): view('partials/stock_shortage_alert', [...])
+ 6 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\purchasing\\orders\\index.php')
+ 7 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 8 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('purchasing/orders/index', [], true)
+ 9 APPPATH\Controllers\Purchasing\PurchaseOrders.php(41): view('purchasing/orders/index', [...])
+10 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Purchasing\PurchaseOrders->index()
+11 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Purchasing\PurchaseOrders))
+12 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+13 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+14 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+15 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+16 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-26 07:46:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-26 07:46:41 --> ErrorException: Undefined array key "so_number"
+[Method: GET, Route: purchasing/orders]
+in APPPATH\Views\partials\stock_shortage_alert.php on line 15.
+ 1 APPPATH\Views\partials\stock_shortage_alert.php(15): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "so_number"', 'C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\partials\\stock_shortage_alert.php', 15)
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\partials\\stock_shortage_alert.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('partials/stock_shortage_alert', [], true)
+ 5 APPPATH\Views\purchasing\orders\index.php(4): view('partials/stock_shortage_alert', [...])
+ 6 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\purchasing\\orders\\index.php')
+ 7 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 8 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('purchasing/orders/index', [], true)
+ 9 APPPATH\Controllers\Purchasing\PurchaseOrders.php(41): view('purchasing/orders/index', [...])
+10 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Purchasing\PurchaseOrders->index()
+11 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Purchasing\PurchaseOrders))
+12 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+13 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+14 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+15 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+16 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-26 07:46:45 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:46:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:46:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-26 07:46:49 --> ErrorException: Undefined array key "so_number"
+[Method: GET, Route: purchasing/orders]
+in APPPATH\Views\partials\stock_shortage_alert.php on line 15.
+ 1 APPPATH\Views\partials\stock_shortage_alert.php(15): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "so_number"', 'C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\partials\\stock_shortage_alert.php', 15)
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\partials\\stock_shortage_alert.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('partials/stock_shortage_alert', [], true)
+ 5 APPPATH\Views\purchasing\orders\index.php(4): view('partials/stock_shortage_alert', [...])
+ 6 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\purchasing\\orders\\index.php')
+ 7 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 8 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('purchasing/orders/index', [], true)
+ 9 APPPATH\Controllers\Purchasing\PurchaseOrders.php(41): view('purchasing/orders/index', [...])
+10 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Purchasing\PurchaseOrders->index()
+11 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Purchasing\PurchaseOrders))
+12 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+13 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+14 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+15 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+16 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-26 07:47:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-26 07:47:08 --> ErrorException: Undefined array key "so_number"
+[Method: GET, Route: purchasing/orders]
+in APPPATH\Views\partials\stock_shortage_alert.php on line 15.
+ 1 APPPATH\Views\partials\stock_shortage_alert.php(15): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "so_number"', 'C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\partials\\stock_shortage_alert.php', 15)
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\partials\\stock_shortage_alert.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('partials/stock_shortage_alert', [], true)
+ 5 APPPATH\Views\purchasing\orders\index.php(4): view('partials/stock_shortage_alert', [...])
+ 6 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\purchasing\\orders\\index.php')
+ 7 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 8 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('purchasing/orders/index', [], true)
+ 9 APPPATH\Controllers\Purchasing\PurchaseOrders.php(41): view('purchasing/orders/index', [...])
+10 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Purchasing\PurchaseOrders->index()
+11 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Purchasing\PurchaseOrders))
+12 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+13 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+14 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+15 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+16 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-26 07:47:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-26 07:47:37 --> ErrorException: Undefined array key "so_number"
+[Method: GET, Route: purchasing/orders]
+in APPPATH\Views\partials\stock_shortage_alert.php on line 15.
+ 1 APPPATH\Views\partials\stock_shortage_alert.php(15): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "so_number"', 'C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\partials\\stock_shortage_alert.php', 15)
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\partials\\stock_shortage_alert.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('partials/stock_shortage_alert', [], true)
+ 5 APPPATH\Views\purchasing\orders\index.php(4): view('partials/stock_shortage_alert', [...])
+ 6 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\purchasing\\orders\\index.php')
+ 7 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 8 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('purchasing/orders/index', [], true)
+ 9 APPPATH\Controllers\Purchasing\PurchaseOrders.php(41): view('purchasing/orders/index', [...])
+10 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Purchasing\PurchaseOrders->index()
+11 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Purchasing\PurchaseOrders))
+12 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+13 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+14 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+15 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+16 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-26 07:47:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-26 07:47:38 --> ErrorException: Undefined array key "so_number"
+[Method: GET, Route: purchasing/orders]
+in APPPATH\Views\partials\stock_shortage_alert.php on line 15.
+ 1 APPPATH\Views\partials\stock_shortage_alert.php(15): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "so_number"', 'C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\partials\\stock_shortage_alert.php', 15)
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\partials\\stock_shortage_alert.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('partials/stock_shortage_alert', [], true)
+ 5 APPPATH\Views\purchasing\orders\index.php(4): view('partials/stock_shortage_alert', [...])
+ 6 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\purchasing\\orders\\index.php')
+ 7 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 8 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('purchasing/orders/index', [], true)
+ 9 APPPATH\Controllers\Purchasing\PurchaseOrders.php(41): view('purchasing/orders/index', [...])
+10 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Purchasing\PurchaseOrders->index()
+11 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Purchasing\PurchaseOrders))
+12 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+13 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+14 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+15 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+16 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-26 07:47:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:47:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-26 07:47:44 --> ErrorException: Undefined array key "so_number"
+[Method: GET, Route: purchasing/orders]
+in APPPATH\Views\partials\stock_shortage_alert.php on line 15.
+ 1 APPPATH\Views\partials\stock_shortage_alert.php(15): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "so_number"', 'C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\partials\\stock_shortage_alert.php', 15)
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\partials\\stock_shortage_alert.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('partials/stock_shortage_alert', [], true)
+ 5 APPPATH\Views\purchasing\orders\index.php(4): view('partials/stock_shortage_alert', [...])
+ 6 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\purchasing\\orders\\index.php')
+ 7 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 8 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('purchasing/orders/index', [], true)
+ 9 APPPATH\Controllers\Purchasing\PurchaseOrders.php(41): view('purchasing/orders/index', [...])
+10 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Purchasing\PurchaseOrders->index()
+11 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Purchasing\PurchaseOrders))
+12 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+13 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+14 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+15 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+16 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-26 07:48:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-26 07:48:40 --> ErrorException: Undefined array key "so_number"
+[Method: GET, Route: purchasing/orders]
+in APPPATH\Views\partials\stock_shortage_alert.php on line 15.
+ 1 APPPATH\Views\partials\stock_shortage_alert.php(15): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "so_number"', 'C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\partials\\stock_shortage_alert.php', 15)
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\partials\\stock_shortage_alert.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('partials/stock_shortage_alert', [], true)
+ 5 APPPATH\Views\purchasing\orders\index.php(4): view('partials/stock_shortage_alert', [...])
+ 6 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\purchasing\\orders\\index.php')
+ 7 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 8 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('purchasing/orders/index', [], true)
+ 9 APPPATH\Controllers\Purchasing\PurchaseOrders.php(41): view('purchasing/orders/index', [...])
+10 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Purchasing\PurchaseOrders->index()
+11 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Purchasing\PurchaseOrders))
+12 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+13 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+14 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+15 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+16 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-26 07:48:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-26 07:48:41 --> ErrorException: Undefined array key "so_number"
+[Method: GET, Route: purchasing/orders]
+in APPPATH\Views\partials\stock_shortage_alert.php on line 15.
+ 1 APPPATH\Views\partials\stock_shortage_alert.php(15): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "so_number"', 'C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\partials\\stock_shortage_alert.php', 15)
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\partials\\stock_shortage_alert.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('partials/stock_shortage_alert', [], true)
+ 5 APPPATH\Views\purchasing\orders\index.php(4): view('partials/stock_shortage_alert', [...])
+ 6 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\purchasing\\orders\\index.php')
+ 7 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 8 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('purchasing/orders/index', [], true)
+ 9 APPPATH\Controllers\Purchasing\PurchaseOrders.php(41): view('purchasing/orders/index', [...])
+10 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Purchasing\PurchaseOrders->index()
+11 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Purchasing\PurchaseOrders))
+12 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+13 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+14 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+15 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+16 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-26 07:48:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-26 07:48:41 --> ErrorException: Undefined array key "so_number"
+[Method: GET, Route: purchasing/orders]
+in APPPATH\Views\partials\stock_shortage_alert.php on line 15.
+ 1 APPPATH\Views\partials\stock_shortage_alert.php(15): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "so_number"', 'C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\partials\\stock_shortage_alert.php', 15)
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\partials\\stock_shortage_alert.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('partials/stock_shortage_alert', [], true)
+ 5 APPPATH\Views\purchasing\orders\index.php(4): view('partials/stock_shortage_alert', [...])
+ 6 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\purchasing\\orders\\index.php')
+ 7 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 8 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('purchasing/orders/index', [], true)
+ 9 APPPATH\Controllers\Purchasing\PurchaseOrders.php(41): view('purchasing/orders/index', [...])
+10 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Purchasing\PurchaseOrders->index()
+11 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Purchasing\PurchaseOrders))
+12 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+13 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+14 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+15 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+16 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-26 07:49:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-26 07:49:54 --> ErrorException: Undefined array key "so_number"
+[Method: GET, Route: purchasing/orders]
+in APPPATH\Views\partials\stock_shortage_alert.php on line 15.
+ 1 APPPATH\Views\partials\stock_shortage_alert.php(15): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "so_number"', 'C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\partials\\stock_shortage_alert.php', 15)
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\partials\\stock_shortage_alert.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('partials/stock_shortage_alert', [], true)
+ 5 APPPATH\Views\purchasing\orders\index.php(4): view('partials/stock_shortage_alert', [...])
+ 6 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\purchasing\\orders\\index.php')
+ 7 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 8 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('purchasing/orders/index', [], true)
+ 9 APPPATH\Controllers\Purchasing\PurchaseOrders.php(41): view('purchasing/orders/index', [...])
+10 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Purchasing\PurchaseOrders->index()
+11 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Purchasing\PurchaseOrders))
+12 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+13 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+14 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+15 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+16 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-26 07:50:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:50:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:50:21 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-26 07:50:21 --> ErrorException: Undefined array key "so_number"
+[Method: GET, Route: purchasing/orders]
+in APPPATH\Views\partials\stock_shortage_alert.php on line 15.
+ 1 APPPATH\Views\partials\stock_shortage_alert.php(15): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "so_number"', 'C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\partials\\stock_shortage_alert.php', 15)
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\partials\\stock_shortage_alert.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('partials/stock_shortage_alert', [], true)
+ 5 APPPATH\Views\purchasing\orders\index.php(4): view('partials/stock_shortage_alert', [...])
+ 6 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\purchasing\\orders\\index.php')
+ 7 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 8 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('purchasing/orders/index', [], true)
+ 9 APPPATH\Controllers\Purchasing\PurchaseOrders.php(41): view('purchasing/orders/index', [...])
+10 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Purchasing\PurchaseOrders->index()
+11 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Purchasing\PurchaseOrders))
+12 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+13 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+14 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+15 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+16 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-26 07:51:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:51:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:51:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:51:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:51:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:51:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:51:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:51:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:51:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:51:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:51:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:51:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:51:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:51:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:51:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:51:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:51:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:51:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:51:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:52:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:52:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:52:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:52:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:52:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:52:21 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:52:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:52:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:52:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:52:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:52:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:52:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:52:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:52:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:52:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:52:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:52:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:52:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:53:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:53:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:53:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:53:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:53:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:53:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:53:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:53:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:53:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:53:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:53:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:53:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:53:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:53:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:54:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:54:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:54:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:54:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:54:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:54:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:54:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:55:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:56:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:57:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:57:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:57:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:57:45 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:58:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:58:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:58:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:58:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:59:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:59:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 07:59:45 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:01:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:02:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:02:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:02:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:02:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:02:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:02:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:03:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:03:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:03:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:03:26 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:03:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:03:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:03:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:03:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:04:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:04:45 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:10:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:10:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:10:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:10:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:11:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:11:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:11:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:11:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:11:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:11:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:11:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:12:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:12:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:12:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:12:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:12:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:13:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:13:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:17:21 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:17:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:17:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:17:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:17:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:19:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:19:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:19:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:19:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:19:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:19:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:19:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:19:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:20:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:20:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:27:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:27:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:27:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:27:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:27:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:27:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:27:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:29:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:30:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:30:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:30:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:31:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:31:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:31:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:31:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:31:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2026-11-26 08:31:35 --> DO ini tidak bisa dibatalkan.
+DEBUG - 2026-11-26 08:31:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:31:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:36:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:36:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:36:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:36:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:36:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:44:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:44:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:44:26 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:44:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2026-11-26 08:44:49 --> Batal DO dipanggil, SO ID: 4
+ERROR - 2026-11-26 08:44:49 --> DO ini tidak bisa dibatalkan.
+DEBUG - 2026-11-26 08:44:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:46:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:46:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2026-11-26 08:46:44 --> Batal DO gagal: Tidak ada catatan potong stok untuk SO ini.
+DEBUG - 2026-11-26 08:46:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:49:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2026-11-26 08:49:42 --> Batal DO gagal: Tidak ada catatan potong stok untuk SO ini.
+DEBUG - 2026-11-26 08:49:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:49:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:49:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:49:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:49:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:49:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:49:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:50:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:50:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:50:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:50:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:50:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:50:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:50:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:50:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:50:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:50:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:50:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:50:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:50:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:50:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:52:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:56:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:56:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:56:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 08:56:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:00:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:00:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:02:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:02:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:02:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:02:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:03:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:03:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:03:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:03:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:03:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:03:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:03:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:03:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:03:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:03:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:03:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:03:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:03:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:03:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:04:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:04:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:04:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:04:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:04:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:04:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:04:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:04:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:05:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:05:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:05:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:05:26 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:05:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:05:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:05:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:05:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:11:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:11:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:11:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:11:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:11:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:12:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:12:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:12:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-26 09:12:19 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "manager/reports/purchases.php"
+[Method: GET, Route: manager/reports/purchases]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(226): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('manager/reports/purchases.php')
+ 2 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('manager/reports/purchases', [], true)
+ 3 APPPATH\Controllers\Manager\Reports.php(26): view('manager/reports/purchases', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Manager\Reports->purchases()
+ 5 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Manager\Reports))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-26 09:12:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:12:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:12:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:13:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:13:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:15:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:15:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:18:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:18:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:19:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:19:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:19:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:20:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:20:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:20:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:21:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:21:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:21:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:21:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:21:45 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:21:45 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:21:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:21:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:21:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:23:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:23:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:26:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:27:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:28:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:28:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:29:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-26 09:29:13 --> Error: Call to undefined function status_badge()
+[Method: GET, Route: dashboard]
+in APPPATH\Views\purchasing\dashboard.php on line 130.
+ 1 SYSTEMPATH\View\View.php(238): include()
+ 2 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 3 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('purchasing/dashboard', [], true)
+ 4 APPPATH\Views\dashboard.php(35): view('purchasing/dashboard')
+ 5 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\dashboard.php')
+ 6 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 7 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('dashboard', [], true)
+ 8 APPPATH\Controllers\Dashboard.php(16): view('dashboard', [...])
+ 9 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Dashboard->index()
+10 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Dashboard))
+11 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+12 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+13 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+14 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+15 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-26 09:29:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-26 09:29:24 --> Error: Call to undefined function status_badge()
+[Method: GET, Route: dashboard]
+in APPPATH\Views\purchasing\dashboard.php on line 130.
+ 1 SYSTEMPATH\View\View.php(238): include()
+ 2 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 3 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('purchasing/dashboard', [], true)
+ 4 APPPATH\Views\dashboard.php(35): view('purchasing/dashboard')
+ 5 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\dashboard.php')
+ 6 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 7 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('dashboard', [], true)
+ 8 APPPATH\Controllers\Dashboard.php(16): view('dashboard', [...])
+ 9 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Dashboard->index()
+10 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Dashboard))
+11 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+12 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+13 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+14 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+15 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-26 09:29:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-26 09:29:25 --> Error: Call to undefined function status_badge()
+[Method: GET, Route: dashboard]
+in APPPATH\Views\purchasing\dashboard.php on line 130.
+ 1 SYSTEMPATH\View\View.php(238): include()
+ 2 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 3 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('purchasing/dashboard', [], true)
+ 4 APPPATH\Views\dashboard.php(35): view('purchasing/dashboard')
+ 5 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\dashboard.php')
+ 6 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 7 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('dashboard', [], true)
+ 8 APPPATH\Controllers\Dashboard.php(16): view('dashboard', [...])
+ 9 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Dashboard->index()
+10 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Dashboard))
+11 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+12 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+13 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+14 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+15 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-26 09:29:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-26 09:29:28 --> Error: Call to undefined function status_badge()
+[Method: GET, Route: dashboard]
+in APPPATH\Views\purchasing\dashboard.php on line 130.
+ 1 SYSTEMPATH\View\View.php(238): include()
+ 2 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 3 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('purchasing/dashboard', [], true)
+ 4 APPPATH\Views\dashboard.php(35): view('purchasing/dashboard')
+ 5 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\dashboard.php')
+ 6 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 7 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('dashboard', [], true)
+ 8 APPPATH\Controllers\Dashboard.php(16): view('dashboard', [...])
+ 9 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Dashboard->index()
+10 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Dashboard))
+11 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+12 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+13 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+14 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+15 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-26 09:30:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:32:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:34:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:34:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:34:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:34:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:34:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:35:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:35:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:35:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:35:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:38:21 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:39:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:39:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:41:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:41:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:46:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:46:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:46:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:46:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-26 09:46:38 --> ParseError: syntax error, unexpected end of file, expecting "elseif" or "else" or "endif"
+[Method: GET, Route: dashboard]
+in APPPATH\Views\dashboard.php on line 46.
+ 1 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 2 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('dashboard', [], true)
+ 3 APPPATH\Controllers\Dashboard.php(16): view('dashboard', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Dashboard->index()
+ 5 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Dashboard))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-26 09:47:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:47:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:47:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:47:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:47:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-26 09:47:56 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "manager/overview.php"
+[Method: GET, Route: manager/overview]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(226): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('manager/overview.php')
+ 2 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('manager/overview', [], true)
+ 3 APPPATH\Controllers\Manager\Overview.php(134): view('manager/overview', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Manager\Overview->index()
+ 5 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Manager\Overview))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-26 09:47:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:48:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:48:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:49:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:50:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:50:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:55:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:56:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 09:57:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-26 09:57:00 --> ErrorException: Undefined array key "dashboard"
+[Method: GET, Route: dashboard]
+in APPPATH\Views\dashboard.php on line 27.
+ 1 APPPATH\Views\dashboard.php(27): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "dashboard"', 'C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\dashboard.php', 27)
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\dashboard.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('dashboard', [], true)
+ 5 APPPATH\Controllers\Dashboard.php(16): view('dashboard', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Dashboard->index()
+ 7 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Dashboard))
+ 8 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-26 09:58:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:01:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-26 10:01:15 --> ErrorException: Undefined variable $data
+[Method: GET, Route: dashboard]
+in APPPATH\Views\master\dashboard.php on line 7.
+ 1 APPPATH\Views\master\dashboard.php(7): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $data', 'C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\master\\dashboard.php', 7)
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\master\\dashboard.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('master/dashboard', [], true)
+ 5 APPPATH\Views\dashboard.php(10): view('master/dashboard')
+ 6 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\dashboard.php')
+ 7 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 8 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('dashboard', [], true)
+ 9 APPPATH\Controllers\Dashboard.php(16): view('dashboard', [...])
+10 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Dashboard->index()
+11 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Dashboard))
+12 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+13 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+14 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+15 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+16 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-26 10:02:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-26 10:02:29 --> ErrorException: Undefined variable $data
+[Method: GET, Route: dashboard]
+in APPPATH\Views\master\dashboard.php on line 7.
+ 1 APPPATH\Views\master\dashboard.php(7): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $data', 'C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\master\\dashboard.php', 7)
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\master\\dashboard.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('master/dashboard', [], true)
+ 5 APPPATH\Views\dashboard.php(10): view('master/dashboard')
+ 6 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\dashboard.php')
+ 7 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 8 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('dashboard', [], true)
+ 9 APPPATH\Controllers\Dashboard.php(16): view('dashboard', [...])
+10 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Dashboard->index()
+11 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Dashboard))
+12 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+13 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+14 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+15 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+16 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-26 10:02:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:02:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-26 10:02:33 --> ErrorException: Undefined variable $data
+[Method: GET, Route: dashboard]
+in APPPATH\Views\master\dashboard.php on line 7.
+ 1 APPPATH\Views\master\dashboard.php(7): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $data', 'C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\master\\dashboard.php', 7)
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\master\\dashboard.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('master/dashboard', [], true)
+ 5 APPPATH\Views\dashboard.php(10): view('master/dashboard')
+ 6 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\dashboard.php')
+ 7 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 8 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('dashboard', [], true)
+ 9 APPPATH\Controllers\Dashboard.php(16): view('dashboard', [...])
+10 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Dashboard->index()
+11 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Dashboard))
+12 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+13 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+14 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+15 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+16 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-26 10:03:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-26 10:03:08 --> ErrorException: Undefined variable $data
+[Method: GET, Route: dashboard]
+in APPPATH\Views\master\dashboard.php on line 7.
+ 1 APPPATH\Views\master\dashboard.php(7): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $data', 'C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\master\\dashboard.php', 7)
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\master\\dashboard.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('master/dashboard', [], true)
+ 5 APPPATH\Views\dashboard.php(10): view('master/dashboard')
+ 6 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\dashboard.php')
+ 7 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 8 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('dashboard', [], true)
+ 9 APPPATH\Controllers\Dashboard.php(16): view('dashboard', [...])
+10 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Dashboard->index()
+11 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Dashboard))
+12 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+13 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+14 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+15 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+16 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-26 10:03:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-26 10:03:51 --> ErrorException: Undefined variable $data
+[Method: GET, Route: dashboard]
+in APPPATH\Views\master\dashboard.php on line 7.
+ 1 APPPATH\Views\master\dashboard.php(7): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $data', 'C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\master\\dashboard.php', 7)
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\master\\dashboard.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('master/dashboard', [], true)
+ 5 APPPATH\Views\dashboard.php(10): view('master/dashboard')
+ 6 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\dashboard.php')
+ 7 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 8 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('dashboard', [], true)
+ 9 APPPATH\Controllers\Dashboard.php(16): view('dashboard', [...])
+10 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Dashboard->index()
+11 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Dashboard))
+12 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+13 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+14 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+15 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+16 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-26 10:03:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-26 10:03:54 --> ErrorException: Undefined variable $data
+[Method: GET, Route: dashboard]
+in APPPATH\Views\master\dashboard.php on line 7.
+ 1 APPPATH\Views\master\dashboard.php(7): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $data', 'C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\master\\dashboard.php', 7)
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\master\\dashboard.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('master/dashboard', [], true)
+ 5 APPPATH\Views\dashboard.php(10): view('master/dashboard')
+ 6 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\dashboard.php')
+ 7 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 8 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('dashboard', [], true)
+ 9 APPPATH\Controllers\Dashboard.php(16): view('dashboard', [...])
+10 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Dashboard->index()
+11 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Dashboard))
+12 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+13 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+14 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+15 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+16 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-26 10:04:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-26 10:04:54 --> ErrorException: Undefined variable $data
+[Method: GET, Route: dashboard]
+in APPPATH\Views\master\dashboard.php on line 10.
+ 1 APPPATH\Views\master\dashboard.php(10): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $data', 'C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\master\\dashboard.php', 10)
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\master\\dashboard.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('master/dashboard', [], true)
+ 5 APPPATH\Views\dashboard.php(10): view('master/dashboard')
+ 6 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\dashboard.php')
+ 7 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 8 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('dashboard', [], true)
+ 9 APPPATH\Controllers\Dashboard.php(16): view('dashboard', [...])
+10 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Dashboard->index()
+11 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Dashboard))
+12 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+13 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+14 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+15 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+16 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-26 10:07:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-26 10:07:00 --> ErrorException: Undefined variable $data
+[Method: GET, Route: dashboard]
+in APPPATH\Views\dashboard.php on line 16.
+ 1 APPPATH\Views\dashboard.php(16): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $data', 'C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\dashboard.php', 16)
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\dashboard.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('dashboard', [], true)
+ 5 APPPATH\Controllers\Dashboard.php(16): view('dashboard', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Dashboard->index()
+ 7 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Dashboard))
+ 8 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-26 10:07:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:07:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:07:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-26 10:07:05 --> ErrorException: Undefined variable $data
+[Method: GET, Route: dashboard]
+in APPPATH\Views\dashboard.php on line 16.
+ 1 APPPATH\Views\dashboard.php(16): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $data', 'C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\dashboard.php', 16)
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\dashboard.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('dashboard', [], true)
+ 5 APPPATH\Controllers\Dashboard.php(16): view('dashboard', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Dashboard->index()
+ 7 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Dashboard))
+ 8 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-26 10:07:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-26 10:07:53 --> ErrorException: Undefined variable $data
+[Method: GET, Route: dashboard]
+in APPPATH\Views\dashboard.php on line 16.
+ 1 APPPATH\Views\dashboard.php(16): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $data', 'C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\dashboard.php', 16)
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\dashboard.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('dashboard', [], true)
+ 5 APPPATH\Controllers\Dashboard.php(16): view('dashboard', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Dashboard->index()
+ 7 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Dashboard))
+ 8 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-26 10:08:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-26 10:08:14 --> ErrorException: Undefined variable $data
+[Method: GET, Route: dashboard]
+in APPPATH\Views\dashboard.php on line 16.
+ 1 APPPATH\Views\dashboard.php(16): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $data', 'C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\dashboard.php', 16)
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\dashboard.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('dashboard', [], true)
+ 5 APPPATH\Controllers\Dashboard.php(16): view('dashboard', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Dashboard->index()
+ 7 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Dashboard))
+ 8 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-26 10:10:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:17:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:17:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:17:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-26 10:17:07 --> ErrorException: Undefined variable $data
+[Method: GET, Route: dashboard]
+in APPPATH\Views\dashboard.php on line 16.
+ 1 APPPATH\Views\dashboard.php(16): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $data', 'C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\dashboard.php', 16)
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\dashboard.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('dashboard', [], true)
+ 5 APPPATH\Controllers\Dashboard.php(16): view('dashboard', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Dashboard->index()
+ 7 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Dashboard))
+ 8 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-26 10:21:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:21:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:21:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:21:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-26 10:21:57 --> ErrorException: Undefined variable $po
+[Method: GET, Route: dashboard]
+in APPPATH\Views\dashboard.php on line 123.
+ 1 APPPATH\Views\dashboard.php(123): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $po', 'C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\dashboard.php', 123)
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\dashboard.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('dashboard', [], true)
+ 5 APPPATH\Controllers\Dashboard.php(16): view('dashboard', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Dashboard->index()
+ 7 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Dashboard))
+ 8 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-26 10:22:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:22:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:23:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:23:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:24:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:24:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:24:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:24:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:24:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-26 10:24:41 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "manager/overview.php"
+[Method: GET, Route: manager/overview]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(226): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('manager/overview.php')
+ 2 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('manager/overview', [], true)
+ 3 APPPATH\Controllers\Manager\Overview.php(134): view('manager/overview', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Manager\Overview->index()
+ 5 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Manager\Overview))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-26 10:25:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-26 10:25:19 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "manager/overview.php"
+[Method: GET, Route: manager/overview]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(226): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('manager/overview.php')
+ 2 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('manager/overview', [], true)
+ 3 APPPATH\Controllers\Manager\Overview.php(134): view('manager/overview', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Manager\Overview->index()
+ 5 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Manager\Overview))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-26 10:25:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:25:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-26 10:25:37 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "manager/overview.php"
+[Method: GET, Route: manager/overview]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(226): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('manager/overview.php')
+ 2 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('manager/overview', [], true)
+ 3 APPPATH\Controllers\Manager\Overview.php(134): view('manager/overview', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Manager\Overview->index()
+ 5 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Manager\Overview))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-26 10:25:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:41:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:41:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:41:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:41:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:43:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:47:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:47:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:47:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:48:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:48:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:48:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:50:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:51:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:51:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:51:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:51:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:51:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:51:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:51:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:52:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:52:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:52:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:52:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:52:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:52:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:52:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:52:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:52:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:52:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:53:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:53:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:53:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:53:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:53:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:53:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:53:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:53:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:53:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:53:45 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:53:45 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:53:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:53:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:54:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:54:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:54:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:54:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:54:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:54:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:54:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:54:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:55:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:56:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:56:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:56:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:56:21 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:56:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:56:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:56:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:56:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:56:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:56:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:56:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:56:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:57:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:57:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:57:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:57:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:57:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:57:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:57:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:57:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:57:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:57:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 10:57:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 11:03:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 11:03:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 11:03:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 11:03:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 11:03:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 11:04:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 11:04:26 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 11:04:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-26 11:04:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.

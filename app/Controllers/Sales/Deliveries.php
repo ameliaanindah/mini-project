@@ -13,6 +13,31 @@ class Deliveries extends BaseController
 {
     protected $helpers = ['form', 'erp'];
 
+
+        public function index()
+    {
+        $status = $this->request->getGet('status') === 'Delivered' ? 'Delivered' : 'Open';
+
+        $rows = db_connect()->query("
+            SELECT so.id, so.so_number, so.order_date, so.status,
+                   c.name AS customer_name,
+                   COALESCE(SUM(soi.quantity), 0) AS total_qty
+            FROM sales_orders so
+            LEFT JOIN customers c ON c.id = so.customer_id
+            LEFT JOIN sales_order_items soi ON soi.sales_order_id = so.id
+            WHERE so.status = ?
+            GROUP BY so.id, c.name
+            ORDER BY (SELECT MAX(d.created_at) FROM deliveries d WHERE d.sales_order_id = so.id) DESC NULLS LAST,
+         so.id DESC
+        ", [$status])->getResultArray();
+
+        return view('delivery/index', [
+            'title'  => 'Pengiriman (DO)',
+            'rows'   => $rows,
+            'status' => $status,
+        ]);
+    }
+
     public function create(int $soId)
     {
         $so = (new SalesOrderModel())->findDetail($soId);
@@ -141,7 +166,14 @@ class Deliveries extends BaseController
                 $db->transRollback();
                 return redirect()->to($back)->withInput()->with('error', implode(' ', $errors));
             }
+$now = new \DateTime('now', new \DateTimeZone('Asia/Jakarta'));
+$jam = $date === $now->format('Y-m-d')
+    ? $now->format('H:i')
+    : (string) service('request')->getPost('delivery_time');
 
+if (preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', $jam)) {
+    $notes = trim("Jam kirim: {$jam} WIB. " . $notes);
+}
             // 6. Header Delivery
             $number = DocumentNumber::next('deliveries', 'delivery_number', 'DLV');
             $db->table('deliveries')->insert([
@@ -197,6 +229,66 @@ class Deliveries extends BaseController
 
         return redirect()->to('/sales/orders/' . $soId)
             ->with('success', "Delivery {$number} berhasil dibuat dari {$from}. SO {$so['so_number']} berstatus Delivered dan stok sudah berkurang.");
+    }
+
+    public function cancel(int $soId)
+    {
+        if (! in_array(session('role'), ['Admin', 'Staf Gudang'], true)) {
+            return redirect()->back()->with('error', 'Anda tidak berhak membatalkan DO.');
+        }
+
+        $alasan = trim((string) $this->request->getPost('cancel_reason'));
+        if (mb_strlen($alasan) < 5) {
+            return redirect()->back()->with('error', 'Alasan minimal 5 karakter.');
+        }
+
+        $userId = (int) session('user_id');
+        $db     = db_connect();
+        $db->transException(true)->transBegin();
+
+        try {
+            $so = $db->query('SELECT so_number, status FROM sales_orders WHERE id = ? FOR UPDATE', [$soId])->getRowArray();
+
+            if (! $so || $so['status'] !== 'Delivered') {
+                throw new \RuntimeException('Hanya SO Delivered yang bisa dibatalkan.');
+            }
+
+            // Kembalikan stok yang pernah dipotong untuk SO ini
+            $db->query("
+                INSERT INTO stock_movements
+                    (product_id, variant, warehouse_id, movement_type, quantity_change,
+                     reference_type, reference_id, reason, created_by)
+                SELECT product_id, variant, warehouse_id, 'ADJUST', -SUM(quantity_change),
+                       'ADJUSTMENT', NULL, ?, ?
+                FROM stock_movements
+                WHERE (reference_type = 'DELIVERY'
+                       AND reference_id IN (SELECT id FROM deliveries WHERE sales_order_id = ?))
+                   OR (reference_type = 'sales_order' AND reference_id = ?)
+                GROUP BY product_id, variant, warehouse_id
+                HAVING SUM(quantity_change) < 0
+            ", ['Batal DO untuk ' . $so['so_number'] . ': ' . $alasan, $userId, $soId, $soId]);
+
+            if ($db->affectedRows() < 1) {
+                throw new \RuntimeException('Tidak ada catatan potong stok untuk SO ini.');
+            }
+
+            $db->query("
+                UPDATE sales_orders
+                SET status = 'Cancelled', cancel_reason = ?, cancelled_at = now(),
+                    cancelled_by = ?, updated_at = now()
+                WHERE id = ?
+            ", [mb_substr($alasan, 0, 255), $userId, $soId]);
+
+            $db->transCommit();
+        } catch (\Throwable $e) {
+            $db->transRollback();
+            log_message('error', 'Batal DO gagal: ' . $e->getMessage());
+
+            return redirect()->back()->with('error', 'Gagal membatalkan: ' . $e->getMessage());
+        }
+
+        return redirect()->to(site_url('sales/orders/' . $soId))
+            ->with('success', 'DO dibatalkan dan stok dikembalikan. Silakan buat SO baru.');
     }
 
     /**

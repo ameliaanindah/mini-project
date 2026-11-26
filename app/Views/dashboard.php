@@ -31,6 +31,17 @@
       </div>
     <?php endforeach ?>
   </div>
+
+<?php elseif (session('role') === 'Staf Pembelian'): ?>
+  <?= view('purchasing/dashboard') ?>
+  <?php elseif (session('role') === 'Manager'): ?>
+  <?= view('manager/overview') ?>
+<?php elseif (session('role') === 'Staf Gudang'): ?>
+  <?= view('inventory/dashboard') ?>
+  <?php elseif (session('role') === 'Staf Penjualan'): ?>
+  <?= view('sales/dashboard') ?>
+    <?php elseif (session('role') === 'Staf Penjualan'): ?>
+  <?= view('master/dashboard') ?>
 <?php else: ?>
   <div class="alert alert-light border">Menu untuk peranmu akan tersedia di tahap berikutnya.</div>
 <?php endif ?>

@@ -159,4 +159,74 @@
   </div>
 </div>
 <?php endif; ?>
+<?php
+$dos = db_connect()->query("
+    SELECT delivery_number, delivery_date, notes,
+           created_at AT TIME ZONE 'Asia/Jakarta' AS dibuat
+    FROM deliveries
+    WHERE sales_order_id = ?
+    ORDER BY id
+", [(int) $so['id']])->getResultArray();
+$hari = [1 => 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
+?>
+<?php
+$dos = db_connect()->query("
+    SELECT delivery_number, delivery_date, notes,
+           created_at AT TIME ZONE 'Asia/Jakarta' AS dibuat
+    FROM deliveries
+    WHERE sales_order_id = ?
+    ORDER BY id
+", [(int) $so['id']])->getResultArray();
+$hari  = [1 => 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
+$today = (new DateTime('now', new DateTimeZone('Asia/Jakarta')))->format('Y-m-d');
+?>
+<?php
+$dos = db_connect()->query("
+    SELECT delivery_number, delivery_date, notes,
+           created_at AT TIME ZONE 'Asia/Jakarta' AS dibuat
+    FROM deliveries
+    WHERE sales_order_id = ?
+    ORDER BY id
+", [(int) $so['id']])->getResultArray();
+$hari = [1 => 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
+?>
+<?php
+$dos = db_connect()->query("
+    SELECT delivery_number, delivery_date, notes,
+           created_at AT TIME ZONE 'Asia/Jakarta' AS dibuat
+    FROM deliveries
+    WHERE sales_order_id = ?
+    ORDER BY id DESC
+", [(int) $so['id']])->getResultArray();
+$hari = [1 => 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
+?>
+<?php foreach ($dos as $d): ?>
+    <?php
+    $tgl     = strtotime($d['delivery_date']);
+    $adaJam  = preg_match('/^Jam kirim: (\d{2}:\d{2}) WIB\.\s*(.*)$/s', (string) $d['notes'], $m);
+    $jam     = $adaJam ? $m[1] : null;
+    $catatan = $adaJam ? $m[2] : (string) $d['notes'];
+    ?>
+    <div class="card mt-3">
+        <div class="card-body">
+            <h6 class="fw-bold">Delivery Order <?= esc($d['delivery_number']) ?></h6>
+            <div>Jadwal kirim: <b><?= $hari[date('N', $tgl)] ?>, <?= date('d/m/Y', $tgl) ?><?= $jam ? ' ' . esc($jam) . ' WIB' : '' ?></b></div>
+            <div>Catatan: <?= esc($catatan ?: '-') ?></div>
+            <div class="text-muted">DO dibuat: <?= date('d/m/Y H:i', strtotime($d['dibuat'])) ?> WIB</div>
+
+            <?php if ($so['status'] === 'Delivered' && $canDeliver): ?>
+                <form method="post" action="<?= site_url('sales/deliveries/cancel/' . $so['id']) ?>"
+                      class="d-flex gap-2 mt-3"
+                      onsubmit="return confirm('Batalkan DO? Stok dikembalikan dan SO menjadi Cancelled.');">
+                    <?= csrf_field() ?>
+                    <input type="text" name="cancel_reason" class="form-control" minlength="5" maxlength="255"
+                           placeholder="Alasan pembatalan" required>
+                    <button class="btn btn-danger text-nowrap">Batalkan DO</button>
+                </form>
+            <?php elseif ($so['status'] === 'Cancelled'): ?>
+                <span class="badge bg-danger mt-2">DO Dibatalkan</span>
+            <?php endif; ?>
+        </div>
+    </div>
+<?php endforeach; ?>
 <?= $this->endSection() ?>

@@ -28,6 +28,7 @@ $routes->group('', ['filter' => 'auth'], static function ($routes) {
             'customers'  => 'Customers',
             'users'      => 'Users',
             'roles'      => 'Roles',
+            'dashboard'   => 'Dashboard',
         ] as $path => $ctrl) {
             $routes->get($path, "$ctrl::index");
             $routes->post($path, "$ctrl::store");
@@ -67,11 +68,11 @@ $routes->group('', ['filter' => 'auth'], static function ($routes) {
     // GRUP INVENTORY (Staf Gudang)
     // ==========================================
     $routes->group('inventory', ['filter' => 'auth', 'namespace' => 'App\Controllers\Inventory'], static function ($routes) {
-        $routes->get('gr', 'GoodsReceipts::index');
-        $routes->get('gr/create/(:num)', 'GoodsReceipts::create/$1');
-        $routes->post('gr/store', 'GoodsReceipts::store');
-        $routes->get('gr/history', 'GoodsReceipts::history');
-        $routes->get('stocks', 'Stocks::index');
+$routes->get('gr', 'GoodsReceipts::index', ['filter' => 'role:Staf Gudang,Admin']);
+$routes->get('gr/create/(:num)', 'GoodsReceipts::create/$1', ['filter' => 'role:Staf Gudang,Admin']);
+$routes->post('gr/store', 'GoodsReceipts::store', ['filter' => 'role:Staf Gudang,Admin']);
+$routes->get('gr/history', 'GoodsReceipts::history', ['filter' => 'role:Staf Gudang,Admin']);
+$routes->get('stocks', 'Stocks::index', ['filter' => 'role:Staf Gudang,Staf Pembelian,Manajer,Admin']);
     });
 
 
@@ -116,4 +117,9 @@ $routes->group('', ['filter' => 'auth'], static function ($routes) {
     $routes->group('manager', ['filter' => 'auth', 'namespace' => 'App\Controllers\Purchasing'], static function ($routes) {
     $routes->get('approvals', 'PurchaseOrders::approval', ['filter' => 'role:Manajer,Admin']);
     });
+
+    $routes->get('manager/overview', 'Manager\Overview::index', ['filter' => 'role:Manajer,Admin']);
+
+    $routes->get('delivery', 'Sales\Deliveries::index');
+    $routes->post('sales/deliveries/cancel/(:num)', 'Sales\Deliveries::cancel/$1');
 });
