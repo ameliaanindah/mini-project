@@ -135,8 +135,7 @@ class PurchaseOrders extends BaseController
             return redirect()->to('/purchasing/orders/' . $id)
                 ->with('error', 'Hanya PO berstatus Draft yang dapat diubah.');
         }
-
-        $result = $this->validateInput();
+        $result = $this->validateInput($id);
         if (isset($result['errors'])) {
             return redirect()->to("/purchasing/orders/{$id}/edit")->withInput()->with('errors', $result['errors']);
         }
@@ -163,7 +162,9 @@ class PurchaseOrders extends BaseController
     {
         $po = $this->pos->find($id);
         if (! $po) throw PageNotFoundException::forPageNotFound();
-
+        if ($po['status'] === 'Draft' && ($errors = $this->cekMaxPo($id))) {
+            return redirect()->back()->with('error', implode(' ', $errors));
+        }
         $db = db_connect();
         $db->table('purchase_orders')
             ->where('id', $id)
@@ -184,7 +185,9 @@ class PurchaseOrders extends BaseController
     {
         $po = $this->pos->find($id);
         if (! $po) throw PageNotFoundException::forPageNotFound();
-
+        if ($po['status'] === 'Pending' && ($errors = $this->cekMaxPo($id))) {
+            return redirect()->back()->with('error', implode(' ', $errors));
+        }
         $db = db_connect();
         $db->table('purchase_orders')
             ->where('id', $id)
@@ -283,7 +286,11 @@ class PurchaseOrders extends BaseController
             ->where('is_active', true)
             ->orderBy('name')
             ->findAll();
-
+        foreach ($products as &$p) {
+            $p = (array) $p;
+            $p['batas'] = $this->hitungBatas((int) $p['id'], (int) ($po['id'] ?? 0))['batas'] ?? null;
+        }
+        unset($p);
         return view('purchasing/orders/form', [
             'title'     => $po ? 'Ubah ' . $po['po_number'] : 'Buat Purchase Order',
             'po'        => $po,
@@ -324,7 +331,7 @@ class PurchaseOrders extends BaseController
         return [['product_id' => '', 'quantity' => 1, 'unit_price' => '', 'item_notes' => '']];
     }
 
-    private function validateInput(): array
+    private function validateInput(int $excludePoId = 0): array
     {
         $rules = [
             'supplier_id' => [
@@ -389,12 +396,7 @@ class PurchaseOrders extends BaseController
             }
 
             $product = (new ProductModel())->find($pid);
-            $maxStock = (int) ($product['max_stock'] ?? 0);
 
-            if ($maxStock > 0 && (int) $qty > $maxStock) {
-                $errors[] = "Item {$no}: kuantitas ({$qty}) melebihi batas maksimum stok ({$maxStock}).";
-                continue;
-            }
 
             if (! ctype_digit($qty) || (int) $qty < 1) {
                 $errors[] = "Item {$no}: kuantitas harus bilangan bulat lebih dari 0.";
@@ -419,6 +421,13 @@ class PurchaseOrders extends BaseController
                 'notes'      => !empty($note) ? $note : ($extractedVariant ?: null),
             ];
         }
+        // Dijumlahkan per produk, agar tidak bisa diakali dengan dua baris
+        $perProduk = [];
+        foreach ($items as $it) {
+            $perProduk[$it['product_id']] = ($perProduk[$it['product_id']] ?? 0) + $it['quantity'];
+        }
+        $errors = array_merge($errors, $this->cekMaxStok($perProduk, $excludePoId));
+
 
         if (! $items && ! $errors) {
             $errors[] = 'Minimal satu item produk harus diisi.';
@@ -447,5 +456,65 @@ class PurchaseOrders extends BaseController
             'unit_price'        => $it['unit_price'],
             'notes'             => $it['notes'],
         ], $items));
+    }
+
+        /** Batas qty PO = max - stok - dalam PO + permintaan SO. Null jika tanpa batas. */
+    private function hitungBatas(int $productId, int $excludePoId = 0): ?array
+    {
+        $r = db_connect()->query("
+            SELECT p.name, p.max_stock,
+                COALESCE((SELECT SUM(quantity_change) FROM stock_movements WHERE product_id = p.id), 0) AS stok,
+                COALESCE((SELECT SUM(GREATEST(poi.quantity - COALESCE(poi.received_quantity, 0), 0))
+                    FROM purchase_order_items poi
+                    JOIN purchase_orders po ON po.id = poi.purchase_order_id
+                    WHERE poi.product_id = p.id AND po.id <> ?
+                      AND po.status IN ('Pending', 'Approved', 'Partially Received')), 0) AS dalam_po,
+                GREATEST(
+                    COALESCE((SELECT SUM(soi.quantity) FROM sales_order_items soi
+                        JOIN sales_orders so ON so.id = soi.sales_order_id
+                        WHERE soi.product_id = p.id AND so.status = 'Open'), 0)
+                  - COALESCE((SELECT -SUM(sm.quantity_change) FROM stock_movements sm
+                        JOIN sales_orders so ON so.id = sm.reference_id
+                        WHERE sm.reference_type = 'sales_order' AND so.status = 'Open'
+                          AND sm.product_id = p.id), 0)
+                , 0) AS permintaan
+            FROM products p
+            WHERE p.id = ?
+        ", [$excludePoId, $productId])->getRowArray();
+
+        if (! $r || (int) $r['max_stock'] <= 0) {
+            return null;
+        }
+
+        $r['batas'] = max(0, $r['max_stock'] - $r['stok'] - $r['dalam_po'] + $r['permintaan']);
+
+        return $r;
+    }
+
+    /** @param array<int,int> $qtyPerProduk */
+    private function cekMaxStok(array $qtyPerProduk, int $excludePoId = 0): array
+    {
+        $errors = [];
+        foreach ($qtyPerProduk as $productId => $qty) {
+            $b = $this->hitungBatas($productId, $excludePoId);
+            if ($b && $qty > $b['batas']) {
+                $errors[] = "{$b['name']}: qty {$qty} melebihi batas {$b['batas']} "
+                    . "(maks {$b['max_stock']}, stok {$b['stok']}, dalam PO {$b['dalam_po']}, permintaan customer {$b['permintaan']}).";
+            }
+        }
+
+        return $errors;
+    }
+
+    private function cekMaxPo(int $poId): array
+    {
+        $qty = [];
+        foreach ($this->items->where('purchase_order_id', $poId)->findAll() as $it) {
+            $it  = (array) $it;
+            $pid = (int) $it['product_id'];
+            $qty[$pid] = ($qty[$pid] ?? 0) + (int) $it['quantity'];
+        }
+
+        return $this->cekMaxStok($qty, $poId);
     }
 }

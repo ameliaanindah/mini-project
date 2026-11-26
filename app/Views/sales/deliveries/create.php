@@ -54,10 +54,11 @@
           <input type="date" name="delivery_date" id="delivery_date" class="form-control"
                  value="<?= esc($tglForm) ?>" required>
         </div>
-        <div class="col-md-2 <?= $hariIni ? 'd-none' : '' ?>" id="wrapJam">
-          <label for="delivery_time" class="form-label">Jam Kirim <span class="text-danger">*</span></label>
+             <div class="col-md-2">
+          <label for="delivery_time" class="form-label">Jam Kirim</label>
           <input type="time" name="delivery_time" id="delivery_time" class="form-control"
-                 value="<?= esc(old('delivery_time', '')) ?>" <?= $hariIni ? 'disabled' : 'required' ?>>
+                 value="<?= esc(old('delivery_time', '')) ?>">
+          <small class="text-muted" id="infoJam"></small>
         </div>
         <div class="col-md-3">
           <label for="notes" class="form-label">Catatan</label>

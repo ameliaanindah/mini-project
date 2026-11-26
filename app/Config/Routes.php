@@ -87,13 +87,14 @@ $routes->get('stocks', 'Stocks::index', ['filter' => 'role:Staf Gudang,Staf Pemb
             $routes->post('orders', 'SalesOrders::store');
             $routes->post('orders/(:num)/cancel', 'SalesOrders::cancel/$1');
         });
-
+$routes->get('orders/(:num)/edit', 'SalesOrders::edit/$1');
+$routes->post('orders/(:num)', 'SalesOrders::update/$1');
         // 2. AKSES LIHAT SAJA (Read-Only) - Tambahkan Staf Pembelian di sini
         $routes->group('', ['filter' => 'role:Admin,Staf Penjualan,Staf Gudang,Staf Pembelian'], static function ($routes) {
             $routes->get('orders', 'SalesOrders::index');
             $routes->get('orders/(:num)', 'SalesOrders::show/$1');
         });
-
+$routes->post('orders/(:num)/items', 'SalesOrderItems::save/$1');
         // 3. AKSES DELIVERY - Hanya Admin & Staf Gudang
         $routes->group('', ['filter' => 'role:Admin,Staf Gudang'], static function ($routes) {
             $routes->get('deliveries/create/(:num)', 'Deliveries::create/$1');
@@ -121,5 +122,12 @@ $routes->get('stocks', 'Stocks::index', ['filter' => 'role:Staf Gudang,Staf Pemb
     $routes->get('manager/overview', 'Manager\Overview::index', ['filter' => 'role:Manajer,Admin']);
 
     $routes->get('delivery', 'Sales\Deliveries::index');
+    $routes->group('inventory', ['filter' => 'auth', 'namespace' => 'App\Controllers\Inventory'], static function ($routes) {
+        // ...baris gr yang sudah ada tetap
+        $routes->get('stocks', 'Stocks::index'); // baris lama, biarkan apa adanya
+        $routes->get('movements', 'Movements::index', ['filter' => 'role:Staf Gudang,Staf Pembelian,Manajer,Admin']);
+    });
     $routes->post('sales/deliveries/cancel/(:num)', 'Sales\Deliveries::cancel/$1');
+
+    
 });

@@ -214,19 +214,26 @@ $hari = [1 => 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
             <div>Catatan: <?= esc($catatan ?: '-') ?></div>
             <div class="text-muted">DO dibuat: <?= date('d/m/Y H:i', strtotime($d['dibuat'])) ?> WIB</div>
 
-            <?php if ($so['status'] === 'Delivered' && $canDeliver): ?>
+            <?php if (str_contains((string) $d['notes'], '[DIBATALKAN')): ?>
+                <span class="badge bg-danger mt-2">DO Dibatalkan</span>
+            <?php elseif ($so['status'] === 'Delivered' && $canDeliver): ?>
                 <form method="post" action="<?= site_url('sales/deliveries/cancel/' . $so['id']) ?>"
                       class="d-flex gap-2 mt-3"
-                      onsubmit="return confirm('Batalkan DO? Stok dikembalikan dan SO menjadi Cancelled.');">
+                      onsubmit="return confirm('Batalkan DO? SO akan kembali Open.');">
                     <?= csrf_field() ?>
                     <input type="text" name="cancel_reason" class="form-control" minlength="5" maxlength="255"
                            placeholder="Alasan pembatalan" required>
                     <button class="btn btn-danger text-nowrap">Batalkan DO</button>
                 </form>
-            <?php elseif ($so['status'] === 'Cancelled'): ?>
-                <span class="badge bg-danger mt-2">DO Dibatalkan</span>
             <?php endif; ?>
         </div>
     </div>
 <?php endforeach; ?>
+
+<?php if ($isOpen && $canSell): ?>
+    <a href="<?= site_url("sales/orders/{$so['id']}/edit") ?>" class="btn btn-warning">
+    <i class="bi bi-pencil me-1"></i>Edit SO
+</a>
+
+<?php endif; ?>
 <?= $this->endSection() ?>

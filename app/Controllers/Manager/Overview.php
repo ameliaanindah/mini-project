@@ -101,7 +101,7 @@ class Overview extends BaseController
             GROUP BY w.name, p.name, sm.variant
             ORDER BY stok, p.name
         ", array_merge([$to], $extra))->getResultArray();
-
+$limit = $this->request->getGet('export') ? '' : 'LIMIT 500';
         $moves = $db->query("
             SELECT sm.created_at AT TIME ZONE 'Asia/Jakarta' AS waktu,
                    COALESCE(w.name, '-') AS warehouse, p.name AS product, sm.variant,
@@ -111,7 +111,7 @@ class Overview extends BaseController
             LEFT JOIN warehouses w ON w.id = sm.warehouse_id
             WHERE $tglWib BETWEEN ? AND ? $filter
             ORDER BY sm.id DESC
-            LIMIT 500
+            $limit
         ", array_merge([$from, $to], $extra))->getResultArray();
 
         // RINGKASAN
@@ -130,7 +130,37 @@ class Overview extends BaseController
         foreach ($stocks as $r) {
             $perGudang[$r['warehouse']] = ($perGudang[$r['warehouse']] ?? 0) + $r['stok'];
         }
+        $export = $this->request->getGet('export');
+        if (in_array($export, ['csv', 'pdf'], true) && in_array(session('role'), ['Manajer', 'Admin'], true)) {
+            $laporan = [
+                'penjualan' => ['Laporan Penjualan', ['No. SO', 'Tanggal', 'Customer', 'Produk', 'Qty', 'Nilai', 'Status'],
+                    array_map(static fn ($r) => [$r['so_number'], $r['order_date'], $r['customer'],
+                        trim($r['product'] . ' ' . $r['variant']), $r['qty'], (float) $r['total'], $r['status']], $sales)],
+                'pembelian' => ['Laporan Pembelian', ['No. PO', 'Tanggal', 'Supplier', 'Produk', 'Qty', 'Diterima', 'Nilai', 'Status'],
+                    array_map(static fn ($r) => [$r['po_number'], $r['order_date'], $r['supplier'],
+                        trim($r['product'] . ' ' . $r['variant']), $r['qty'], $r['received'], (float) $r['total'], $r['status']], $purchases)],
+                'stok' => ['Laporan Stok per ' . $to, ['Gudang', 'Produk', 'Varian', 'Stok'],
+                    array_map(static fn ($r) => [$r['warehouse'], $r['product'], $r['variant'], $r['stok']], $stocks)],
+                'mutasi' => ['Laporan Mutasi Stok', ['Waktu', 'Gudang', 'Produk', 'Varian', 'Tipe', 'Qty', 'Keterangan'],
+                    array_map(static fn ($r) => [substr($r['waktu'], 0, 16), $r['warehouse'], $r['product'], $r['variant'],
+                        $r['movement_type'], $r['quantity_change'], $r['reason']], $moves)],
+                'terlaris' => ['10 Produk Terlaris', ['Produk', 'Qty', 'Nilai'],
+                    array_map(static fn ($r) => [$r['product'], $r['qty'], $r['total']], array_slice($top, 0, 10))],
+            ];
+            $jenis = (string) $this->request->getGet('jenis');
+            $jenis = isset($laporan[$jenis]) ? $jenis : 'penjualan';
 
+            $filter = [];
+            if ($warehouseId) {
+                $filter[] = 'Gudang: ' . ($db->table('warehouses')->where('id', $warehouseId)->get()->getRowArray()['name'] ?? '-');
+            }
+            if ($productId) {
+                $filter[] = 'Produk: ' . ($db->table('products')->where('id', $productId)->get()->getRowArray()['name'] ?? '-');
+            }
+            $periode = "Periode $from s/d $to" . ($filter ? ' | ' . implode(' | ', $filter) : '');
+
+            return $this->unduh($export, "{$jenis}_{$from}_{$to}", $laporan[$jenis], $periode);
+        }
         return view('manager/overview', [
             'title'        => 'Dashboard Manager',
             'from'         => $from,
@@ -160,5 +190,48 @@ class Overview extends BaseController
         $d = \DateTime::createFromFormat('Y-m-d', $v);
 
         return ($d && $d->format('Y-m-d') === $v) ? $v : null;
+    }
+
+        private function unduh(string $format, string $nama, array $laporan, string $periode)
+    {
+        [$judul, $kolom, $baris] = $laporan;
+
+        if ($format === 'csv') {
+            $f = fopen('php://temp', 'r+');
+            fwrite($f, "\xEF\xBB\xBF");
+            fputcsv($f, $kolom, ';', '"', '');
+            foreach ($baris as $b) {
+                // Cegah teks dibaca sebagai rumus di Excel
+                $b = array_map(static fn ($v) => ! is_numeric($v) && preg_match('/^[=+\-@]/', (string) $v) ? "'" . $v : $v, $b);
+                fputcsv($f, $b, ';', '"', '');
+            }
+            rewind($f);
+
+            return $this->response->download("$nama.csv", stream_get_contents($f));
+        }
+
+        $html = '<style>body{font-family:sans-serif;font-size:10px}table{width:100%;border-collapse:collapse}'
+            . 'th,td{border:1px solid #999;padding:4px;text-align:left}th{background:#eee}</style>'
+            . '<h2>' . esc($judul) . '</h2><p>' . esc($periode) . '</p><table><thead><tr>';
+        foreach ($kolom as $k) {
+            $html .= '<th>' . esc($k) . '</th>';
+        }
+        $html .= '</tr></thead><tbody>';
+        foreach ($baris as $b) {
+            $html .= '<tr>';
+            foreach ($b as $i => $v) {
+                $v = $kolom[$i] === 'Nilai' ? rupiah($v) : (string) $v;
+                $html .= '<td>' . esc($v) . '</td>';
+            }
+            $html .= '</tr>';
+        }
+        $html .= '</tbody></table>';
+
+        $pdf = new \Dompdf\Dompdf();
+        $pdf->loadHtml($html);
+        $pdf->setPaper('A4', 'landscape');
+        $pdf->render();
+
+        return $this->response->download("$nama.pdf", $pdf->output());
     }
 }

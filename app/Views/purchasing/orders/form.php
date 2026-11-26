@@ -18,6 +18,9 @@ $renderRow = function (array $r) use ($products): string {
                                         <option value="<?= esc($p['id']) ?>"
                             data-price="<?= esc($p['purchase_price']) ?>"
                             data-unit="<?= esc($p['unit']) ?>"
+                            data-unit="<?= esc($p['unit']) ?>"
+data-limit="<?= esc($p['batas'] ?? '') ?>"
+                            data-limit="<?= esc($p['batas'] ?? '') ?>"
                             data-max="<?= esc($p['max_stock'] ?? 0) ?>"
                             data-current-stock="<?= esc($p['stock'] ?? 0) ?>"
                             <?= (string) ($r['product_id'] ?? '') === (string) $p['id'] ? 'selected' : '' ?>>
@@ -160,8 +163,10 @@ document.addEventListener('DOMContentLoaded', function () {
             const price = parseFloat(tr.querySelector('.price').value) || 0;
             const opt   = tr.querySelector('.product').selectedOptions[0];
             
-            if (tr.querySelector('.unit')) {
-                tr.querySelector('.unit').textContent = opt && opt.value ? (opt.dataset.unit || '') : '';
+ {
+tr.querySelector('.unit').textContent = opt && opt.value
+    ? (opt.dataset.unit || '') + (opt.dataset.limit !== '' ? ' · maks pesan ' + opt.dataset.limit : '')
+    : '';
             }
             
             tr.querySelector('.subtotal').textContent = fmt(qty * price);

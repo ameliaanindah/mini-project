@@ -443,7 +443,118 @@ class SalesOrders extends BaseController
             'items' => array_values($items),
         ];
     }
+    public function edit(int $id)
+    {
+        $so = db_connect()->table('sales_orders')->where('id', $id)->get()->getRowArray();
 
+        if (! $so || $so['status'] !== 'Open') {
+            return redirect()->to('/sales/orders/' . $id)->with('error', 'Hanya SO Open yang bisa diedit.');
+        }
+
+        return $this->renderForm($so);
+    }
+
+    public function update(int $id)
+    {
+        $back   = '/sales/orders/' . $id . '/edit';
+        $result = $this->validateInput();
+        if (isset($result['errors'])) {
+            return redirect()->to($back)->withInput()->with('errors', $result['errors']);
+        }
+
+        $db = db_connect();
+        $db->transException(true);
+        $db->transBegin();
+
+        try {
+            $so = $db->query('SELECT so_number, status FROM sales_orders WHERE id = ? FOR UPDATE', [$id])->getRowArray();
+            if (! $so || $so['status'] !== 'Open') {
+                throw new \RuntimeException('Hanya SO Open yang bisa diedit.');
+            }
+
+            $old = $db->table('sales_order_items')->where('sales_order_id', $id)->get()->getResultArray();
+
+            $ids = array_unique(array_merge(array_column($old, 'product_id'), array_column($result['items'], 'product_id')));
+            $ids = array_map('intval', $ids);
+            sort($ids);
+            $db->query('SELECT id FROM products WHERE id IN (' . implode(',', $ids) . ') ORDER BY id FOR UPDATE');
+
+            // 1. Lepas stok yang masih dipesan SO ini
+            $db->query("
+                INSERT INTO stock_movements
+                    (product_id, variant, warehouse_id, movement_type, quantity_change,
+                     reference_type, reference_id, reason, created_by)
+                SELECT product_id, variant, warehouse_id, 'IN', -SUM(quantity_change),
+                       'sales_order', ?, ?, ?
+                FROM stock_movements
+                WHERE reference_type = 'sales_order' AND reference_id = ?
+                GROUP BY product_id, variant, warehouse_id
+                HAVING SUM(quantity_change) < 0
+            ", [$id, 'Edit ' . $so['so_number'], session('user_id'), $id]);
+
+            // 2. Perbarui header
+            $this->sos->update($id, $result['header']);
+
+            // 3. Cocokkan item lama dengan item baru
+            $sisa = [];
+            foreach ($old as $o) {
+                $sisa[$o['product_id'] . '|' . $o['variant']][] = $o;
+            }
+
+            $baru = [];
+            foreach ($result['items'] as $it) {
+                $key = $it['product_id'] . '|' . $it['variant'];
+
+                if (empty($sisa[$key])) {
+                    $baru[] = $it;
+                    continue;
+                }
+
+                $lama = array_shift($sisa[$key]);
+                $data = ['quantity' => $it['quantity']];
+                foreach (['unit_price', 'warehouse_id'] as $col) {
+                    if (isset($it[$col]) && array_key_exists($col, $lama)) {
+                        $data[$col] = $it[$col];
+                    }
+                }
+                $db->table('sales_order_items')->where('id', $lama['id'])->update($data);
+            }
+
+            // 4. Hapus item yang dibuang
+            foreach ($sisa as $list) {
+                foreach ($list as $o) {
+                    if ($db->table('delivery_items')->where('sales_order_item_id', $o['id'])->countAllResults()) {
+                        throw new \RuntimeException('Barang yang pernah masuk DO tidak bisa dihapus atau diganti. Qty-nya masih bisa diubah.');
+                    }
+                    $db->table('sales_order_items')->where('id', $o['id'])->delete();
+                }
+            }
+
+            if ($baru) {
+                $this->insertItems($id, $baru);
+            }
+
+            // 5. Pesan ulang stok sesuai item terbaru
+            foreach ($result['items'] as $it) {
+                StockReservation::reserve(
+                    $id,
+                    $it['product_id'],
+                    $it['variant'],
+                    $it['quantity'],
+                    'Pemesanan ' . $so['so_number']
+                );
+            }
+
+            $db->transCommit();
+        } catch (\Throwable $e) {
+            $db->transRollback();
+            log_message('error', 'Gagal mengubah SO: {msg}', ['msg' => $e->getMessage()]);
+
+            return redirect()->to($back)->withInput()->with('error', 'SO gagal diubah: ' . $e->getMessage());
+        }
+
+        return redirect()->to('/sales/orders/' . $id)->with('success', "SO {$so['so_number']} berhasil diubah.");
+    }
     private function insertItems(int $soId, array $items): void
     {
         // Lewat query builder supaya kolom warehouse_id dan variant tidak terbuang

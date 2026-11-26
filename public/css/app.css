@@ -16,7 +16,7 @@
     --accent: #E77B99;
 
     /* Background */
-    --bg: #FDF7F9;
+    --bg: #ffffff;
     --white: #FFFFFF;
     --sidebar: #FFFFFF;
 
@@ -1466,4 +1466,184 @@ body {
 .brand-info {
     margin: 0;
     padding: 0;
+}
+
+/* ========== TEMA BARU ========== */
+body { background: #f2f4fb; font-size: 14px; color: #2f3150; }
+
+/* Sidebar gelap */
+body .sidebar { background: linear-gradient(180deg,#2d1b3d 0%,#4a1f45 55%,#6d2550 100%); border: 0; }
+body .sidebar .brand, body .sidebar-footer { border-color: rgba(255,255,255,.1); }
+body .sidebar .brand-info h6 { color: #fff; font-size: 17px; }
+body .sidebar .brand-info span, body .sidebar .nav-caption, body .sidebar .nav-section { color: rgba(255,255,255,.5); font-size: 10px; }
+body .sidebar-profile, body .footer-card { background: rgba(255,255,255,.09); border: 0; }
+body .sidebar .profile-info strong, body .sidebar .footer-card strong { color: #fff; font-size: 12px; }
+body .sidebar .profile-info span, body .sidebar .footer-card span { color: rgba(255,255,255,.6); }
+body .sidebar .nav-link { color: rgba(255,255,255,.75); font-size: 13px; border-radius: 12px; }
+body .sidebar .nav-link:hover { color: #fff; background: rgba(255,255,255,.12); transform: translateX(5px); }
+body .sidebar .nav-link.active { color: #fff; background: linear-gradient(135deg,#ff6f9c,#d63a6f); box-shadow: 0 8px 20px rgba(255,80,140,.35); }
+body .sidebar .nav-link.active .nav-icon, body .sidebar .active-indicator { color: #fff; }
+body .sidebar .active-indicator { background: #fff; }
+
+/* Topbar dan konten */
+body .topbar { border: 0; box-shadow: 0 4px 20px rgba(45,27,61,.07); }
+body .page-heading h5 { font-size: 18px; color: #2d1b3d; }
+body .page-content { padding: 24px; animation: muncul .45s ease; }
+@keyframes muncul { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* Kartu */
+body .card { border: 0; border-radius: 18px; box-shadow: 0 8px 28px rgba(45,50,100,.08); }
+body .card:hover { box-shadow: 0 14px 36px rgba(45,50,100,.14); }
+body .card-header { font-size: 14px; padding: 16px 20px; border-color: #eef0f8; }
+
+/* Kartu statistik bergradasi (semua dashboard) */
+body .card[style*="border-left"], body .card.grad {
+  border: 0 !important; color: #fff; position: relative; transition: .25s; }
+body .card[style*="border-left"]:hover, body .card.grad:hover { transform: translateY(-6px); }
+body .card[style*="border-left"]::after, body .card.grad::after {
+  content: ''; position: absolute; width: 130px; height: 130px; right: -35px; top: -45px;
+  border-radius: 50%; background: rgba(255,255,255,.16); pointer-events: none; }
+body .row > div:nth-child(4n+1) > .card[style*="border-left"], body .grad-pink { background: linear-gradient(135deg,#ff7aa8,#c92f6d); }
+body .row > div:nth-child(4n+2) > .card[style*="border-left"], body .grad-blue { background: linear-gradient(135deg,#4fb8ff,#4361ee); }
+body .row > div:nth-child(4n+3) > .card[style*="border-left"], body .grad-green { background: linear-gradient(135deg,#3ddc97,#0f9b8e); }
+body .row > div:nth-child(4n) > .card[style*="border-left"], body .grad-orange { background: linear-gradient(135deg,#ffbd4a,#f4682c); }
+body .card[style*="border-left"] .text-muted, body .card.grad .text-muted { color: rgba(255,255,255,.88) !important; }
+body .card[style*="border-left"] i { color: #fff !important; }
+body .card[style*="border-left"] .rounded-circle { background: rgba(255,255,255,.22) !important; }
+.grad .angka { font-size: 22px; font-weight: 700; }
+.grad .ikon { font-size: 32px; opacity: .85; }
+
+/* Tabel */
+body .table { font-size: 13px; }
+body .table thead th { background: #f4f2fb; color: #6b5f8a; font-size: 11px; border: 0; padding: 13px 15px; }
+body .table tbody td { padding: 12px 15px; border-color: #eef0f8; }
+body .table-hover tbody tr:hover > * { background: #fff0f5; }
+
+/* Form, tombol, badge, tab */
+body .form-label { font-size: 12px; }
+body .form-control, body .form-select { font-size: 13px; border-radius: 12px; border-color: #e4e5f1; }
+body .btn { font-size: 13px; border-radius: 12px; }
+body .btn:hover { transform: translateY(-2px); box-shadow: 0 7px 16px rgba(45,50,100,.18); }
+body .btn-primary { background: linear-gradient(135deg,#ff6f9c,#c92f6d); border: 0; color: #fff; }
+body .btn-success { background: linear-gradient(135deg,#3ddc97,#0f9b8e); border: 0; }
+body .btn-danger { background: linear-gradient(135deg,#ff7676,#d9304f); border: 0; }
+body .badge { font-size: 11px; border-radius: 20px; }
+body .nav-pills .nav-link { border-radius: 30px; color: #6b6f90; font-size: 13px; }
+body .nav-pills .nav-link.active { background: linear-gradient(135deg,#ff6f9c,#c92f6d); color: #fff; }
+th.urut { cursor: pointer; user-select: none; }
+th.urut::after { content: ' ↕'; opacity: .4; }
+.bar { height: 8px; border-radius: 10px; background: #eef0f8; }
+.bar span { display: block; height: 100%; border-radius: 10px; background: linear-gradient(90deg,#ff7aa8,#7b5cff); }
+
+/* ===== TAMBAHAN: Tabel bergaris dan badge gradasi ===== */
+body .table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid #e3e6ef;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Header gradasi */
+body .table > thead th {
+  background: linear-gradient(135deg, #e0567f, #a52a55);
+  color: #fff;
+  padding: 12px 14px;
+  letter-spacing: .6px;
+  border-right: 1px solid rgba(255,255,255,.18);
+}
+body .table > thead th:last-child { border-right: 0; }
+
+/* Garis antar baris dan kolom */
+body .table > tbody td {
+  padding: 11px 14px;
+  border-bottom: 1px solid #e9ecf3;
+  border-right: 1px solid #f0f2f8;
+}
+body .table > tbody td:last-child { border-right: 0; }
+body .table > tbody tr:last-child td { border-bottom: 0; }
+
+/* Baris selang-seling */
+body .table > tbody tr:nth-child(even) > td { background: #fafbfe; }
+body .table > tbody tr:nth-child(odd) > td  { background: #fff; }
+body .table-hover > tbody tr:hover > td { background: #fff3f7; }
+
+/* Link nomor SO */
+body .table a { color: #c2356a; font-weight: 500; text-decoration: none; }
+body .table a:hover { text-decoration: underline; }
+
+/* Badge gradasi */
+body .badge {
+  font-weight: 600;
+  font-size: 11.5px;
+  padding: 6px 12px;
+  color: #fff;
+  letter-spacing: .2px;
+  box-shadow: 0 3px 8px rgba(31,45,91,.15);
+}
+body .badge.bg-success   { background: linear-gradient(135deg,#43d9a3,#139a74) !important; }
+body .badge.bg-danger    { background: linear-gradient(135deg,#ff7a7a,#d62839) !important; }
+body .badge.bg-warning   { background: linear-gradient(135deg,#ffc857,#f27a2a) !important; color: #fff !important; }
+body .badge.bg-primary   { background: linear-gradient(135deg,#4facfe,#3a6ee8) !important; }
+body .badge.bg-info      { background: linear-gradient(135deg,#5ee7df,#2b9ec9) !important; color: #fff !important; }
+body .badge.bg-secondary { background: linear-gradient(135deg,#a0a6bd,#6b7190) !important; }
+body .badge.bg-dark      { background: linear-gradient(135deg,#4a4e69,#22223b) !important; }
+
+
+/* ALERT GRADIENT */
+.alert {
+    border: 1px solid transparent;
+    border-radius: 12px;
+    padding: 15px 18px;
+    font-weight: 500;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+/* SUCCESS - HIJAU */
+.alert-success {
+    background: linear-gradient(110deg, #d1fae5 0%, #86efac 50%, #bbf7d0 100%);
+    color: #065f46;
+    border-color: #6ee7b7;
+}
+
+/* DANGER - MERAH */
+.alert-danger {
+    background: linear-gradient(110deg, #fee2e2 0%, #fca5a5 50%, #fecaca 100%);
+    color: #991b1b;
+    border-color: #fca5a5;
+}
+
+/* WARNING - KUNING */
+.alert-warning {
+    background: linear-gradient(110deg, #fef3c7 0%, #fde68a 50%, #fef08a 100%);
+    color: #78350f;
+    border-color: #fcd34d;
+}
+
+/* INFO - BIRU */
+.alert-info {
+    background: linear-gradient(110deg, #dbeafe 0%, #93c5fd 50%, #bfdbfe 100%);
+    color: #1e40af;
+    border-color: #93c5fd;
+}
+
+/* CARD GLOBAL - HANYA SHADOW DAN BORDER */
+.card {
+    border: 1px solid #e5e7eb !important;
+    border-radius: 16px;
+    box-shadow:
+        0 3px 8px rgba(31, 41, 55, 0.07),
+        0 8px 20px rgba(31, 41, 55, 0.09) !important;
+    transition: box-shadow 0.25s ease;
+}
+
+/* CARD PUTIH */
+.card:not([style*="background-color"]) {
+    background-color: #ffffff;
+}
+
+/* HEADER CARD */
+.card-header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #edf0f4;
 }

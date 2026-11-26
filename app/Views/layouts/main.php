@@ -49,6 +49,7 @@ $menus = [
         ['label' => 'Penerimaan Barang', 'icon' => 'bi-box-arrow-in-down', 'url' => 'inventory/gr'],
         ['label' => 'Riwayat Penerimaan', 'icon' => 'bi-clock-history', 'url' => 'inventory/gr/history'],
         ['label' => 'Stok Gudang', 'icon' => 'bi-boxes', 'url' => 'inventory/stocks'],
+        ['label' => 'Mutasi Stok', 'icon' => 'bi-arrow-left-right', 'url' => 'inventory/movements'],
         ['section' => 'Pengiriman'],
 ['label' => 'Pengiriman (DO)', 'icon' => 'bi-truck', 'url' => 'delivery', 'match' => ['sales/deliveries']], 
     ],
@@ -100,6 +101,7 @@ foreach ($menuItems as $it) {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link href="<?= base_url('css/app.css') ?>" rel="stylesheet">
+    <link rel="stylesheet" href="<?= base_url('assets/css/theme.css') ?>?v=1">
 </head>
 <body>
     <div class="sidebar-backdrop" id="backdrop"></div>

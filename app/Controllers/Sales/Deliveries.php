@@ -53,7 +53,7 @@ class Deliveries extends BaseController
         }
 
         $db = db_connect();
-        if ($db->table('deliveries')->where('sales_order_id', $soId)->countAllResults() > 0) {
+if ($db->table('deliveries')->where('sales_order_id', $soId)->where("COALESCE(notes, '') NOT LIKE '%[DIBATALKAN%'", null, false)->countAllResults() > 0) {
             return redirect()->to('/sales/orders/' . $soId)
                 ->with('error', "SO {$so['so_number']} sudah memiliki Delivery.");
         }
@@ -68,6 +68,7 @@ class Deliveries extends BaseController
         ]);
     }
 
+    
     public function store()
     {
         $soId = (int) $this->request->getPost('sales_order_id');
@@ -120,7 +121,7 @@ class Deliveries extends BaseController
             }
 
             // 2. Satu Delivery per SO
-            if ($db->table('deliveries')->where('sales_order_id', $soId)->countAllResults() > 0) {
+    if ($db->table('deliveries')->where('sales_order_id', $soId)->where("COALESCE(notes, '') NOT LIKE '%[DIBATALKAN%'", null, false)->countAllResults() > 0) {
                 $db->transRollback();
                 return redirect()->to('/sales/orders/' . $soId)
                     ->with('error', "SO {$so['so_number']} sudah memiliki Delivery.");
@@ -167,9 +168,10 @@ class Deliveries extends BaseController
                 return redirect()->to($back)->withInput()->with('error', implode(' ', $errors));
             }
 $now = new \DateTime('now', new \DateTimeZone('Asia/Jakarta'));
-$jam = $date === $now->format('Y-m-d')
-    ? $now->format('H:i')
-    : (string) service('request')->getPost('delivery_time');
+$jam = (string) service('request')->getPost('delivery_time');
+if ($jam === '' && $date === $now->format('Y-m-d')) {
+    $jam = $now->format('H:i');
+}
 
 if (preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', $jam)) {
     $notes = trim("Jam kirim: {$jam} WIB. " . $notes);
@@ -250,34 +252,40 @@ if (preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', $jam)) {
             $so = $db->query('SELECT so_number, status FROM sales_orders WHERE id = ? FOR UPDATE', [$soId])->getRowArray();
 
             if (! $so || $so['status'] !== 'Delivered') {
-                throw new \RuntimeException('Hanya SO Delivered yang bisa dibatalkan.');
+                throw new \RuntimeException('Hanya SO Delivered yang bisa dibatalkan DO-nya.');
             }
 
-            // Kembalikan stok yang pernah dipotong untuk SO ini
-            $db->query("
-                INSERT INTO stock_movements
-                    (product_id, variant, warehouse_id, movement_type, quantity_change,
-                     reference_type, reference_id, reason, created_by)
-                SELECT product_id, variant, warehouse_id, 'ADJUST', -SUM(quantity_change),
-                       'ADJUSTMENT', NULL, ?, ?
-                FROM stock_movements
-                WHERE (reference_type = 'DELIVERY'
-                       AND reference_id IN (SELECT id FROM deliveries WHERE sales_order_id = ?))
-                   OR (reference_type = 'sales_order' AND reference_id = ?)
-                GROUP BY product_id, variant, warehouse_id
-                HAVING SUM(quantity_change) < 0
-            ", ['Batal DO untuk ' . $so['so_number'] . ': ' . $alasan, $userId, $soId, $soId]);
+            // Hanya DO yang belum dibatalkan, agar stok tidak kembali dua kali
+            $dos = $db->query("
+                SELECT id, delivery_number FROM deliveries
+                WHERE sales_order_id = ? AND COALESCE(notes, '') NOT LIKE '%[DIBATALKAN%'
+            ", [$soId])->getResultArray();
 
-            if ($db->affectedRows() < 1) {
-                throw new \RuntimeException('Tidak ada catatan potong stok untuk SO ini.');
+            if (! $dos) {
+                throw new \RuntimeException('Tidak ada DO aktif.');
             }
 
-            $db->query("
-                UPDATE sales_orders
-                SET status = 'Cancelled', cancel_reason = ?, cancelled_at = now(),
-                    cancelled_by = ?, updated_at = now()
-                WHERE id = ?
-            ", [mb_substr($alasan, 0, 255), $userId, $soId]);
+            foreach ($dos as $do) {
+                $db->query("
+                    INSERT INTO stock_movements
+                        (product_id, variant, warehouse_id, movement_type, quantity_change,
+                         reference_type, reference_id, reason, created_by)
+                    SELECT product_id, variant, warehouse_id, 'ADJUST', -SUM(quantity_change),
+                           'ADJUSTMENT', NULL, ?, ?
+                    FROM stock_movements
+                    WHERE reference_type = 'DELIVERY' AND reference_id = ?
+                    GROUP BY product_id, variant, warehouse_id
+                    HAVING SUM(quantity_change) < 0
+                ", ['Batal ' . $do['delivery_number'] . ' untuk ' . $so['so_number'] . ': ' . $alasan, $userId, $do['id']]);
+
+                $db->query("
+                    UPDATE deliveries
+                    SET notes = TRIM(COALESCE(notes, '') || ' [DIBATALKAN: ' || ? || ']'), updated_at = now()
+                    WHERE id = ?
+                ", [$alasan, $do['id']]);
+            }
+
+            $db->query("UPDATE sales_orders SET status = 'Open', updated_at = now() WHERE id = ?", [$soId]);
 
             $db->transCommit();
         } catch (\Throwable $e) {
@@ -288,7 +296,7 @@ if (preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', $jam)) {
         }
 
         return redirect()->to(site_url('sales/orders/' . $soId))
-            ->with('success', 'DO dibatalkan dan stok dikembalikan. Silakan buat SO baru.');
+            ->with('success', 'DO dibatalkan. SO kembali Open dengan nomor yang sama.');
     }
 
     /**
