@@ -14,12 +14,15 @@ class Product extends Migration
             'code'           => ['type' => 'VARCHAR', 'constraint' => 30],
             'name'           => ['type' => 'VARCHAR', 'constraint' => 150],
             'category_id'    => ['type' => 'BIGINT'],
-            'unit'           => ['type' => 'VARCHAR', 'constraint' => 20],
             'purchase_price' => ['type' => 'NUMERIC', 'constraint' => '15,2', 'null' => false, 'default' => 0],
             'selling_price'  => ['type' => 'NUMERIC', 'constraint' => '15,2', 'null' => false, 'default' => 0],
             'is_active'      => ['type' => 'BOOLEAN', 'null' => false, 'default' => new RawSql('true')],
             'created_at'     => ['type' => 'TIMESTAMPTZ', 'null' => false, 'default' => new RawSql('now()')],
             'updated_at'     => ['type' => 'TIMESTAMPTZ', 'null' => false, 'default' => new RawSql('now()')],
+            'min_stock'      => ['type' => 'INTEGER', 'null' => true, 'default' => 0],
+            'max_stock'      => ['type' => 'INTEGER', 'null' => true, 'default' => 100],
+            'stock'          => ['type' => 'INTEGER', 'null' => true, 'default' => 0],
+            'unit_id'        => ['type' => 'BIGINT', 'null' => true],
         ]);
         $this->forge->addKey('id', true);
         $this->forge->addUniqueKey('code');

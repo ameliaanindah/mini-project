@@ -15,12 +15,13 @@ class CreatePurchaseOrderItems extends Migration
             'product_id'        => ['type' => 'BIGINT'],
             'quantity'          => ['type' => 'INTEGER'],
             'unit_price'        => ['type' => 'NUMERIC', 'constraint' => '15,2'],
-            'received_quantity' => ['type' => 'INTEGER', 'default' => 0],
+            'received_quantity' => ['type' => 'INTEGER', 'null' => false, 'default' => 0],
             'created_at'        => ['type' => 'TIMESTAMPTZ', 'default' => new RawSql('now()')],
             'updated_at'        => ['type' => 'TIMESTAMPTZ', 'default' => new RawSql('now()')],
+            // dipakai sebagai varian/catatan; dibaca trigger fn_stock_variant_from_gr
+            'notes'             => ['type' => 'VARCHAR', 'constraint' => 255, 'null' => true],
         ]);
         $this->forge->addKey('id', true);
-        $this->forge->addUniqueKey(['purchase_order_id', 'product_id']);
         $this->forge->addKey('product_id');
         $this->forge->addForeignKey('purchase_order_id', 'purchase_orders', 'id', 'RESTRICT', 'CASCADE');
         $this->forge->addForeignKey('product_id', 'products', 'id', 'RESTRICT', 'RESTRICT');

@@ -13,7 +13,7 @@ class RoleSeeder extends Seeder
             ['name' => 'Staf Pembelian', 'description' => 'Membuat dan menyetujui Purchase Order'],
             ['name' => 'Staf Gudang',    'description' => 'Mencatat Goods Receipt dan Delivery'],
             ['name' => 'Staf Penjualan', 'description' => 'Membuat Sales Order'],
-            ['name' => 'Manajer',        'description' => 'Melihat laporan (read only)'],
+            ['name' => 'Manager',        'description' => 'Melihat laporan (read only)'],
         ];
 
         foreach ($roles as $role) {

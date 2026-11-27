@@ -1,0 +1,1221 @@
+DEBUG - 2026-11-27 08:09:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 08:09:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 08:09:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 08:09:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 08:09:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 08:09:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 08:42:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 08:59:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 08:59:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 08:59:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 08:59:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 08:59:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 08:59:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2026-11-27 08:59:28 --> pg_query(): Query failed: ERROR:  column products.unit_id does not exist
+LINE 4: LEFT JOIN &quot;units&quot; ON &quot;units&quot;.&quot;id&quot; = &quot;products&quot;.&quot;unit_id&quot;
+                                            ^
+HINT:  Perhaps you meant to reference the column &quot;products.unit&quot;.
+in SYSTEMPATH\Database\Postgre\Connection.php on line 210.
+ 1 SYSTEMPATH\Database\BaseConnection.php(928): CodeIgniter\Database\Postgre\Connection->execute('SELECT "products".*, "categories"."name" AS "category_name", "units"."name" AS "unit_name"
+FROM "products"
+JOIN "categories" ON "categories"."id" = "products"."category_id"
+LEFT JOIN "units" ON "units"."id" = "products"."unit_id"
+ORDER BY "products"."code"')
+ 2 SYSTEMPATH\Database\BaseConnection.php(845): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT "products".*, "categories"."name" AS "category_name", "units"."name" AS "unit_name"
+FROM "products"
+JOIN "categories" ON "categories"."id" = "products"."category_id"
+LEFT JOIN "units" ON "units"."id" = "products"."unit_id"
+ORDER BY "products"."code"')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT "products".*, "categories"."name" AS "category_name", "units"."name" AS "unit_name"
+FROM "products"
+JOIN "categories" ON "categories"."id" = "products"."category_id"
+LEFT JOIN "units" ON "units"."id" = "products"."unit_id"
+ORDER BY "products"."code"', [], false)
+ 4 SYSTEMPATH\Model.php(256): CodeIgniter\Database\BaseBuilder->get()
+ 5 SYSTEMPATH\BaseModel.php(676): CodeIgniter\Model->doFindAll(0, 0)
+ 6 APPPATH\Controllers\Master\Products.php(28): CodeIgniter\BaseModel->findAll()
+ 7 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Master\Products->index()
+ 8 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master\Products))
+ 9 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+13 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+CRITICAL - 2026-11-27 08:59:28 --> CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  column products.unit_id does not exist
+LINE 4: LEFT JOIN &quot;units&quot; ON &quot;units&quot;.&quot;id&quot; = &quot;products&quot;.&quot;unit_id&quot;
+                                            ^
+HINT:  Perhaps you meant to reference the column &quot;products.unit&quot;.
+[Method: GET, Route: master/products]
+in SYSTEMPATH\Database\BaseConnection.php on line 883.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT "products".*, "categories"."name" AS "category_name", "units"."name" AS "unit_name"
+FROM "products"
+JOIN "categories" ON "categories"."id" = "products"."category_id"
+LEFT JOIN "units" ON "units"."id" = "products"."unit_id"
+ORDER BY "products"."code"', [], false)
+ 2 SYSTEMPATH\Model.php(256): CodeIgniter\Database\BaseBuilder->get()
+ 3 SYSTEMPATH\BaseModel.php(676): CodeIgniter\Model->doFindAll(0, 0)
+ 4 APPPATH\Controllers\Master\Products.php(28): CodeIgniter\BaseModel->findAll()
+ 5 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Master\Products->index()
+ 6 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master\Products))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+CRITICAL - 2026-11-27 08:59:28 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  column products.unit_id does not exist
+LINE 4: LEFT JOIN &quot;units&quot; ON &quot;units&quot;.&quot;id&quot; = &quot;products&quot;.&quot;unit_id&quot;
+                                            ^
+HINT:  Perhaps you meant to reference the column &quot;products.unit&quot;.
+in SYSTEMPATH\Database\Postgre\Connection.php on line 228.
+ 1 SYSTEMPATH\Database\BaseConnection.php(928): CodeIgniter\Database\Postgre\Connection->execute('SELECT "products".*, "categories"."name" AS "category_name", "units"."name" AS "unit_name"
+FROM "products"
+JOIN "categories" ON "categories"."id" = "products"."category_id"
+LEFT JOIN "units" ON "units"."id" = "products"."unit_id"
+ORDER BY "products"."code"')
+ 2 SYSTEMPATH\Database\BaseConnection.php(845): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT "products".*, "categories"."name" AS "category_name", "units"."name" AS "unit_name"
+FROM "products"
+JOIN "categories" ON "categories"."id" = "products"."category_id"
+LEFT JOIN "units" ON "units"."id" = "products"."unit_id"
+ORDER BY "products"."code"')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT "products".*, "categories"."name" AS "category_name", "units"."name" AS "unit_name"
+FROM "products"
+JOIN "categories" ON "categories"."id" = "products"."category_id"
+LEFT JOIN "units" ON "units"."id" = "products"."unit_id"
+ORDER BY "products"."code"', [], false)
+ 4 SYSTEMPATH\Model.php(256): CodeIgniter\Database\BaseBuilder->get()
+ 5 SYSTEMPATH\BaseModel.php(676): CodeIgniter\Model->doFindAll(0, 0)
+ 6 APPPATH\Controllers\Master\Products.php(28): CodeIgniter\BaseModel->findAll()
+ 7 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Master\Products->index()
+ 8 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master\Products))
+ 9 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+13 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+CRITICAL - 2026-11-27 08:59:28 --> [Caused by] ErrorException: pg_query(): Query failed: ERROR:  column products.unit_id does not exist
+LINE 4: LEFT JOIN &quot;units&quot; ON &quot;units&quot;.&quot;id&quot; = &quot;products&quot;.&quot;unit_id&quot;
+                                            ^
+HINT:  Perhaps you meant to reference the column &quot;products.unit&quot;.
+in SYSTEMPATH\Database\Postgre\Connection.php on line 210.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Query failed: ERROR:  column products.unit_id does not exist
+LINE 4: LEFT JOIN &quot;units&quot; ON &quot;units&quot;.&quot;id&quot; = &quot;products&quot;.&quot;unit_id&quot;
+                                            ^
+HINT:  Perhaps you meant to reference the column &quot;products.unit&quot;.', 'C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\system\\Database\\Postgre\\Connection.php', 210)
+ 2 SYSTEMPATH\Database\Postgre\Connection.php(210): pg_query(Object(PgSql\Connection), 'SELECT "products".*, "categories"."name" AS "category_name", "units"."name" AS "unit_name"
+FROM "products"
+JOIN "categories" ON "categories"."id" = "products"."category_id"
+LEFT JOIN "units" ON "units"."id" = "products"."unit_id"
+ORDER BY "products"."code"')
+ 3 SYSTEMPATH\Database\BaseConnection.php(928): CodeIgniter\Database\Postgre\Connection->execute('SELECT "products".*, "categories"."name" AS "category_name", "units"."name" AS "unit_name"
+FROM "products"
+JOIN "categories" ON "categories"."id" = "products"."category_id"
+LEFT JOIN "units" ON "units"."id" = "products"."unit_id"
+ORDER BY "products"."code"')
+ 4 SYSTEMPATH\Database\BaseConnection.php(845): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT "products".*, "categories"."name" AS "category_name", "units"."name" AS "unit_name"
+FROM "products"
+JOIN "categories" ON "categories"."id" = "products"."category_id"
+LEFT JOIN "units" ON "units"."id" = "products"."unit_id"
+ORDER BY "products"."code"')
+ 5 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT "products".*, "categories"."name" AS "category_name", "units"."name" AS "unit_name"
+FROM "products"
+JOIN "categories" ON "categories"."id" = "products"."category_id"
+LEFT JOIN "units" ON "units"."id" = "products"."unit_id"
+ORDER BY "products"."code"', [], false)
+ 6 SYSTEMPATH\Model.php(256): CodeIgniter\Database\BaseBuilder->get()
+ 7 SYSTEMPATH\BaseModel.php(676): CodeIgniter\Model->doFindAll(0, 0)
+ 8 APPPATH\Controllers\Master\Products.php(28): CodeIgniter\BaseModel->findAll()
+ 9 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Master\Products->index()
+10 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master\Products))
+11 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+12 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+13 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+14 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+15 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-27 09:00:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2026-11-27 09:00:34 --> pg_query(): Query failed: ERROR:  column products.unit_id does not exist
+LINE 4: LEFT JOIN &quot;units&quot; ON &quot;units&quot;.&quot;id&quot; = &quot;products&quot;.&quot;unit_id&quot;
+                                            ^
+HINT:  Perhaps you meant to reference the column &quot;products.unit&quot;.
+in SYSTEMPATH\Database\Postgre\Connection.php on line 210.
+ 1 SYSTEMPATH\Database\BaseConnection.php(928): CodeIgniter\Database\Postgre\Connection->execute('SELECT "products".*, "categories"."name" AS "category_name", "units"."name" AS "unit_name"
+FROM "products"
+JOIN "categories" ON "categories"."id" = "products"."category_id"
+LEFT JOIN "units" ON "units"."id" = "products"."unit_id"
+ORDER BY "products"."code"')
+ 2 SYSTEMPATH\Database\BaseConnection.php(845): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT "products".*, "categories"."name" AS "category_name", "units"."name" AS "unit_name"
+FROM "products"
+JOIN "categories" ON "categories"."id" = "products"."category_id"
+LEFT JOIN "units" ON "units"."id" = "products"."unit_id"
+ORDER BY "products"."code"')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT "products".*, "categories"."name" AS "category_name", "units"."name" AS "unit_name"
+FROM "products"
+JOIN "categories" ON "categories"."id" = "products"."category_id"
+LEFT JOIN "units" ON "units"."id" = "products"."unit_id"
+ORDER BY "products"."code"', [], false)
+ 4 SYSTEMPATH\Model.php(256): CodeIgniter\Database\BaseBuilder->get()
+ 5 SYSTEMPATH\BaseModel.php(676): CodeIgniter\Model->doFindAll(0, 0)
+ 6 APPPATH\Controllers\Master\Products.php(28): CodeIgniter\BaseModel->findAll()
+ 7 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Master\Products->index()
+ 8 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master\Products))
+ 9 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+13 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+CRITICAL - 2026-11-27 09:00:34 --> CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  column products.unit_id does not exist
+LINE 4: LEFT JOIN &quot;units&quot; ON &quot;units&quot;.&quot;id&quot; = &quot;products&quot;.&quot;unit_id&quot;
+                                            ^
+HINT:  Perhaps you meant to reference the column &quot;products.unit&quot;.
+[Method: GET, Route: master/products]
+in SYSTEMPATH\Database\BaseConnection.php on line 883.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT "products".*, "categories"."name" AS "category_name", "units"."name" AS "unit_name"
+FROM "products"
+JOIN "categories" ON "categories"."id" = "products"."category_id"
+LEFT JOIN "units" ON "units"."id" = "products"."unit_id"
+ORDER BY "products"."code"', [], false)
+ 2 SYSTEMPATH\Model.php(256): CodeIgniter\Database\BaseBuilder->get()
+ 3 SYSTEMPATH\BaseModel.php(676): CodeIgniter\Model->doFindAll(0, 0)
+ 4 APPPATH\Controllers\Master\Products.php(28): CodeIgniter\BaseModel->findAll()
+ 5 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Master\Products->index()
+ 6 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master\Products))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+CRITICAL - 2026-11-27 09:00:34 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  column products.unit_id does not exist
+LINE 4: LEFT JOIN &quot;units&quot; ON &quot;units&quot;.&quot;id&quot; = &quot;products&quot;.&quot;unit_id&quot;
+                                            ^
+HINT:  Perhaps you meant to reference the column &quot;products.unit&quot;.
+in SYSTEMPATH\Database\Postgre\Connection.php on line 228.
+ 1 SYSTEMPATH\Database\BaseConnection.php(928): CodeIgniter\Database\Postgre\Connection->execute('SELECT "products".*, "categories"."name" AS "category_name", "units"."name" AS "unit_name"
+FROM "products"
+JOIN "categories" ON "categories"."id" = "products"."category_id"
+LEFT JOIN "units" ON "units"."id" = "products"."unit_id"
+ORDER BY "products"."code"')
+ 2 SYSTEMPATH\Database\BaseConnection.php(845): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT "products".*, "categories"."name" AS "category_name", "units"."name" AS "unit_name"
+FROM "products"
+JOIN "categories" ON "categories"."id" = "products"."category_id"
+LEFT JOIN "units" ON "units"."id" = "products"."unit_id"
+ORDER BY "products"."code"')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT "products".*, "categories"."name" AS "category_name", "units"."name" AS "unit_name"
+FROM "products"
+JOIN "categories" ON "categories"."id" = "products"."category_id"
+LEFT JOIN "units" ON "units"."id" = "products"."unit_id"
+ORDER BY "products"."code"', [], false)
+ 4 SYSTEMPATH\Model.php(256): CodeIgniter\Database\BaseBuilder->get()
+ 5 SYSTEMPATH\BaseModel.php(676): CodeIgniter\Model->doFindAll(0, 0)
+ 6 APPPATH\Controllers\Master\Products.php(28): CodeIgniter\BaseModel->findAll()
+ 7 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Master\Products->index()
+ 8 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master\Products))
+ 9 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+13 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+CRITICAL - 2026-11-27 09:00:34 --> [Caused by] ErrorException: pg_query(): Query failed: ERROR:  column products.unit_id does not exist
+LINE 4: LEFT JOIN &quot;units&quot; ON &quot;units&quot;.&quot;id&quot; = &quot;products&quot;.&quot;unit_id&quot;
+                                            ^
+HINT:  Perhaps you meant to reference the column &quot;products.unit&quot;.
+in SYSTEMPATH\Database\Postgre\Connection.php on line 210.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Query failed: ERROR:  column products.unit_id does not exist
+LINE 4: LEFT JOIN &quot;units&quot; ON &quot;units&quot;.&quot;id&quot; = &quot;products&quot;.&quot;unit_id&quot;
+                                            ^
+HINT:  Perhaps you meant to reference the column &quot;products.unit&quot;.', 'C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\system\\Database\\Postgre\\Connection.php', 210)
+ 2 SYSTEMPATH\Database\Postgre\Connection.php(210): pg_query(Object(PgSql\Connection), 'SELECT "products".*, "categories"."name" AS "category_name", "units"."name" AS "unit_name"
+FROM "products"
+JOIN "categories" ON "categories"."id" = "products"."category_id"
+LEFT JOIN "units" ON "units"."id" = "products"."unit_id"
+ORDER BY "products"."code"')
+ 3 SYSTEMPATH\Database\BaseConnection.php(928): CodeIgniter\Database\Postgre\Connection->execute('SELECT "products".*, "categories"."name" AS "category_name", "units"."name" AS "unit_name"
+FROM "products"
+JOIN "categories" ON "categories"."id" = "products"."category_id"
+LEFT JOIN "units" ON "units"."id" = "products"."unit_id"
+ORDER BY "products"."code"')
+ 4 SYSTEMPATH\Database\BaseConnection.php(845): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT "products".*, "categories"."name" AS "category_name", "units"."name" AS "unit_name"
+FROM "products"
+JOIN "categories" ON "categories"."id" = "products"."category_id"
+LEFT JOIN "units" ON "units"."id" = "products"."unit_id"
+ORDER BY "products"."code"')
+ 5 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT "products".*, "categories"."name" AS "category_name", "units"."name" AS "unit_name"
+FROM "products"
+JOIN "categories" ON "categories"."id" = "products"."category_id"
+LEFT JOIN "units" ON "units"."id" = "products"."unit_id"
+ORDER BY "products"."code"', [], false)
+ 6 SYSTEMPATH\Model.php(256): CodeIgniter\Database\BaseBuilder->get()
+ 7 SYSTEMPATH\BaseModel.php(676): CodeIgniter\Model->doFindAll(0, 0)
+ 8 APPPATH\Controllers\Master\Products.php(28): CodeIgniter\BaseModel->findAll()
+ 9 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Master\Products->index()
+10 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master\Products))
+11 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+12 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+13 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+14 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+15 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-27 09:00:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2026-11-27 09:00:37 --> pg_query(): Query failed: ERROR:  column products.unit_id does not exist
+LINE 4: LEFT JOIN &quot;units&quot; ON &quot;units&quot;.&quot;id&quot; = &quot;products&quot;.&quot;unit_id&quot;
+                                            ^
+HINT:  Perhaps you meant to reference the column &quot;products.unit&quot;.
+in SYSTEMPATH\Database\Postgre\Connection.php on line 210.
+ 1 SYSTEMPATH\Database\BaseConnection.php(928): CodeIgniter\Database\Postgre\Connection->execute('SELECT "products".*, "categories"."name" AS "category_name", "units"."name" AS "unit_name"
+FROM "products"
+JOIN "categories" ON "categories"."id" = "products"."category_id"
+LEFT JOIN "units" ON "units"."id" = "products"."unit_id"
+ORDER BY "products"."code"')
+ 2 SYSTEMPATH\Database\BaseConnection.php(845): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT "products".*, "categories"."name" AS "category_name", "units"."name" AS "unit_name"
+FROM "products"
+JOIN "categories" ON "categories"."id" = "products"."category_id"
+LEFT JOIN "units" ON "units"."id" = "products"."unit_id"
+ORDER BY "products"."code"')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT "products".*, "categories"."name" AS "category_name", "units"."name" AS "unit_name"
+FROM "products"
+JOIN "categories" ON "categories"."id" = "products"."category_id"
+LEFT JOIN "units" ON "units"."id" = "products"."unit_id"
+ORDER BY "products"."code"', [], false)
+ 4 SYSTEMPATH\Model.php(256): CodeIgniter\Database\BaseBuilder->get()
+ 5 SYSTEMPATH\BaseModel.php(676): CodeIgniter\Model->doFindAll(0, 0)
+ 6 APPPATH\Controllers\Master\Products.php(28): CodeIgniter\BaseModel->findAll()
+ 7 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Master\Products->index()
+ 8 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master\Products))
+ 9 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+13 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+CRITICAL - 2026-11-27 09:00:37 --> CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  column products.unit_id does not exist
+LINE 4: LEFT JOIN &quot;units&quot; ON &quot;units&quot;.&quot;id&quot; = &quot;products&quot;.&quot;unit_id&quot;
+                                            ^
+HINT:  Perhaps you meant to reference the column &quot;products.unit&quot;.
+[Method: GET, Route: master/products]
+in SYSTEMPATH\Database\BaseConnection.php on line 883.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT "products".*, "categories"."name" AS "category_name", "units"."name" AS "unit_name"
+FROM "products"
+JOIN "categories" ON "categories"."id" = "products"."category_id"
+LEFT JOIN "units" ON "units"."id" = "products"."unit_id"
+ORDER BY "products"."code"', [], false)
+ 2 SYSTEMPATH\Model.php(256): CodeIgniter\Database\BaseBuilder->get()
+ 3 SYSTEMPATH\BaseModel.php(676): CodeIgniter\Model->doFindAll(0, 0)
+ 4 APPPATH\Controllers\Master\Products.php(28): CodeIgniter\BaseModel->findAll()
+ 5 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Master\Products->index()
+ 6 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master\Products))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+CRITICAL - 2026-11-27 09:00:37 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  column products.unit_id does not exist
+LINE 4: LEFT JOIN &quot;units&quot; ON &quot;units&quot;.&quot;id&quot; = &quot;products&quot;.&quot;unit_id&quot;
+                                            ^
+HINT:  Perhaps you meant to reference the column &quot;products.unit&quot;.
+in SYSTEMPATH\Database\Postgre\Connection.php on line 228.
+ 1 SYSTEMPATH\Database\BaseConnection.php(928): CodeIgniter\Database\Postgre\Connection->execute('SELECT "products".*, "categories"."name" AS "category_name", "units"."name" AS "unit_name"
+FROM "products"
+JOIN "categories" ON "categories"."id" = "products"."category_id"
+LEFT JOIN "units" ON "units"."id" = "products"."unit_id"
+ORDER BY "products"."code"')
+ 2 SYSTEMPATH\Database\BaseConnection.php(845): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT "products".*, "categories"."name" AS "category_name", "units"."name" AS "unit_name"
+FROM "products"
+JOIN "categories" ON "categories"."id" = "products"."category_id"
+LEFT JOIN "units" ON "units"."id" = "products"."unit_id"
+ORDER BY "products"."code"')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT "products".*, "categories"."name" AS "category_name", "units"."name" AS "unit_name"
+FROM "products"
+JOIN "categories" ON "categories"."id" = "products"."category_id"
+LEFT JOIN "units" ON "units"."id" = "products"."unit_id"
+ORDER BY "products"."code"', [], false)
+ 4 SYSTEMPATH\Model.php(256): CodeIgniter\Database\BaseBuilder->get()
+ 5 SYSTEMPATH\BaseModel.php(676): CodeIgniter\Model->doFindAll(0, 0)
+ 6 APPPATH\Controllers\Master\Products.php(28): CodeIgniter\BaseModel->findAll()
+ 7 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Master\Products->index()
+ 8 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master\Products))
+ 9 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+13 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+CRITICAL - 2026-11-27 09:00:37 --> [Caused by] ErrorException: pg_query(): Query failed: ERROR:  column products.unit_id does not exist
+LINE 4: LEFT JOIN &quot;units&quot; ON &quot;units&quot;.&quot;id&quot; = &quot;products&quot;.&quot;unit_id&quot;
+                                            ^
+HINT:  Perhaps you meant to reference the column &quot;products.unit&quot;.
+in SYSTEMPATH\Database\Postgre\Connection.php on line 210.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Query failed: ERROR:  column products.unit_id does not exist
+LINE 4: LEFT JOIN &quot;units&quot; ON &quot;units&quot;.&quot;id&quot; = &quot;products&quot;.&quot;unit_id&quot;
+                                            ^
+HINT:  Perhaps you meant to reference the column &quot;products.unit&quot;.', 'C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\system\\Database\\Postgre\\Connection.php', 210)
+ 2 SYSTEMPATH\Database\Postgre\Connection.php(210): pg_query(Object(PgSql\Connection), 'SELECT "products".*, "categories"."name" AS "category_name", "units"."name" AS "unit_name"
+FROM "products"
+JOIN "categories" ON "categories"."id" = "products"."category_id"
+LEFT JOIN "units" ON "units"."id" = "products"."unit_id"
+ORDER BY "products"."code"')
+ 3 SYSTEMPATH\Database\BaseConnection.php(928): CodeIgniter\Database\Postgre\Connection->execute('SELECT "products".*, "categories"."name" AS "category_name", "units"."name" AS "unit_name"
+FROM "products"
+JOIN "categories" ON "categories"."id" = "products"."category_id"
+LEFT JOIN "units" ON "units"."id" = "products"."unit_id"
+ORDER BY "products"."code"')
+ 4 SYSTEMPATH\Database\BaseConnection.php(845): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT "products".*, "categories"."name" AS "category_name", "units"."name" AS "unit_name"
+FROM "products"
+JOIN "categories" ON "categories"."id" = "products"."category_id"
+LEFT JOIN "units" ON "units"."id" = "products"."unit_id"
+ORDER BY "products"."code"')
+ 5 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT "products".*, "categories"."name" AS "category_name", "units"."name" AS "unit_name"
+FROM "products"
+JOIN "categories" ON "categories"."id" = "products"."category_id"
+LEFT JOIN "units" ON "units"."id" = "products"."unit_id"
+ORDER BY "products"."code"', [], false)
+ 6 SYSTEMPATH\Model.php(256): CodeIgniter\Database\BaseBuilder->get()
+ 7 SYSTEMPATH\BaseModel.php(676): CodeIgniter\Model->doFindAll(0, 0)
+ 8 APPPATH\Controllers\Master\Products.php(28): CodeIgniter\BaseModel->findAll()
+ 9 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Master\Products->index()
+10 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master\Products))
+11 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+12 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+13 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+14 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+15 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-27 09:03:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 09:03:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 09:04:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2026-11-27 09:04:54 --> pg_query(): Query failed: ERROR:  null value in column &quot;unit&quot; of relation &quot;products&quot; violates not-null constraint
+DETAIL:  Failing row contains (8, SRM-005, Serum Retinol 30ml, 3, null, 90000.00, 130000.00, t, 2026-11-27 09:04:54.813256+07, 2026-11-27 09:04:54.813256+07, 5, 80, 0, null).
+in SYSTEMPATH\Database\Postgre\Connection.php on line 210.
+ 1 SYSTEMPATH\Database\BaseConnection.php(928): CodeIgniter\Database\Postgre\Connection->execute('INSERT INTO "products" ("code", "name", "category_id", "purchase_price", "selling_price", "min_stock", "max_stock", "is_active") VALUES (\'SRM-005\', \'Serum Retinol 30ml\', 3, 90000, 130000, 5, 80, TRUE)')
+ 2 SYSTEMPATH\Database\BaseConnection.php(845): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO "products" ("code", "name", "category_id", "purchase_price", "selling_price", "min_stock", "max_stock", "is_active") VALUES (\'SRM-005\', \'Serum Retinol 30ml\', 3, 90000, 130000, 5, 80, TRUE)')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(2362): CodeIgniter\Database\BaseConnection->query('INSERT INTO "products" ("code", "name", "category_id", "purchase_price", "selling_price", "min_stock", "max_stock", "is_active") VALUES (:code:, :name:, :category_id:, :purchase_price:, :selling_price:, :min_stock:, :max_stock:, :is_active:)', [...], false)
+ 4 SYSTEMPATH\Model.php(358): CodeIgniter\Database\BaseBuilder->insert()
+ 5 SYSTEMPATH\BaseModel.php(899): CodeIgniter\Model->doInsert([...])
+ 6 SYSTEMPATH\Model.php(671): CodeIgniter\BaseModel->insert([...], true)
+ 7 APPPATH\Controllers\Master\Products.php(80): CodeIgniter\Model->insert([...])
+ 8 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Master\Products->store()
+ 9 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master\Products))
+10 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+14 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+CRITICAL - 2026-11-27 09:04:54 --> CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  null value in column &quot;unit&quot; of relation &quot;products&quot; violates not-null constraint
+DETAIL:  Failing row contains (8, SRM-005, Serum Retinol 30ml, 3, null, 90000.00, 130000.00, t, 2026-11-27 09:04:54.813256+07, 2026-11-27 09:04:54.813256+07, 5, 80, 0, null).
+[Method: POST, Route: master/products]
+in SYSTEMPATH\Database\BaseConnection.php on line 883.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(2362): CodeIgniter\Database\BaseConnection->query('INSERT INTO "products" ("code", "name", "category_id", "purchase_price", "selling_price", "min_stock", "max_stock", "is_active") VALUES (:code:, :name:, :category_id:, :purchase_price:, :selling_price:, :min_stock:, :max_stock:, :is_active:)', [...], false)
+ 2 SYSTEMPATH\Model.php(358): CodeIgniter\Database\BaseBuilder->insert()
+ 3 SYSTEMPATH\BaseModel.php(899): CodeIgniter\Model->doInsert([...])
+ 4 SYSTEMPATH\Model.php(671): CodeIgniter\BaseModel->insert([...], true)
+ 5 APPPATH\Controllers\Master\Products.php(80): CodeIgniter\Model->insert([...])
+ 6 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Master\Products->store()
+ 7 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master\Products))
+ 8 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+CRITICAL - 2026-11-27 09:04:54 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  null value in column &quot;unit&quot; of relation &quot;products&quot; violates not-null constraint
+DETAIL:  Failing row contains (8, SRM-005, Serum Retinol 30ml, 3, null, 90000.00, 130000.00, t, 2026-11-27 09:04:54.813256+07, 2026-11-27 09:04:54.813256+07, 5, 80, 0, null).
+in SYSTEMPATH\Database\Postgre\Connection.php on line 228.
+ 1 SYSTEMPATH\Database\BaseConnection.php(928): CodeIgniter\Database\Postgre\Connection->execute('INSERT INTO "products" ("code", "name", "category_id", "purchase_price", "selling_price", "min_stock", "max_stock", "is_active") VALUES (\'SRM-005\', \'Serum Retinol 30ml\', 3, 90000, 130000, 5, 80, TRUE)')
+ 2 SYSTEMPATH\Database\BaseConnection.php(845): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO "products" ("code", "name", "category_id", "purchase_price", "selling_price", "min_stock", "max_stock", "is_active") VALUES (\'SRM-005\', \'Serum Retinol 30ml\', 3, 90000, 130000, 5, 80, TRUE)')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(2362): CodeIgniter\Database\BaseConnection->query('INSERT INTO "products" ("code", "name", "category_id", "purchase_price", "selling_price", "min_stock", "max_stock", "is_active") VALUES (:code:, :name:, :category_id:, :purchase_price:, :selling_price:, :min_stock:, :max_stock:, :is_active:)', [...], false)
+ 4 SYSTEMPATH\Model.php(358): CodeIgniter\Database\BaseBuilder->insert()
+ 5 SYSTEMPATH\BaseModel.php(899): CodeIgniter\Model->doInsert([...])
+ 6 SYSTEMPATH\Model.php(671): CodeIgniter\BaseModel->insert([...], true)
+ 7 APPPATH\Controllers\Master\Products.php(80): CodeIgniter\Model->insert([...])
+ 8 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Master\Products->store()
+ 9 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master\Products))
+10 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+14 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+CRITICAL - 2026-11-27 09:04:54 --> [Caused by] ErrorException: pg_query(): Query failed: ERROR:  null value in column &quot;unit&quot; of relation &quot;products&quot; violates not-null constraint
+DETAIL:  Failing row contains (8, SRM-005, Serum Retinol 30ml, 3, null, 90000.00, 130000.00, t, 2026-11-27 09:04:54.813256+07, 2026-11-27 09:04:54.813256+07, 5, 80, 0, null).
+in SYSTEMPATH\Database\Postgre\Connection.php on line 210.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Query failed: ERROR:  null value in column &quot;unit&quot; of relation &quot;products&quot; violates not-null constraint
+DETAIL:  Failing row contains (8, SRM-005, Serum Retinol 30ml, 3, null, 90000.00, 130000.00, t, 2026-11-27 09:04:54.813256+07, 2026-11-27 09:04:54.813256+07, 5, 80, 0, null).', 'C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\system\\Database\\Postgre\\Connection.php', 210)
+ 2 SYSTEMPATH\Database\Postgre\Connection.php(210): pg_query(Object(PgSql\Connection), 'INSERT INTO "products" ("code", "name", "category_id", "purchase_price", "selling_price", "min_stock", "max_stock", "is_active") VALUES (\'SRM-005\', \'Serum Retinol 30ml\', 3, 90000, 130000, 5, 80, TRUE)')
+ 3 SYSTEMPATH\Database\BaseConnection.php(928): CodeIgniter\Database\Postgre\Connection->execute('INSERT INTO "products" ("code", "name", "category_id", "purchase_price", "selling_price", "min_stock", "max_stock", "is_active") VALUES (\'SRM-005\', \'Serum Retinol 30ml\', 3, 90000, 130000, 5, 80, TRUE)')
+ 4 SYSTEMPATH\Database\BaseConnection.php(845): CodeIgniter\Database\BaseConnection->simpleQuery('INSERT INTO "products" ("code", "name", "category_id", "purchase_price", "selling_price", "min_stock", "max_stock", "is_active") VALUES (\'SRM-005\', \'Serum Retinol 30ml\', 3, 90000, 130000, 5, 80, TRUE)')
+ 5 SYSTEMPATH\Database\BaseBuilder.php(2362): CodeIgniter\Database\BaseConnection->query('INSERT INTO "products" ("code", "name", "category_id", "purchase_price", "selling_price", "min_stock", "max_stock", "is_active") VALUES (:code:, :name:, :category_id:, :purchase_price:, :selling_price:, :min_stock:, :max_stock:, :is_active:)', [...], false)
+ 6 SYSTEMPATH\Model.php(358): CodeIgniter\Database\BaseBuilder->insert()
+ 7 SYSTEMPATH\BaseModel.php(899): CodeIgniter\Model->doInsert([...])
+ 8 SYSTEMPATH\Model.php(671): CodeIgniter\BaseModel->insert([...], true)
+ 9 APPPATH\Controllers\Master\Products.php(80): CodeIgniter\Model->insert([...])
+10 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Master\Products->store()
+11 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Master\Products))
+12 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+13 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+14 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+15 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+16 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-27 09:06:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 09:06:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 09:08:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 09:10:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 09:12:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 09:13:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 09:14:21 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 09:14:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 10:27:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 10:27:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 10:27:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 10:27:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 10:27:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 10:27:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 10:27:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2026-11-27 10:27:31 --> pg_query(): Query failed: ERROR:  column p.unit does not exist
+LINE 5:                    p.unit AS unit,
+                           ^
+in SYSTEMPATH\Database\Postgre\Connection.php on line 210.
+ 1 SYSTEMPATH\Database\BaseConnection.php(928): CodeIgniter\Database\Postgre\Connection->execute('
+            SELECT soi.*,
+                   p.code AS product_code,
+                   p.name AS product_name,
+                   p.unit AS unit,
+                   w.name AS warehouse_name
+            FROM sales_order_items soi
+            JOIN products p ON p.id = soi.product_id
+            LEFT JOIN warehouses w ON w.id = soi.warehouse_id
+            WHERE soi.sales_order_id = 47
+            ORDER BY soi.id
+        ')
+ 2 SYSTEMPATH\Database\BaseConnection.php(845): CodeIgniter\Database\BaseConnection->simpleQuery('
+            SELECT soi.*,
+                   p.code AS product_code,
+                   p.name AS product_name,
+                   p.unit AS unit,
+                   w.name AS warehouse_name
+            FROM sales_order_items soi
+            JOIN products p ON p.id = soi.product_id
+            LEFT JOIN warehouses w ON w.id = soi.warehouse_id
+            WHERE soi.sales_order_id = 47
+            ORDER BY soi.id
+        ')
+ 3 APPPATH\Controllers\Sales\SalesOrders.php(131): CodeIgniter\Database\BaseConnection->query('
+            SELECT soi.*,
+                   p.code AS product_code,
+                   p.name AS product_name,
+                   p.unit AS unit,
+                   w.name AS warehouse_name
+            FROM sales_order_items soi
+            JOIN products p ON p.id = soi.product_id
+            LEFT JOIN warehouses w ON w.id = soi.warehouse_id
+            WHERE soi.sales_order_id = ?
+            ORDER BY soi.id
+        ', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Sales\SalesOrders->show(47)
+ 5 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Sales\SalesOrders))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+CRITICAL - 2026-11-27 10:27:31 --> CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  column p.unit does not exist
+LINE 5:                    p.unit AS unit,
+                           ^
+[Method: GET, Route: sales/orders/47]
+in SYSTEMPATH\Database\BaseConnection.php on line 883.
+ 1 APPPATH\Controllers\Sales\SalesOrders.php(131): CodeIgniter\Database\BaseConnection->query('
+            SELECT soi.*,
+                   p.code AS product_code,
+                   p.name AS product_name,
+                   p.unit AS unit,
+                   w.name AS warehouse_name
+            FROM sales_order_items soi
+            JOIN products p ON p.id = soi.product_id
+            LEFT JOIN warehouses w ON w.id = soi.warehouse_id
+            WHERE soi.sales_order_id = ?
+            ORDER BY soi.id
+        ', [...])
+ 2 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Sales\SalesOrders->show(47)
+ 3 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Sales\SalesOrders))
+ 4 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+CRITICAL - 2026-11-27 10:27:31 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  column p.unit does not exist
+LINE 5:                    p.unit AS unit,
+                           ^
+in SYSTEMPATH\Database\Postgre\Connection.php on line 228.
+ 1 SYSTEMPATH\Database\BaseConnection.php(928): CodeIgniter\Database\Postgre\Connection->execute('
+            SELECT soi.*,
+                   p.code AS product_code,
+                   p.name AS product_name,
+                   p.unit AS unit,
+                   w.name AS warehouse_name
+            FROM sales_order_items soi
+            JOIN products p ON p.id = soi.product_id
+            LEFT JOIN warehouses w ON w.id = soi.warehouse_id
+            WHERE soi.sales_order_id = 47
+            ORDER BY soi.id
+        ')
+ 2 SYSTEMPATH\Database\BaseConnection.php(845): CodeIgniter\Database\BaseConnection->simpleQuery('
+            SELECT soi.*,
+                   p.code AS product_code,
+                   p.name AS product_name,
+                   p.unit AS unit,
+                   w.name AS warehouse_name
+            FROM sales_order_items soi
+            JOIN products p ON p.id = soi.product_id
+            LEFT JOIN warehouses w ON w.id = soi.warehouse_id
+            WHERE soi.sales_order_id = 47
+            ORDER BY soi.id
+        ')
+ 3 APPPATH\Controllers\Sales\SalesOrders.php(131): CodeIgniter\Database\BaseConnection->query('
+            SELECT soi.*,
+                   p.code AS product_code,
+                   p.name AS product_name,
+                   p.unit AS unit,
+                   w.name AS warehouse_name
+            FROM sales_order_items soi
+            JOIN products p ON p.id = soi.product_id
+            LEFT JOIN warehouses w ON w.id = soi.warehouse_id
+            WHERE soi.sales_order_id = ?
+            ORDER BY soi.id
+        ', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Sales\SalesOrders->show(47)
+ 5 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Sales\SalesOrders))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+CRITICAL - 2026-11-27 10:27:31 --> [Caused by] ErrorException: pg_query(): Query failed: ERROR:  column p.unit does not exist
+LINE 5:                    p.unit AS unit,
+                           ^
+in SYSTEMPATH\Database\Postgre\Connection.php on line 210.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Query failed: ERROR:  column p.unit does not exist
+LINE 5:                    p.unit AS unit,
+                           ^', 'C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\system\\Database\\Postgre\\Connection.php', 210)
+ 2 SYSTEMPATH\Database\Postgre\Connection.php(210): pg_query(Object(PgSql\Connection), '
+            SELECT soi.*,
+                   p.code AS product_code,
+                   p.name AS product_name,
+                   p.unit AS unit,
+                   w.name AS warehouse_name
+            FROM sales_order_items soi
+            JOIN products p ON p.id = soi.product_id
+            LEFT JOIN warehouses w ON w.id = soi.warehouse_id
+            WHERE soi.sales_order_id = 47
+            ORDER BY soi.id
+        ')
+ 3 SYSTEMPATH\Database\BaseConnection.php(928): CodeIgniter\Database\Postgre\Connection->execute('
+            SELECT soi.*,
+                   p.code AS product_code,
+                   p.name AS product_name,
+                   p.unit AS unit,
+                   w.name AS warehouse_name
+            FROM sales_order_items soi
+            JOIN products p ON p.id = soi.product_id
+            LEFT JOIN warehouses w ON w.id = soi.warehouse_id
+            WHERE soi.sales_order_id = 47
+            ORDER BY soi.id
+        ')
+ 4 SYSTEMPATH\Database\BaseConnection.php(845): CodeIgniter\Database\BaseConnection->simpleQuery('
+            SELECT soi.*,
+                   p.code AS product_code,
+                   p.name AS product_name,
+                   p.unit AS unit,
+                   w.name AS warehouse_name
+            FROM sales_order_items soi
+            JOIN products p ON p.id = soi.product_id
+            LEFT JOIN warehouses w ON w.id = soi.warehouse_id
+            WHERE soi.sales_order_id = 47
+            ORDER BY soi.id
+        ')
+ 5 APPPATH\Controllers\Sales\SalesOrders.php(131): CodeIgniter\Database\BaseConnection->query('
+            SELECT soi.*,
+                   p.code AS product_code,
+                   p.name AS product_name,
+                   p.unit AS unit,
+                   w.name AS warehouse_name
+            FROM sales_order_items soi
+            JOIN products p ON p.id = soi.product_id
+            LEFT JOIN warehouses w ON w.id = soi.warehouse_id
+            WHERE soi.sales_order_id = ?
+            ORDER BY soi.id
+        ', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Sales\SalesOrders->show(47)
+ 7 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Sales\SalesOrders))
+ 8 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-27 10:36:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2026-11-27 10:36:42 --> pg_query(): Query failed: ERROR:  column p.unit does not exist
+LINE 5:                    p.unit AS unit,
+                           ^
+in SYSTEMPATH\Database\Postgre\Connection.php on line 210.
+ 1 SYSTEMPATH\Database\BaseConnection.php(928): CodeIgniter\Database\Postgre\Connection->execute('
+            SELECT soi.*,
+                   p.code AS product_code,
+                   p.name AS product_name,
+                   p.unit AS unit,
+                   w.name AS warehouse_name
+            FROM sales_order_items soi
+            JOIN products p ON p.id = soi.product_id
+            LEFT JOIN warehouses w ON w.id = soi.warehouse_id
+            WHERE soi.sales_order_id = 47
+            ORDER BY soi.id
+        ')
+ 2 SYSTEMPATH\Database\BaseConnection.php(845): CodeIgniter\Database\BaseConnection->simpleQuery('
+            SELECT soi.*,
+                   p.code AS product_code,
+                   p.name AS product_name,
+                   p.unit AS unit,
+                   w.name AS warehouse_name
+            FROM sales_order_items soi
+            JOIN products p ON p.id = soi.product_id
+            LEFT JOIN warehouses w ON w.id = soi.warehouse_id
+            WHERE soi.sales_order_id = 47
+            ORDER BY soi.id
+        ')
+ 3 APPPATH\Controllers\Sales\SalesOrders.php(131): CodeIgniter\Database\BaseConnection->query('
+            SELECT soi.*,
+                   p.code AS product_code,
+                   p.name AS product_name,
+                   p.unit AS unit,
+                   w.name AS warehouse_name
+            FROM sales_order_items soi
+            JOIN products p ON p.id = soi.product_id
+            LEFT JOIN warehouses w ON w.id = soi.warehouse_id
+            WHERE soi.sales_order_id = ?
+            ORDER BY soi.id
+        ', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Sales\SalesOrders->show(47)
+ 5 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Sales\SalesOrders))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+CRITICAL - 2026-11-27 10:36:42 --> CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  column p.unit does not exist
+LINE 5:                    p.unit AS unit,
+                           ^
+[Method: GET, Route: sales/orders/47]
+in SYSTEMPATH\Database\BaseConnection.php on line 883.
+ 1 APPPATH\Controllers\Sales\SalesOrders.php(131): CodeIgniter\Database\BaseConnection->query('
+            SELECT soi.*,
+                   p.code AS product_code,
+                   p.name AS product_name,
+                   p.unit AS unit,
+                   w.name AS warehouse_name
+            FROM sales_order_items soi
+            JOIN products p ON p.id = soi.product_id
+            LEFT JOIN warehouses w ON w.id = soi.warehouse_id
+            WHERE soi.sales_order_id = ?
+            ORDER BY soi.id
+        ', [...])
+ 2 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Sales\SalesOrders->show(47)
+ 3 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Sales\SalesOrders))
+ 4 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+CRITICAL - 2026-11-27 10:36:42 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  column p.unit does not exist
+LINE 5:                    p.unit AS unit,
+                           ^
+in SYSTEMPATH\Database\Postgre\Connection.php on line 228.
+ 1 SYSTEMPATH\Database\BaseConnection.php(928): CodeIgniter\Database\Postgre\Connection->execute('
+            SELECT soi.*,
+                   p.code AS product_code,
+                   p.name AS product_name,
+                   p.unit AS unit,
+                   w.name AS warehouse_name
+            FROM sales_order_items soi
+            JOIN products p ON p.id = soi.product_id
+            LEFT JOIN warehouses w ON w.id = soi.warehouse_id
+            WHERE soi.sales_order_id = 47
+            ORDER BY soi.id
+        ')
+ 2 SYSTEMPATH\Database\BaseConnection.php(845): CodeIgniter\Database\BaseConnection->simpleQuery('
+            SELECT soi.*,
+                   p.code AS product_code,
+                   p.name AS product_name,
+                   p.unit AS unit,
+                   w.name AS warehouse_name
+            FROM sales_order_items soi
+            JOIN products p ON p.id = soi.product_id
+            LEFT JOIN warehouses w ON w.id = soi.warehouse_id
+            WHERE soi.sales_order_id = 47
+            ORDER BY soi.id
+        ')
+ 3 APPPATH\Controllers\Sales\SalesOrders.php(131): CodeIgniter\Database\BaseConnection->query('
+            SELECT soi.*,
+                   p.code AS product_code,
+                   p.name AS product_name,
+                   p.unit AS unit,
+                   w.name AS warehouse_name
+            FROM sales_order_items soi
+            JOIN products p ON p.id = soi.product_id
+            LEFT JOIN warehouses w ON w.id = soi.warehouse_id
+            WHERE soi.sales_order_id = ?
+            ORDER BY soi.id
+        ', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Sales\SalesOrders->show(47)
+ 5 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Sales\SalesOrders))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+CRITICAL - 2026-11-27 10:36:42 --> [Caused by] ErrorException: pg_query(): Query failed: ERROR:  column p.unit does not exist
+LINE 5:                    p.unit AS unit,
+                           ^
+in SYSTEMPATH\Database\Postgre\Connection.php on line 210.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Query failed: ERROR:  column p.unit does not exist
+LINE 5:                    p.unit AS unit,
+                           ^', 'C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\system\\Database\\Postgre\\Connection.php', 210)
+ 2 SYSTEMPATH\Database\Postgre\Connection.php(210): pg_query(Object(PgSql\Connection), '
+            SELECT soi.*,
+                   p.code AS product_code,
+                   p.name AS product_name,
+                   p.unit AS unit,
+                   w.name AS warehouse_name
+            FROM sales_order_items soi
+            JOIN products p ON p.id = soi.product_id
+            LEFT JOIN warehouses w ON w.id = soi.warehouse_id
+            WHERE soi.sales_order_id = 47
+            ORDER BY soi.id
+        ')
+ 3 SYSTEMPATH\Database\BaseConnection.php(928): CodeIgniter\Database\Postgre\Connection->execute('
+            SELECT soi.*,
+                   p.code AS product_code,
+                   p.name AS product_name,
+                   p.unit AS unit,
+                   w.name AS warehouse_name
+            FROM sales_order_items soi
+            JOIN products p ON p.id = soi.product_id
+            LEFT JOIN warehouses w ON w.id = soi.warehouse_id
+            WHERE soi.sales_order_id = 47
+            ORDER BY soi.id
+        ')
+ 4 SYSTEMPATH\Database\BaseConnection.php(845): CodeIgniter\Database\BaseConnection->simpleQuery('
+            SELECT soi.*,
+                   p.code AS product_code,
+                   p.name AS product_name,
+                   p.unit AS unit,
+                   w.name AS warehouse_name
+            FROM sales_order_items soi
+            JOIN products p ON p.id = soi.product_id
+            LEFT JOIN warehouses w ON w.id = soi.warehouse_id
+            WHERE soi.sales_order_id = 47
+            ORDER BY soi.id
+        ')
+ 5 APPPATH\Controllers\Sales\SalesOrders.php(131): CodeIgniter\Database\BaseConnection->query('
+            SELECT soi.*,
+                   p.code AS product_code,
+                   p.name AS product_name,
+                   p.unit AS unit,
+                   w.name AS warehouse_name
+            FROM sales_order_items soi
+            JOIN products p ON p.id = soi.product_id
+            LEFT JOIN warehouses w ON w.id = soi.warehouse_id
+            WHERE soi.sales_order_id = ?
+            ORDER BY soi.id
+        ', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Sales\SalesOrders->show(47)
+ 7 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Sales\SalesOrders))
+ 8 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-27 10:36:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2026-11-27 10:36:44 --> pg_query(): Query failed: ERROR:  column p.unit does not exist
+LINE 5:                    p.unit AS unit,
+                           ^
+in SYSTEMPATH\Database\Postgre\Connection.php on line 210.
+ 1 SYSTEMPATH\Database\BaseConnection.php(928): CodeIgniter\Database\Postgre\Connection->execute('
+            SELECT soi.*,
+                   p.code AS product_code,
+                   p.name AS product_name,
+                   p.unit AS unit,
+                   w.name AS warehouse_name
+            FROM sales_order_items soi
+            JOIN products p ON p.id = soi.product_id
+            LEFT JOIN warehouses w ON w.id = soi.warehouse_id
+            WHERE soi.sales_order_id = 47
+            ORDER BY soi.id
+        ')
+ 2 SYSTEMPATH\Database\BaseConnection.php(845): CodeIgniter\Database\BaseConnection->simpleQuery('
+            SELECT soi.*,
+                   p.code AS product_code,
+                   p.name AS product_name,
+                   p.unit AS unit,
+                   w.name AS warehouse_name
+            FROM sales_order_items soi
+            JOIN products p ON p.id = soi.product_id
+            LEFT JOIN warehouses w ON w.id = soi.warehouse_id
+            WHERE soi.sales_order_id = 47
+            ORDER BY soi.id
+        ')
+ 3 APPPATH\Controllers\Sales\SalesOrders.php(131): CodeIgniter\Database\BaseConnection->query('
+            SELECT soi.*,
+                   p.code AS product_code,
+                   p.name AS product_name,
+                   p.unit AS unit,
+                   w.name AS warehouse_name
+            FROM sales_order_items soi
+            JOIN products p ON p.id = soi.product_id
+            LEFT JOIN warehouses w ON w.id = soi.warehouse_id
+            WHERE soi.sales_order_id = ?
+            ORDER BY soi.id
+        ', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Sales\SalesOrders->show(47)
+ 5 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Sales\SalesOrders))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+CRITICAL - 2026-11-27 10:36:44 --> CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  column p.unit does not exist
+LINE 5:                    p.unit AS unit,
+                           ^
+[Method: GET, Route: sales/orders/47]
+in SYSTEMPATH\Database\BaseConnection.php on line 883.
+ 1 APPPATH\Controllers\Sales\SalesOrders.php(131): CodeIgniter\Database\BaseConnection->query('
+            SELECT soi.*,
+                   p.code AS product_code,
+                   p.name AS product_name,
+                   p.unit AS unit,
+                   w.name AS warehouse_name
+            FROM sales_order_items soi
+            JOIN products p ON p.id = soi.product_id
+            LEFT JOIN warehouses w ON w.id = soi.warehouse_id
+            WHERE soi.sales_order_id = ?
+            ORDER BY soi.id
+        ', [...])
+ 2 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Sales\SalesOrders->show(47)
+ 3 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Sales\SalesOrders))
+ 4 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+ 8 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+CRITICAL - 2026-11-27 10:36:44 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  column p.unit does not exist
+LINE 5:                    p.unit AS unit,
+                           ^
+in SYSTEMPATH\Database\Postgre\Connection.php on line 228.
+ 1 SYSTEMPATH\Database\BaseConnection.php(928): CodeIgniter\Database\Postgre\Connection->execute('
+            SELECT soi.*,
+                   p.code AS product_code,
+                   p.name AS product_name,
+                   p.unit AS unit,
+                   w.name AS warehouse_name
+            FROM sales_order_items soi
+            JOIN products p ON p.id = soi.product_id
+            LEFT JOIN warehouses w ON w.id = soi.warehouse_id
+            WHERE soi.sales_order_id = 47
+            ORDER BY soi.id
+        ')
+ 2 SYSTEMPATH\Database\BaseConnection.php(845): CodeIgniter\Database\BaseConnection->simpleQuery('
+            SELECT soi.*,
+                   p.code AS product_code,
+                   p.name AS product_name,
+                   p.unit AS unit,
+                   w.name AS warehouse_name
+            FROM sales_order_items soi
+            JOIN products p ON p.id = soi.product_id
+            LEFT JOIN warehouses w ON w.id = soi.warehouse_id
+            WHERE soi.sales_order_id = 47
+            ORDER BY soi.id
+        ')
+ 3 APPPATH\Controllers\Sales\SalesOrders.php(131): CodeIgniter\Database\BaseConnection->query('
+            SELECT soi.*,
+                   p.code AS product_code,
+                   p.name AS product_name,
+                   p.unit AS unit,
+                   w.name AS warehouse_name
+            FROM sales_order_items soi
+            JOIN products p ON p.id = soi.product_id
+            LEFT JOIN warehouses w ON w.id = soi.warehouse_id
+            WHERE soi.sales_order_id = ?
+            ORDER BY soi.id
+        ', [...])
+ 4 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Sales\SalesOrders->show(47)
+ 5 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Sales\SalesOrders))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+CRITICAL - 2026-11-27 10:36:44 --> [Caused by] ErrorException: pg_query(): Query failed: ERROR:  column p.unit does not exist
+LINE 5:                    p.unit AS unit,
+                           ^
+in SYSTEMPATH\Database\Postgre\Connection.php on line 210.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Query failed: ERROR:  column p.unit does not exist
+LINE 5:                    p.unit AS unit,
+                           ^', 'C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\system\\Database\\Postgre\\Connection.php', 210)
+ 2 SYSTEMPATH\Database\Postgre\Connection.php(210): pg_query(Object(PgSql\Connection), '
+            SELECT soi.*,
+                   p.code AS product_code,
+                   p.name AS product_name,
+                   p.unit AS unit,
+                   w.name AS warehouse_name
+            FROM sales_order_items soi
+            JOIN products p ON p.id = soi.product_id
+            LEFT JOIN warehouses w ON w.id = soi.warehouse_id
+            WHERE soi.sales_order_id = 47
+            ORDER BY soi.id
+        ')
+ 3 SYSTEMPATH\Database\BaseConnection.php(928): CodeIgniter\Database\Postgre\Connection->execute('
+            SELECT soi.*,
+                   p.code AS product_code,
+                   p.name AS product_name,
+                   p.unit AS unit,
+                   w.name AS warehouse_name
+            FROM sales_order_items soi
+            JOIN products p ON p.id = soi.product_id
+            LEFT JOIN warehouses w ON w.id = soi.warehouse_id
+            WHERE soi.sales_order_id = 47
+            ORDER BY soi.id
+        ')
+ 4 SYSTEMPATH\Database\BaseConnection.php(845): CodeIgniter\Database\BaseConnection->simpleQuery('
+            SELECT soi.*,
+                   p.code AS product_code,
+                   p.name AS product_name,
+                   p.unit AS unit,
+                   w.name AS warehouse_name
+            FROM sales_order_items soi
+            JOIN products p ON p.id = soi.product_id
+            LEFT JOIN warehouses w ON w.id = soi.warehouse_id
+            WHERE soi.sales_order_id = 47
+            ORDER BY soi.id
+        ')
+ 5 APPPATH\Controllers\Sales\SalesOrders.php(131): CodeIgniter\Database\BaseConnection->query('
+            SELECT soi.*,
+                   p.code AS product_code,
+                   p.name AS product_name,
+                   p.unit AS unit,
+                   w.name AS warehouse_name
+            FROM sales_order_items soi
+            JOIN products p ON p.id = soi.product_id
+            LEFT JOIN warehouses w ON w.id = soi.warehouse_id
+            WHERE soi.sales_order_id = ?
+            ORDER BY soi.id
+        ', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Sales\SalesOrders->show(47)
+ 7 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Sales\SalesOrders))
+ 8 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-27 10:39:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 10:39:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 10:39:26 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 10:43:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 10:43:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 10:43:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 10:43:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 10:44:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 10:44:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 10:44:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 11:01:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 11:06:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 11:06:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 11:07:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 11:07:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 11:07:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 11:07:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 11:07:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 11:07:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 11:07:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 11:08:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 11:23:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:32:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:33:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:33:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:47:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:47:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:47:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:47:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:47:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:47:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:47:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:47:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:47:45 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:47:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:47:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:47:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:49:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:50:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:50:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:50:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:50:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:52:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:52:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:52:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:52:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:52:45 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:52:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:52:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:53:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:53:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:53:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:53:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:53:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:53:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:53:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:53:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:53:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:54:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:54:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:54:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:54:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:55:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:55:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:55:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:55:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:55:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:57:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:57:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:58:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:58:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:58:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:59:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:59:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:59:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 15:59:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 16:01:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 16:02:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 16:02:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 16:03:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 16:03:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 16:05:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 16:11:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 16:11:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 16:11:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 16:11:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 16:11:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 16:11:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2026-11-27 16:11:38 --> pg_query(): Query failed: ERROR:  column &quot;unit&quot; does not exist
+LINE 1: SELECT &quot;id&quot;, &quot;code&quot;, &quot;name&quot;, &quot;unit&quot;, &quot;purchase_price&quot;, &quot;max_...
+                                     ^
+in SYSTEMPATH\Database\Postgre\Connection.php on line 210.
+ 1 SYSTEMPATH\Database\BaseConnection.php(928): CodeIgniter\Database\Postgre\Connection->execute('SELECT "id", "code", "name", "unit", "purchase_price", "max_stock", "min_stock", "stock"
+FROM "products"
+WHERE "is_active" = TRUE
+ORDER BY "code"')
+ 2 SYSTEMPATH\Database\BaseConnection.php(845): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT "id", "code", "name", "unit", "purchase_price", "max_stock", "min_stock", "stock"
+FROM "products"
+WHERE "is_active" = TRUE
+ORDER BY "code"')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT "id", "code", "name", "unit", "purchase_price", "max_stock", "min_stock", "stock"
+FROM "products"
+WHERE "is_active" = :is_active:
+ORDER BY "code"', [...], false)
+ 4 SYSTEMPATH\Model.php(256): CodeIgniter\Database\BaseBuilder->get()
+ 5 SYSTEMPATH\BaseModel.php(676): CodeIgniter\Model->doFindAll(0, 0)
+ 6 APPPATH\Controllers\Purchasing\PurchaseOrders.php(282): CodeIgniter\BaseModel->findAll()
+ 7 APPPATH\Controllers\Purchasing\PurchaseOrders.php(86): App\Controllers\Purchasing\PurchaseOrders->renderForm(null)
+ 8 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Purchasing\PurchaseOrders->create()
+ 9 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Purchasing\PurchaseOrders))
+10 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+14 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+CRITICAL - 2026-11-27 16:11:38 --> CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  column &quot;unit&quot; does not exist
+LINE 1: SELECT &quot;id&quot;, &quot;code&quot;, &quot;name&quot;, &quot;unit&quot;, &quot;purchase_price&quot;, &quot;max_...
+                                     ^
+[Method: GET, Route: purchasing/orders/new]
+in SYSTEMPATH\Database\BaseConnection.php on line 883.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT "id", "code", "name", "unit", "purchase_price", "max_stock", "min_stock", "stock"
+FROM "products"
+WHERE "is_active" = :is_active:
+ORDER BY "code"', [...], false)
+ 2 SYSTEMPATH\Model.php(256): CodeIgniter\Database\BaseBuilder->get()
+ 3 SYSTEMPATH\BaseModel.php(676): CodeIgniter\Model->doFindAll(0, 0)
+ 4 APPPATH\Controllers\Purchasing\PurchaseOrders.php(282): CodeIgniter\BaseModel->findAll()
+ 5 APPPATH\Controllers\Purchasing\PurchaseOrders.php(86): App\Controllers\Purchasing\PurchaseOrders->renderForm(null)
+ 6 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Purchasing\PurchaseOrders->create()
+ 7 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Purchasing\PurchaseOrders))
+ 8 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+CRITICAL - 2026-11-27 16:11:38 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: pg_query(): Query failed: ERROR:  column &quot;unit&quot; does not exist
+LINE 1: SELECT &quot;id&quot;, &quot;code&quot;, &quot;name&quot;, &quot;unit&quot;, &quot;purchase_price&quot;, &quot;max_...
+                                     ^
+in SYSTEMPATH\Database\Postgre\Connection.php on line 228.
+ 1 SYSTEMPATH\Database\BaseConnection.php(928): CodeIgniter\Database\Postgre\Connection->execute('SELECT "id", "code", "name", "unit", "purchase_price", "max_stock", "min_stock", "stock"
+FROM "products"
+WHERE "is_active" = TRUE
+ORDER BY "code"')
+ 2 SYSTEMPATH\Database\BaseConnection.php(845): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT "id", "code", "name", "unit", "purchase_price", "max_stock", "min_stock", "stock"
+FROM "products"
+WHERE "is_active" = TRUE
+ORDER BY "code"')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT "id", "code", "name", "unit", "purchase_price", "max_stock", "min_stock", "stock"
+FROM "products"
+WHERE "is_active" = :is_active:
+ORDER BY "code"', [...], false)
+ 4 SYSTEMPATH\Model.php(256): CodeIgniter\Database\BaseBuilder->get()
+ 5 SYSTEMPATH\BaseModel.php(676): CodeIgniter\Model->doFindAll(0, 0)
+ 6 APPPATH\Controllers\Purchasing\PurchaseOrders.php(282): CodeIgniter\BaseModel->findAll()
+ 7 APPPATH\Controllers\Purchasing\PurchaseOrders.php(86): App\Controllers\Purchasing\PurchaseOrders->renderForm(null)
+ 8 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Purchasing\PurchaseOrders->create()
+ 9 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Purchasing\PurchaseOrders))
+10 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+14 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+CRITICAL - 2026-11-27 16:11:38 --> [Caused by] ErrorException: pg_query(): Query failed: ERROR:  column &quot;unit&quot; does not exist
+LINE 1: SELECT &quot;id&quot;, &quot;code&quot;, &quot;name&quot;, &quot;unit&quot;, &quot;purchase_price&quot;, &quot;max_...
+                                     ^
+in SYSTEMPATH\Database\Postgre\Connection.php on line 210.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'pg_query(): Query failed: ERROR:  column &quot;unit&quot; does not exist
+LINE 1: SELECT &quot;id&quot;, &quot;code&quot;, &quot;name&quot;, &quot;unit&quot;, &quot;purchase_price&quot;, &quot;max_...
+                                     ^', 'C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\system\\Database\\Postgre\\Connection.php', 210)
+ 2 SYSTEMPATH\Database\Postgre\Connection.php(210): pg_query(Object(PgSql\Connection), 'SELECT "id", "code", "name", "unit", "purchase_price", "max_stock", "min_stock", "stock"
+FROM "products"
+WHERE "is_active" = TRUE
+ORDER BY "code"')
+ 3 SYSTEMPATH\Database\BaseConnection.php(928): CodeIgniter\Database\Postgre\Connection->execute('SELECT "id", "code", "name", "unit", "purchase_price", "max_stock", "min_stock", "stock"
+FROM "products"
+WHERE "is_active" = TRUE
+ORDER BY "code"')
+ 4 SYSTEMPATH\Database\BaseConnection.php(845): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT "id", "code", "name", "unit", "purchase_price", "max_stock", "min_stock", "stock"
+FROM "products"
+WHERE "is_active" = TRUE
+ORDER BY "code"')
+ 5 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT "id", "code", "name", "unit", "purchase_price", "max_stock", "min_stock", "stock"
+FROM "products"
+WHERE "is_active" = :is_active:
+ORDER BY "code"', [...], false)
+ 6 SYSTEMPATH\Model.php(256): CodeIgniter\Database\BaseBuilder->get()
+ 7 SYSTEMPATH\BaseModel.php(676): CodeIgniter\Model->doFindAll(0, 0)
+ 8 APPPATH\Controllers\Purchasing\PurchaseOrders.php(282): CodeIgniter\BaseModel->findAll()
+ 9 APPPATH\Controllers\Purchasing\PurchaseOrders.php(86): App\Controllers\Purchasing\PurchaseOrders->renderForm(null)
+10 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Purchasing\PurchaseOrders->create()
+11 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Purchasing\PurchaseOrders))
+12 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+13 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+14 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+15 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+16 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-27 16:38:26 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 16:38:26 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 16:38:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2026-11-27 16:38:38 --> ErrorException: Undefined array key "unit"
+[Method: GET, Route: inventory/stocks]
+in APPPATH\Views\inventory\stocks\index.php on line 56.
+ 1 APPPATH\Views\inventory\stocks\index.php(56): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "unit"', 'C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\inventory\\stocks\\index.php', 56)
+ 2 SYSTEMPATH\View\View.php(238): include('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\app\\Views\\inventory\\stocks\\index.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->{closure:CodeIgniter\View\View::render():235}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('inventory/stocks/index', [], true)
+ 5 APPPATH\Controllers\Inventory\Stocks.php(53): view('inventory/stocks/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Inventory\Stocks->index()
+ 7 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Inventory\Stocks))
+ 8 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\Users\\it.intern1\\Documents\\GitHub\\mini-project\\public\\index.php')
+DEBUG - 2026-11-27 16:38:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-11-27 16:38:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.

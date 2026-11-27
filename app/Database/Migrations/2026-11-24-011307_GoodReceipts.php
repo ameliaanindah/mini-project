@@ -18,12 +18,14 @@ class CreateGoodsReceipts extends Migration
             'received_by'       => ['type' => 'BIGINT'],
             'created_at'        => ['type' => 'TIMESTAMPTZ', 'default' => new RawSql('now()')],
             'updated_at'        => ['type' => 'TIMESTAMPTZ', 'default' => new RawSql('now()')],
+            'warehouse_id'      => ['type' => 'BIGINT', 'null' => true],
         ]);
         $this->forge->addKey('id', true);
         $this->forge->addUniqueKey('gr_number');
         $this->forge->addKey('purchase_order_id');
         $this->forge->addForeignKey('purchase_order_id', 'purchase_orders', 'id', 'RESTRICT', 'RESTRICT');
         $this->forge->addForeignKey('received_by', 'users', 'id', 'RESTRICT', 'RESTRICT');
+        $this->forge->addForeignKey('warehouse_id', 'warehouses', 'id');
         $this->forge->createTable('goods_receipts');
     }
 

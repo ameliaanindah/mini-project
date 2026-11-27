@@ -5,21 +5,25 @@ namespace App\Controllers\Master;
 use App\Controllers\BaseController;
 use App\Models\CategoryModel;
 use App\Models\ProductModel;
+use App\Models\UnitModel;
 
 class Products extends BaseController
 {
     private ProductModel $m;
+    private UnitModel $units;
 
     public function __construct()
     {
-        $this->m = new ProductModel();
+        $this->m     = new ProductModel();
+        $this->units = new UnitModel();
     }
 
     public function index()
     {
         $rows = $this->m
-            ->select('products.*, categories.name AS category_name')
+            ->select('products.*, categories.name AS category_name, units.name AS unit_name')
             ->join('categories', 'categories.id = products.category_id')
+            ->join('units', 'units.id = products.unit_id', 'left')
             ->orderBy('products.code')
             ->findAll();
 
@@ -27,12 +31,14 @@ class Products extends BaseController
             $r['is_active'] = in_array($r['is_active'], [true, 't', 'true', 1, '1'], true);
         }
 
-        $cats = (new CategoryModel())->where('is_active', true)->orderBy('name')->findAll();
+        $cats  = (new CategoryModel())->where('is_active', true)->orderBy('name')->findAll();
+        $units = $this->units->orderBy('name')->findAll();
 
         return view('master/products', [
             'title' => 'Produk',
             'rows'  => $rows,
             'cats'  => $cats,
+            'units' => $units,
             'newId' => session()->getFlashdata('new_id'),
         ]);
     }
@@ -40,15 +46,13 @@ class Products extends BaseController
     public function store()
     {
         $code = trim((string) $this->request->getPost('code'));
-        
-        // Cek duplikat kode
+
         $exists = $this->m->where('LOWER(code)', strtolower($code))->first();
         if ($exists) {
             return redirect()->back()->withInput()
                 ->with('error', "Kode {$code} sudah ditambahkan. Gunakan kode lain.");
         }
 
-        // Validasi Min/Max Stok
         $min = (int) $this->request->getPost('min_stock');
         $max = (int) $this->request->getPost('max_stock');
 
@@ -65,11 +69,11 @@ class Products extends BaseController
             'code'           => $code,
             'name'           => trim((string) $this->request->getPost('name')),
             'category_id'    => (int) $this->request->getPost('category_id'),
-            'unit'           => $this->request->getPost('unit'),
+            'unit_id'        => (int) $this->request->getPost('unit_id'),
             'purchase_price' => (float) $this->request->getPost('purchase_price'),
             'selling_price'  => (float) $this->request->getPost('selling_price'),
-            'min_stock'      => $min, // Tambahan
-            'max_stock'      => $max, // Tambahan
+            'min_stock'      => $min,
+            'max_stock'      => $max,
             'is_active'      => true,
         ];
 
@@ -92,7 +96,6 @@ class Products extends BaseController
             return redirect()->to('master/products')->withInput()->with('error', $err);
         }
 
-        // Validasi Min/Max Stok
         if ($data['min_stock'] <= 0 || $data['max_stock'] <= 0) {
             return redirect()->to('master/products')->withInput()
                 ->with('error', 'Stok minimum dan maksimum harus lebih besar dari 0.');
@@ -120,16 +123,53 @@ class Products extends BaseController
         return redirect()->to('master/products')->with('success', 'Status produk diubah')->with('new_id', $id);
     }
 
+    // ==================== UNIT (digabung di sini) ====================
+
+    public function storeUnit()
+    {
+        $name = trim((string) $this->request->getPost('name'));
+
+        if ($name === '') {
+            return redirect()->back()->with('error', 'Nama satuan wajib diisi.');
+        }
+
+        $exists = $this->units->where('LOWER(name)', strtolower($name))->first();
+        if ($exists) {
+            return redirect()->back()->with('error', "Satuan {$name} sudah ada.");
+        }
+
+        $this->units->insert(['name' => $name]);
+
+        return redirect()->to(site_url('master/products'))
+            ->with('success', "Satuan {$name} ditambahkan.")
+            ->with('new_unit_id', $this->units->getInsertID());
+    }
+
+    public function deleteUnit($id)
+    {
+        $used = $this->m->where('unit_id', $id)->countAllResults();
+        if ($used > 0) {
+            return redirect()->back()->with('error', 'Satuan masih dipakai produk, tidak bisa dihapus.');
+        }
+
+        $this->units->delete($id);
+        return redirect()->to(site_url('master/products'))->with('success', 'Satuan dihapus.');
+    }
+
+    // ================================================================
+
     private function clean(): array
     {
-        // Tambahkan min_stock dan max_stock di sini
-        $in = $this->request->getPost(['code', 'name', 'category_id', 'unit', 'purchase_price', 'selling_price', 'min_stock', 'max_stock']);
+        $in = $this->request->getPost([
+            'code', 'name', 'category_id', 'unit_id',
+            'purchase_price', 'selling_price', 'min_stock', 'max_stock'
+        ]);
 
         return [
             'code'           => strtoupper(trim((string) $in['code'])),
             'name'           => trim((string) $in['name']),
             'category_id'    => $in['category_id'],
-            'unit'           => trim((string) $in['unit']),
+            'unit_id'        => $in['unit_id'],
             'purchase_price' => $in['purchase_price'],
             'selling_price'  => $in['selling_price'],
             'min_stock'      => (int) $in['min_stock'],
@@ -143,10 +183,9 @@ class Products extends BaseController
             'code'           => 'required|max_length[30]',
             'name'           => 'required|max_length[150]',
             'category_id'    => 'required|is_natural_no_zero|is_not_unique[categories.id]',
-            'unit'           => 'required|max_length[20]',
+            'unit_id'        => 'required|is_natural_no_zero|is_not_unique[units.id]',
             'purchase_price' => 'required|decimal|greater_than_equal_to[0]',
             'selling_price'  => 'required|decimal|greater_than_equal_to[0]',
-            // Validasi backend untuk min/max stok
             'min_stock'      => 'required|integer|greater_than[0]',
             'max_stock'      => 'required|integer|greater_than[0]',
         ])) {

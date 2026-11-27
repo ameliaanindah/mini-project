@@ -19,6 +19,7 @@ class PurchaseOrderItemModel extends Model
                       (poi.quantity - poi.received_quantity) AS remaining_quantity')
             ->join('products p', 'p.id = poi.product_id')
             ->where('poi.purchase_order_id', $poId)
+            ->join('units u', 'u.id = p.unit_id', 'left')
             ->orderBy('poi.id')
             ->get()->getResultArray();
     }

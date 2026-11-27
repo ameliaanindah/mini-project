@@ -70,14 +70,14 @@ class ReportModel
     public function topProducts(string $from, string $to, int $limit = 10): array
     {
         return $this->db->table('sales_order_items soi')
-            ->select('p.code, p.name, p.unit, SUM(soi.quantity) AS qty, '
+            ->select('p.code, p.name, u.name AS unit, SUM(soi.quantity) AS qty, '
                 . 'SUM(soi.quantity * soi.unit_price) AS revenue', false)
             ->join('sales_orders so', 'so.id = soi.sales_order_id')
             ->join('products p', 'p.id = soi.product_id')
             ->where('so.status !=', 'Cancelled')
             ->where('so.order_date >=', $from)
             ->where('so.order_date <', $this->nextDay($to))
-            ->groupBy('p.id, p.code, p.name, p.unit')
+            ->groupBy('p.id, p.code, p.name, u.name AS unit')
             ->orderBy('qty', 'DESC')
             ->limit($limit)
             ->get()->getResultArray();
@@ -91,7 +91,7 @@ class ReportModel
     public function stockBalances(?int $warehouseId = null): array
     {
         $products = $this->db->table('products p')
-            ->select('p.id, p.code, p.name, p.unit, cat.name AS category_name')
+            ->select('p.id, p.code, p.name, u.name AS unit, cat.name AS category_name')
             ->join('categories cat', 'cat.id = p.category_id', 'left')
             ->orderBy('p.code')
             ->get()->getResultArray();
@@ -130,8 +130,9 @@ class ReportModel
     ): array {
         $b = $this->db->table('stock_movements sm')
             ->select('sm.*, p.code AS product_code, p.name AS product_name, '
-                . 'p.unit AS product_unit, w.name AS warehouse_name')
+                . 'u.name AS unit AS product_unit, w.name AS warehouse_name')
             ->join('products p', 'p.id = sm.product_id')
+            ->join('units u', 'u.id = p.unit_id', 'left')
             ->join('warehouses w', 'w.id = sm.warehouse_id', 'left')
             ->where('sm.created_at >=', $from)
             ->where('sm.created_at <', $this->nextDay($to));

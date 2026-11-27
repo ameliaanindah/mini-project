@@ -16,6 +16,7 @@ class CreateGoodsReceiptItems extends Migration
             'quantity_received'      => ['type' => 'INTEGER'],
             'created_at'             => ['type' => 'TIMESTAMPTZ', 'default' => new RawSql('now()')],
             'updated_at'             => ['type' => 'TIMESTAMPTZ', 'default' => new RawSql('now()')],
+            'condition'              => ['type' => 'VARCHAR', 'constraint' => 20, 'null' => true, 'default' => 'Good'],
         ]);
         $this->forge->addKey('id', true);
         $this->forge->addUniqueKey(['goods_receipt_id', 'purchase_order_item_id']);

@@ -21,7 +21,7 @@ class Stocks extends BaseController
             SELECT
                 p.code AS product_code,
                 p.name || CASE WHEN sm.variant <> '' THEN ' (' || sm.variant || ')' ELSE '' END AS product_name,
-                p.unit,
+                p.unit_id,
                 w.name AS warehouse_name,
                 COALESCE(SUM(sm.quantity_change), 0) AS current_stock
             FROM
@@ -41,7 +41,7 @@ class Stocks extends BaseController
 
         $sql .= "
             GROUP BY
-                p.id, p.code, p.name, p.unit, w.id, w.name, sm.variant
+                p.id, p.code, p.name, p.unit_id, w.id, w.name, sm.variant
             ORDER BY
                 p.name ASC, sm.variant ASC, w.name ASC
         ";

@@ -19,6 +19,7 @@ class DeliveryItemModel extends Model
                       p.code AS product_code, p.name AS product_name, p.unit AS product_unit')
             ->join('sales_order_items soi', 'soi.id = di.sales_order_item_id')
             ->join('products p', 'p.id = soi.product_id')
+            ->join('units u', 'u.id = p.unit_id', 'left')
             ->where('di.delivery_id', $deliveryId)
             ->orderBy('di.id')
             ->get()->getResultArray();

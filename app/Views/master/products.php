@@ -49,15 +49,21 @@
       </div>
 
       <!-- BARIS 2: Satuan, Harga Beli, Harga Jual -->
-      <div class="col-md-3">
-        <label class="form-label">Satuan</label>
-        <select name="unit" class="form-select" required>
-          <option value="">Pilih satuan</option>
-          <?php foreach (['botol','tube','pcs','box','sachet','jar'] as $u): ?>
-            <option value="<?= $u ?>" <?= old('unit') === $u ? 'selected' : '' ?>><?= ucfirst($u) ?></option>
-          <?php endforeach ?>
-        </select>
-      </div>
+  <div class="col-md-3">
+  <label class="form-label">Satuan</label>
+  <div class="input-group">
+    <select name="unit_id" class="form-select" required>
+      <option value="">Pilih satuan</option>
+      <?php foreach ($units as $u): ?>
+        <option value="<?= $u['id'] ?>" <?= old('unit_id') == $u['id'] ? 'selected' : '' ?>>
+          <?= esc($u['name']) ?>
+        </option>
+      <?php endforeach ?>
+    </select>
+    <button type="button" class="btn btn-outline-secondary"
+            data-bs-toggle="modal" data-bs-target="#modalUnit">+</button>
+  </div>
+</div>
       <div class="col-md-4">
         <label class="form-label">Harga beli</label>
         <input type="number" name="purchase_price" class="form-control" min="0" step="0.01" required value="<?= esc(old('purchase_price')) ?>">
@@ -70,11 +76,13 @@
       <!-- BARIS 3: Min Stok, Max Stok, Tombol Tambah -->
       <div class="col-md-3">
         <label class="form-label">Min. Stok</label>
-        <input type="number" name="min_stock" class="form-control" min="1" step="1" required value="<?= esc(old('min_stock', $editId ? '' : '0')) ?>">
+        <input type="number" name="min_stock" class="form-control" min="1" step="1" required
+       value="<?= esc(old('min_stock', $editId ? '' : '1')) ?>">
       </div>
       <div class="col-md-3">
         <label class="form-label">Max. Stok</label>
-        <input type="number" name="max_stock" class="form-control" min="1" step="1" required value="<?= esc(old('max_stock', $editId ? '' : '0')) ?>">
+       <input type="number" name="max_stock" class="form-control" min="1" step="1" required
+       value="<?= esc(old('max_stock', $editId ? '' : '1')) ?>">
       </div>
       
       <!-- Tombol diletakkan di ujung kanan baris ke-3 -->
@@ -123,7 +131,7 @@
             <td class="fw-medium"><?= esc($r['code']) ?></td>
             <td class="product-name-cell"><?= esc($r['name']) ?></td>
             <td><?= esc($r['category_name']) ?></td>
-            <td><?= esc($r['unit']) ?></td>
+            <td><?= esc($r['unit_name']) ?></td>
             <td class="text-end"><?= number_format((float) $r['purchase_price'], 0, ',', '.') ?></td>
             <td class="text-end"><?= number_format((float) $r['selling_price'], 0, ',', '.') ?></td>
             <td>
@@ -141,7 +149,7 @@
               <button type="button" class="btn btn-sm btn-outline-primary btn-edit"
                 data-row="<?= esc(json_encode([
                     'id' => $r['id'], 'code' => $r['code'], 'name' => $r['name'],
-                    'category_id' => $r['category_id'], 'unit' => $r['unit'],
+                    'category_id' => $r['category_id'], 'unit_id' => $r['unit_id'],
                     'purchase_price' => (float) $r['purchase_price'],
                     'selling_price'  => (float) $r['selling_price'],
                     'min_stock'      => (int) ($r['min_stock'] ?? 0),
@@ -183,6 +191,24 @@
     </div>
   <?php endif ?>
 </div>
-
+<div class="modal fade" id="modalUnit" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <form action="<?= site_url('master/products/units') ?>" method="post" class="modal-content">
+      <?= csrf_field() ?>
+      <div class="modal-header">
+        <h5 class="modal-title">Tambah Satuan</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <label class="form-label">Nama Satuan</label>
+        <input type="text" name="name" class="form-control" placeholder="misal: Galon" required maxlength="50">
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+        <button class="btn btn-primary">Simpan</button>
+      </div>
+    </form>
+  </div>
+</div>
 <?= $this->include('master/_crud_script') ?>
 <?= $this->endSection() ?>
