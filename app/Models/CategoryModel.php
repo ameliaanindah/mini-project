@@ -8,6 +8,6 @@ class CategoryModel extends Model
 {
     protected $table         = 'categories';
     protected $primaryKey    = 'id';
-    protected $allowedFields = ['name', 'description', 'is_active', 'updated_at'];
+    protected $allowedFields = ['name', 'description', 'code_prefix', 'is_active', 'updated_at'];
     protected $useTimestamps = false;
 }

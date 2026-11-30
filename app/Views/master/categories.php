@@ -15,19 +15,24 @@
       <?= csrf_field() ?>
       <input type="hidden" name="edit_id" value="<?= esc($editId) ?>">
 
-      <div class="col-md-4">
-        <label class="form-label">Nama kategori</label>
-        <input name="name" class="form-control" maxlength="100" placeholder="Contoh: Serum" required
-               value="<?= esc(old('name')) ?>">
-      </div>
-      <div class="col-md-6">
-        <label class="form-label">Deskripsi</label>
-        <input name="description" class="form-control" maxlength="255" placeholder="Opsional"
-               value="<?= esc(old('description')) ?>">
-      </div>
-      <div class="col-md-2 d-flex align-items-end">
-        <button id="btnSave" class="btn btn-primary w-100"><?= $editId ? 'Simpan perubahan' : 'Tambah' ?></button>
-      </div>
+<div class="col-md-4">
+    <label class="form-label">Nama kategori</label>
+    <input name="name" class="form-control" maxlength="100" placeholder="Contoh: Serum" required
+           value="<?= esc(old('name')) ?>">
+</div>
+<div class="col-md-3">
+    <label class="form-label">Prefix Kode</label>
+    <input name="code_prefix" class="form-control" maxlength="10" placeholder="Contoh: SRM" 
+           value="<?= esc(old('code_prefix')) ?>">
+</div>
+<div class="col-md-3">
+    <label class="form-label">Deskripsi (Harus Unique)</label>
+    <input name="description" class="form-control" maxlength="255" placeholder="Opsional"
+           value="<?= esc(old('description')) ?>">
+</div>
+<div class="col-md-2 d-flex align-items-end">
+    <button id="btnSave" class="btn btn-primary w-100"><?= $editId ? 'Simpan' : 'Tambah' ?></button>
+</div>
     </form>
   </div>
 </div>
@@ -56,7 +61,7 @@
 <td class="text-end text-nowrap">
     <!-- Edit -->
     <button type="button" class="btn btn-sm btn-outline-primary btn-edit"
-        data-row="<?= esc(json_encode(['id' => $r['id'], 'name' => $r['name'], 'description' => $r['description']]), 'attr') ?>">
+      data-row="<?= esc(json_encode(['id' => $r['id'], 'name' => $r['name'], 'description' => $r['description'], 'code_prefix' => $r['code_prefix']]), 'attr') ?>"
         <i class="bi bi-pencil"></i> Edit
     </button>
     

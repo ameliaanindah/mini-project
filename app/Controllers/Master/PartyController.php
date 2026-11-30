@@ -41,23 +41,14 @@ abstract class PartyController extends BaseController
             return redirect()->to("master/{$this->path}")->withInput()->with('error', $err);
         }
 
+        // Auto Generate Code
+        $data['code'] = $this->generateCode();
+
         $id = $this->m->insert($data);
 
         return redirect()->to("master/{$this->path}")
             ->with('success', "{$this->label} \"{$data['name']}\" berhasil disimpan")
             ->with('new_id', $id);
-
-        $validation = \Config\Services::validation();
-
-        $validation->setRules([
-            'name'  => 'required|min_length[3]',
-            'phone' => 'required|numeric|min_length[10]|max_length[15]',  // Validasi No HP
-            'email' => 'permit_empty|valid_email',
-        ]);
-
-        if (!$validation->withRequest($this->request)->run()) {
-            return redirect()->back()->withInput()->with('error', 'Periksa kembali inputan Anda. Pastikan No HP hanya angka.');
-        }
     }
 
     public function update($id)
@@ -77,49 +68,36 @@ abstract class PartyController extends BaseController
         return redirect()->to("master/{$this->path}")
             ->with('success', "{$this->label} berhasil disimpan")
             ->with('new_id', $id);
-
-    $validation = \Config\Services::validation();
-            $validation->setRules([
-    'name'  => 'required|min_length[3]',
-    'phone' => 'required|numeric|min_length[10]|max_length[20]', // Validasi No HP
-    'email' => 'permit_empty|valid_email',
-]);
-
-if (!$validation->withRequest($this->request)->run()) {
-    return redirect()->back()->withInput()->with('error', 'Periksa kembali inputan Anda. Pastikan No HP hanya angka.');
-}
     }
-    
 
-public function delete($id)
-{
-    $row = $this->m->find($id);
-    if (! $row) return redirect()->to("master/{$this->path}")->with('error', 'Data tidak ditemukan');
+    public function delete($id)
+    {
+        $row = $this->m->find($id);
+        if (! $row) return redirect()->to("master/{$this->path}")->with('error', 'Data tidak ditemukan');
 
-    // Cek apakah dipakai di tabel penjualan/pembelian
-    $db = \Config\Database::connect();
-    $relations = [
-        'sales' => "{$this->table}_id",     // asumsi tabel sales punya kolom customer_id
-        'purchases' => "{$this->table}_id"  // asumsi tabel purchases punya kolom supplier_id
-    ];
-    
-    foreach ($relations as $tbl => $col) {
-        if ($db->tableExists($tbl) && $db->fieldExists($col, $tbl)) {
-            $cnt = $db->table($tbl)->where($col, $id)->countAllResults();
-            if ($cnt > 0) {
-                return redirect()->to("master/{$this->path}")->with('error', "{$this->label} \"{$row['name']}\" tidak dapat dihapus karena sudah dipakai di transaksi.");
+        $db = \Config\Database::connect();
+        $relations = [
+            'sales' => "{$this->table}_id",
+            'purchases' => "{$this->table}_id"
+        ];
+        
+        foreach ($relations as $tbl => $col) {
+            if ($db->tableExists($tbl) && $db->fieldExists($col, $tbl)) {
+                $cnt = $db->table($tbl)->where($col, $id)->countAllResults();
+                if ($cnt > 0) {
+                    return redirect()->to("master/{$this->path}")->with('error', "{$this->label} \"{$row['name']}\" tidak dapat dihapus karena sudah dipakai di transaksi.");
+                }
             }
         }
-    }
 
-    try {
-        $this->m->delete($id); // Hard delete
-    } catch (\Throwable $e) {
-        return redirect()->to("master/{$this->path}")->with('error', "{$this->label} \"{$row['name']}\" tidak dapat dihapus karena terhubung dengan data lain.");
-    }
+        try {
+            $this->m->delete($id);
+        } catch (\Throwable $e) {
+            return redirect()->to("master/{$this->path}")->with('error', "{$this->label} \"{$row['name']}\" tidak dapat dihapus karena terhubung dengan data lain.");
+        }
 
-    return redirect()->to("master/{$this->path}")->with('success', "{$this->label} \"{$row['name']}\" berhasil dihapus permanen");
-}
+        return redirect()->to("master/{$this->path}")->with('success', "{$this->label} \"{$row['name']}\" berhasil dihapus permanen");
+    }
 
     public function toggle($id)
     {
@@ -131,6 +109,17 @@ public function delete($id)
         return redirect()->to("master/{$this->path}")
             ->with('success', "Status {$this->label} diubah")
             ->with('new_id', $id);
+    }
+
+    private function generateCode(): string
+    {
+        $prefix = strtoupper(substr($this->table, 0, 3)) . '-';
+        $lastRow = $this->m->like('code', $prefix, 'after')->orderBy('code', 'DESC')->first();
+        
+        if (!$lastRow) return $prefix . '001';
+        
+        $lastNumber = (int) substr($lastRow['code'], strlen($prefix));
+        return $prefix . str_pad($lastNumber + 1, 3, '0', STR_PAD_LEFT);
     }
 
     private function clean(): array
@@ -148,22 +137,22 @@ public function delete($id)
     private function check(array $data): ?string
     {
         $ok = $this->validateData($data, [
-            'name'    => ['required', 'max_length[150]'],
-            'address' => ['permit_empty'],
+            'name'    => "required|max_length[150]|regex_match[/^[^']+$/]",
+            'address' => "permit_empty|regex_match[/^[^']*$/]",
             'phone'   => ['permit_empty', 'max_length[30]', 'regex_match[/^[0-9\s+\-()]+$/]'],
             'email'   => ['permit_empty', 'valid_email', 'max_length[100]'],
         ], [
             'name'  => [
                 'required'   => 'Nama wajib diisi.',
                 'max_length' => 'Nama maksimal 150 karakter.',
+                'regex_match' => "Karakter petik tunggal (') tidak diperbolehkan.",
             ],
             'phone' => [
                 'max_length'  => 'Telepon maksimal 30 karakter.',
                 'regex_match' => 'Telepon tidak valid. Gunakan angka, spasi, plus, minus, atau tanda kurung.',
             ],
             'email' => [
-                'valid_email' => 'Email tidak valid. Periksa format yang dimasukkan.',
-                'max_length'  => 'Email maksimal 100 karakter.',
+                'valid_email' => 'Email tidak valid.',
             ],
         ]);
 

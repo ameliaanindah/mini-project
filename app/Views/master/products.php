@@ -17,11 +17,10 @@
   <div class="card-body">
     <div class="d-flex justify-content-between align-items-center mb-3">
       <h6 id="formTitle" class="mb-0 fw-semibold text-erp-brown"><?= $editId ? 'Edit' : 'Tambah' ?> Produk</h6>
-      <!-- Tombol Batal di atas (opsional, sudah kita pindah ke bawah form sebelumnya) -->
       <button type="button" id="btnCancel" class="btn btn-sm btn-link <?= $editId ? '' : 'd-none' ?>">Batal edit</button>
     </div>
 
-      <form id="crudForm" method="post" class="row g-3"
+    <form id="crudForm" method="post" class="row g-3"
           data-base="<?= site_url('master/products') ?>" data-label="Produk"
           action="<?= $editId ? site_url("master/products/$editId/update") : site_url('master/products') ?>">
       <?= csrf_field() ?>
@@ -30,7 +29,7 @@
       <!-- BARIS 1: Kode, Nama, Kategori -->
       <div class="col-md-3">
         <label class="form-label">Kode</label>
-        <input name="code" class="form-control" maxlength="30" placeholder="SRM-001" required value="<?= esc(old('code')) ?>">
+        <input name="code" class="form-control bg-light" placeholder="Otomatis" readonly value="<?= esc(old('code')) ?>">
       </div>
       <div class="col-md-5">
         <label class="form-label">Nama (termasuk ukuran dan varian)</label>
@@ -49,43 +48,51 @@
       </div>
 
       <!-- BARIS 2: Satuan, Harga Beli, Harga Jual -->
-  <div class="col-md-3">
-  <label class="form-label">Satuan</label>
-  <div class="input-group">
-    <select name="unit_id" class="form-select" required>
-      <option value="">Pilih satuan</option>
-      <?php foreach ($units as $u): ?>
-        <option value="<?= $u['id'] ?>" <?= old('unit_id') == $u['id'] ? 'selected' : '' ?>>
-          <?= esc($u['name']) ?>
-        </option>
-      <?php endforeach ?>
-    </select>
-    <button type="button" class="btn btn-outline-secondary"
-            data-bs-toggle="modal" data-bs-target="#modalUnit">+</button>
-  </div>
+       
+      <div class="col-md-3">
+        <label class="form-label">Satuan</label>
+        <div class="input-group">
+          <select name="unit_id" class="form-select" required>
+            <option value="">Pilih satuan</option>
+            <?php foreach ($units as $u): ?>
+              <option value="<?= $u['id'] ?>" <?= old('unit_id') == $u['id'] ? 'selected' : '' ?>>
+                <?= esc($u['name']) ?>
+              </option>
+            <?php endforeach ?>
+          </select>
+          <button type="button" class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#modalUnit">+</button>
+        </div>
+      </div>
+      <?php $isAdmin = in_array(session()->get('role_name'), ['Admin', 'Manajer']); ?>
+<div class="col-md-4">
+    <label class="form-label">Harga beli</label>
+    <input type="number" name="purchase_price" 
+           class="form-control <?= !$isAdmin ? 'bg-light' : '' ?>" 
+           min="0" step="0.01" required <?= !$isAdmin ? 'readonly' : '' ?> 
+           value="<?= esc(old('purchase_price')) ?>">
+    <?php if(!$isAdmin): ?><small class="text-muted">Hanya Manajer/Admin yang bisa ubah.</small><?php endif; ?>
 </div>
-      <div class="col-md-4">
-        <label class="form-label">Harga beli</label>
-        <input type="number" name="purchase_price" class="form-control" min="0" step="0.01" required value="<?= esc(old('purchase_price')) ?>">
-      </div>
-      <div class="col-md-5">
-        <label class="form-label">Harga jual</label>
-        <input type="number" name="selling_price" class="form-control" min="0" step="0.01" required value="<?= esc(old('selling_price')) ?>">
-      </div>
+<div class="col-md-5">
+    <label class="form-label">Harga jual</label>
+    <input type="number" name="selling_price" 
+           class="form-control <?= !$isAdmin ? 'bg-light' : '' ?>" 
+           min="0" step="0.01" required <?= !$isAdmin ? 'readonly' : '' ?> 
+           value="<?= esc(old('selling_price')) ?>">
+    <?php if(!$isAdmin): ?><small class="text-muted">Hanya Manajer/Admin yang bisa ubah.</small><?php endif; ?>
+</div>
 
       <!-- BARIS 3: Min Stok, Max Stok, Tombol Tambah -->
       <div class="col-md-3">
         <label class="form-label">Min. Stok</label>
         <input type="number" name="min_stock" class="form-control" min="1" step="1" required
-       value="<?= esc(old('min_stock', $editId ? '' : '1')) ?>">
+               value="<?= esc(old('min_stock', $editId ? '' : '1')) ?>">
       </div>
       <div class="col-md-3">
         <label class="form-label">Max. Stok</label>
-       <input type="number" name="max_stock" class="form-control" min="1" step="1" required
-       value="<?= esc(old('max_stock', $editId ? '' : '1')) ?>">
+        <input type="number" name="max_stock" class="form-control" min="1" step="1" required
+               value="<?= esc(old('max_stock', $editId ? '' : '1')) ?>">
       </div>
       
-      <!-- Tombol diletakkan di ujung kanan baris ke-3 -->
       <div class="col-md-3 d-flex align-items-end">
         <button id="btnSave" class="btn btn-primary w-100" style="max-width: 250px;">
           <?= $editId ? 'Simpan Perubahan' : 'Tambah Produk' ?>
@@ -102,9 +109,14 @@
       <table class="table table-hover align-middle mb-0">
         <thead>
           <tr>
-            <th>Kode</th><th>Nama</th><th>Kategori</th><th>Satuan</th>
-            <th class="text-end">Harga beli</th><th class="text-end">Harga jual</th>
-            <th>Status</th><th class="text-end">Aksi</th>
+            <th>Kode</th>
+            <th>Nama</th>
+            <th>Kategori</th>
+            <th>Satuan</th>
+            <th class="text-end">Harga beli</th>
+            <th class="text-end">Harga jual</th>
+            <th>Status</th>
+            <th class="text-end">Aksi</th>
           </tr>
         </thead>
         <tbody>
@@ -135,7 +147,6 @@
             <td class="text-end"><?= number_format((float) $r['purchase_price'], 0, ',', '.') ?></td>
             <td class="text-end"><?= number_format((float) $r['selling_price'], 0, ',', '.') ?></td>
             <td>
-              <!-- LOGIKA STOK MENIPIS DIPINDAH KE SINI -->
               <?php if (isset($r['stock']) && $r['stock'] <= $r['min_stock']): ?>
                 <span class="badge bg-danger">Stok Menipis (<?= $r['stock'] ?>)</span>
               <?php else: ?>
@@ -144,33 +155,33 @@
                 </span>
               <?php endif ?>
             </td>
-<td class="text-end text-nowrap">
-    <!-- Edit -->
-    <button type="button" class="btn btn-sm btn-outline-primary btn-edit"
-        data-row="<?= esc(json_encode([
-            'id' => $r['id'], 'code' => $r['code'], 'name' => $r['name'],
-            'category_id' => $r['category_id'], 'unit_id' => $r['unit_id'],
-            'purchase_price' => (float) $r['purchase_price'], 'selling_price'  => (float) $r['selling_price'],
-            'min_stock' => (int) ($r['min_stock'] ?? 0), 'max_stock' => (int) ($r['max_stock'] ?? 0),
-        ]), 'attr') ?>">
-        <i class="bi bi-pencil"></i> Edit
-    </button>
+            <td class="text-end text-nowrap">
+              <!-- Edit -->
+              <button type="button" class="btn btn-sm btn-outline-primary btn-edit"
+                data-row="<?= esc(json_encode([
+                    'id' => $r['id'], 'code' => $r['code'], 'name' => $r['name'],
+                    'category_id' => $r['category_id'], 'unit_id' => $r['unit_id'],
+                    'purchase_price' => (float) $r['purchase_price'], 'selling_price'  => (float) $r['selling_price'],
+                    'min_stock' => (int) ($r['min_stock'] ?? 0), 'max_stock' => (int) ($r['max_stock'] ?? 0),
+                ]), 'attr') ?>">
+                <i class="bi bi-pencil"></i> Edit
+              </button>
 
-    <!-- Toggle (Soft Delete) -->
-    <form class="d-inline" method="post" action="<?= site_url("master/products/{$r['id']}/toggle") ?>">
-        <?= csrf_field() ?>
-        <button class="btn btn-sm btn-outline-secondary">
-            <?= $r['is_active'] ? 'Nonaktifkan' : 'Aktifkan' ?>
-        </button>
-    </form>
+              <!-- Toggle (Soft Delete) -->
+              <form class="d-inline" method="post" action="<?= site_url("master/products/{$r['id']}/toggle") ?>">
+                <?= csrf_field() ?>
+                <button class="btn btn-sm btn-outline-secondary">
+                  <?= $r['is_active'] ? 'Nonaktifkan' : 'Aktifkan' ?>
+                </button>
+              </form>
 
-    <!-- Hapus (Hard Delete) - Perhatikan URL sudah diganti ke master/products -->
-    <form class="d-inline" method="post" action="<?= site_url("master/products/{$r['id']}/delete") ?>"
-          onsubmit="return confirm('Hapus Produk ini secara PERMANEN?')">
-        <?= csrf_field() ?>
-        <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
-    </form>
-</td>
+              <!-- Hapus (Hard Delete) -->
+              <form class="d-inline" method="post" action="<?= site_url("master/products/{$r['id']}/delete") ?>"
+                    onsubmit="return confirm('Hapus Produk ini secara PERMANEN?')">
+                <?= csrf_field() ?>
+                <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
+              </form>
+            </td>
           </tr>
         <?php endforeach ?>
         </tbody>
@@ -198,6 +209,7 @@
     </div>
   <?php endif ?>
 </div>
+
 <div class="modal fade" id="modalUnit" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog">
     <form action="<?= site_url('master/products/units') ?>" method="post" class="modal-content">
@@ -218,4 +230,4 @@
   </div>
 </div>
 <?= $this->include('master/_crud_script') ?>
-<?= $this->endSection() ?>
+<?= $this->endSection() ?>  

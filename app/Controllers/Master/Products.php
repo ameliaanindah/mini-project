@@ -9,6 +9,12 @@ use App\Models\UnitModel;
 
 class Products extends BaseController
 {
+
+private function isAdmin(): bool
+{
+    // Asumsi role disimpan di session saat login. Sesuaikan 'role_name' dengan nama session Anda.
+    return in_array(session()->get('role_name'), ['Admin', 'Manajer']);
+}
     private ProductModel $m;
     private UnitModel $units;
 
@@ -43,75 +49,78 @@ class Products extends BaseController
         ]);
     }
 
-    public function store()
-    {
-        $code = trim((string) $this->request->getPost('code'));
-
-        $exists = $this->m->where('LOWER(code)', strtolower($code))->first();
-        if ($exists) {
-            return redirect()->back()->withInput()
-                ->with('error', "Kode {$code} sudah ditambahkan. Gunakan kode lain.");
-        }
-
-        $min = (int) $this->request->getPost('min_stock');
-        $max = (int) $this->request->getPost('max_stock');
-
-        if ($min <= 0 || $max <= 0) {
-            return redirect()->back()->withInput()
-                ->with('error', 'Stok minimum dan maksimum harus lebih besar dari 0.');
-        }
-        if ($max <= $min) {
-            return redirect()->back()->withInput()
-                ->with('error', 'Stok maksimum harus lebih besar dari stok minimum.');
-        }
-
-        $data = [
-            'code'           => $code,
-            'name'           => trim((string) $this->request->getPost('name')),
-            'category_id'    => (int) $this->request->getPost('category_id'),
-            'unit_id'        => (int) $this->request->getPost('unit_id'),
-            'purchase_price' => (float) $this->request->getPost('purchase_price'),
-            'selling_price'  => (float) $this->request->getPost('selling_price'),
-            'min_stock'      => $min,
-            'max_stock'      => $max,
-            'is_active'      => true,
-        ];
-
-        $this->m->insert($data);
-        $newId = $this->m->getInsertID();
-
-        return redirect()->to(site_url('master/products'))
-            ->with('success', "Produk {$code} berhasil ditambahkan.")
-            ->with('new_id', $newId);
+public function store()
+{
+    $categoryId = (int) $this->request->getPost('category_id');
+    
+    $min = (int) $this->request->getPost('min_stock');
+    $max = (int) $this->request->getPost('max_stock');
+    if ($min <= 0 || $max <= 0 || $max <= $min) {
+        return redirect()->back()->withInput()->with('error', 'Stok minimum/maksimum tidak valid.');
     }
 
-    public function update($id)
-    {
-        if (! $this->m->find($id)) {
-            return redirect()->to('master/products')->with('error', 'Data tidak ditemukan');
-        }
-
-        $data = $this->clean();
-        if ($err = $this->check($data, (int) $id)) {
-            return redirect()->to('master/products')->withInput()->with('error', $err);
-        }
-
-        if ($data['min_stock'] <= 0 || $data['max_stock'] <= 0) {
-            return redirect()->to('master/products')->withInput()
-                ->with('error', 'Stok minimum dan maksimum harus lebih besar dari 0.');
-        }
-        if ($data['max_stock'] <= $data['min_stock']) {
-            return redirect()->to('master/products')->withInput()
-                ->with('error', 'Stok maksimum harus lebih besar dari stok minimum.');
-        }
-
-        $data['updated_at'] = date('c');
-        $this->m->update($id, $data);
-
-        return redirect()->to('master/products')
-            ->with('success', 'Produk diperbarui')
-            ->with('new_id', $id);
+    // AUTO GENERATE CODE
+    $code = $this->generateProductCode($categoryId);
+    
+    // VALIDASI NAMA (Anti Petik)
+    $name = trim((string) $this->request->getPost('name'));
+    if (strpos($name, "'") !== false) {
+        return redirect()->back()->withInput()->with('error', "Nama produk tidak boleh mengandung petik tunggal (')");
     }
+
+    $data = [
+        'code'           => $code,
+        'name'           => $name,
+        'category_id'    => $categoryId,
+        'unit_id'        => (int) $this->request->getPost('unit_id'),
+        'purchase_price' => (float) $this->request->getPost('purchase_price'),
+        'selling_price'  => (float) $this->request->getPost('selling_price'),
+        'min_stock'      => $min,
+        'max_stock'      => $max,
+        'is_active'      => true,
+    ];
+
+    $this->m->insert($data);
+    $newId = $this->m->getInsertID();
+
+    return redirect()->to(site_url('master/products'))
+        ->with('success', "Produk dengan kode {$code} berhasil ditambahkan.")
+        ->with('new_id', $newId);
+}
+
+private function generateProductCode(int $categoryId): string
+{
+    $category = (new CategoryModel())->find($categoryId);
+    $prefix   = !empty($category['code_prefix']) ? strtoupper($category['code_prefix']) . '-' : 'PRD-';
+
+    $lastProduct = $this->m->like('code', $prefix, 'after')->orderBy('code', 'DESC')->first();
+
+    if (!$lastProduct) return $prefix . '001';
+
+    $lastNumber = (int) substr($lastProduct['code'], strlen($prefix));
+    return $prefix . str_pad($lastNumber + 1, 3, '0', STR_PAD_LEFT);
+}
+
+public function update($id)
+{
+    if (! $this->m->find($id)) {
+        return redirect()->to('master/products')->with('error', 'Data tidak ditemukan');
+    }
+
+    $data = $this->clean();
+    
+    // Validasi stok
+    if ($data['min_stock'] <= 0 || $data['max_stock'] <= 0 || $data['max_stock'] <= $data['min_stock']) {
+        return redirect()->to('master/products')->withInput()->with('error', 'Stok minimum/maksimum tidak valid.');
+    }
+
+    $data['updated_at'] = date('c');
+    $this->m->update($id, $data);
+
+    return redirect()->to('master/products')
+        ->with('success', 'Produk diperbarui')
+        ->with('new_id', $id);
+}
 
 public function delete($id)
 {
@@ -157,25 +166,28 @@ public function delete($id)
 
     // ==================== UNIT (digabung di sini) ====================
 
-    public function storeUnit()
-    {
-        $name = trim((string) $this->request->getPost('name'));
+public function storeUnit()
+{
+    $name = trim((string) $this->request->getPost('name'));
 
-        if ($name === '') {
-            return redirect()->back()->with('error', 'Nama satuan wajib diisi.');
-        }
+    if ($name === '') return redirect()->back()->with('error', 'Nama satuan wajib diisi.');
+    if (strpos($name, "'") !== false) return redirect()->back()->with('error', "Nama satuan tidak boleh mengandung petik tunggal (')");
 
-        $exists = $this->units->where('LOWER(name)', strtolower($name))->first();
-        if ($exists) {
-            return redirect()->back()->with('error', "Satuan {$name} sudah ada.");
-        }
+    $exists = $this->units->where('LOWER(name)', strtolower($name))->first();
+    if ($exists) return redirect()->back()->with('error', "Satuan {$name} sudah ada.");
 
-        $this->units->insert(['name' => $name]);
+    // AUTO GENERATE CODE UNTUK UNIT
+    $prefix = 'SAT-';
+    $lastUnit = $this->units->like('code', $prefix, 'after')->orderBy('code', 'DESC')->first();
+    $lastNum = $lastUnit ? (int) substr($lastUnit['code'], strlen($prefix)) : 0;
+    $newCode = $prefix . str_pad($lastNum + 1, 3, '0', STR_PAD_LEFT);
 
-        return redirect()->to(site_url('master/products'))
-            ->with('success', "Satuan {$name} ditambahkan.")
-            ->with('new_unit_id', $this->units->getInsertID());
-    }
+    $this->units->insert(['name' => $name, 'code' => $newCode]);
+
+    return redirect()->to(site_url('master/products'))
+        ->with('success', "Satuan {$name} ditambahkan.")
+        ->with('new_unit_id', $this->units->getInsertID());
+}
 
     public function deleteUnit($id)
     {
@@ -189,25 +201,31 @@ public function delete($id)
     }
 
     // ================================================================
+// UBAH FUNGSI clean()
+private function clean(): array
+{
+    $in = $this->request->getPost([
+        'code', 'name', 'category_id', 'unit_id',
+        'purchase_price', 'selling_price', 'min_stock', 'max_stock'
+    ]);
 
-    private function clean(): array
-    {
-        $in = $this->request->getPost([
-            'code', 'name', 'category_id', 'unit_id',
-            'purchase_price', 'selling_price', 'min_stock', 'max_stock'
-        ]);
+    $data = [
+        'code'           => strtoupper(trim((string) $in['code'])),
+        'name'           => trim((string) $in['name']),
+        'category_id'    => $in['category_id'],
+        'unit_id'        => $in['unit_id'],
+        'min_stock'      => (int) $in['min_stock'],
+        'max_stock'      => (int) $in['max_stock'],
+    ];
 
-        return [
-            'code'           => strtoupper(trim((string) $in['code'])),
-            'name'           => trim((string) $in['name']),
-            'category_id'    => $in['category_id'],
-            'unit_id'        => $in['unit_id'],
-            'purchase_price' => $in['purchase_price'],
-            'selling_price'  => $in['selling_price'],
-            'min_stock'      => (int) $in['min_stock'],
-            'max_stock'      => (int) $in['max_stock'],
-        ];
+    // PROTEKSI HARGA MASTER: Hanya Admin & Manajer yang boleh mengubah
+    if ($this->isAdmin()) {
+        $data['purchase_price'] = $in['purchase_price'];
+        $data['selling_price']  = $in['selling_price'];
     }
+
+    return $data;
+}
 
     private function check(array $data, ?int $ignoreId): ?string
     {

@@ -8,7 +8,7 @@ class UnitModel extends Model
 {
     protected $table         = 'units';
     protected $primaryKey    = 'id';
-    protected $allowedFields = ['name'];
+    protected $allowedFields = ['name', 'code'];
     protected $useTimestamps = true;
 
     protected $validationRules = [
