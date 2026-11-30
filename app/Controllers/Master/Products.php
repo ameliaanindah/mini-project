@@ -113,6 +113,38 @@ class Products extends BaseController
             ->with('new_id', $id);
     }
 
+public function delete($id)
+{
+    $row = $this->m->find($id);
+    if (! $row) return redirect()->to('master/products')->with('error', 'Data tidak ditemukan');
+
+    // Cek relasi ke tabel anak. Sesuaikan nama tabel dengan database Anda!
+    $db = \Config\Database::connect();
+    $relations = [
+        'purchase_order_items' => 'product_id',
+        'sales_order_items'    => 'product_id',
+        'stock_movements'      => 'product_id'
+    ];
+    
+    foreach ($relations as $tbl => $col) {
+        if ($db->tableExists($tbl) && $db->fieldExists($col, $tbl)) {
+            $cnt = $db->table($tbl)->where($col, $id)->countAllResults();
+            if ($cnt > 0) {
+                return redirect()->to('master/products')->with('error', "Produk {$row['code']} tidak dapat dihapus karena sudah dipakai di transaksi ({$tbl}).");
+            }
+        }
+    }
+
+    try {
+        $this->m->delete($id); // Hard delete
+    } catch (\Throwable $e) {
+        return redirect()->to('master/products')->with('error', "Produk {$row['code']} tidak dapat dihapus karena terhubung dengan data lain.");
+    }
+
+    return redirect()->to('master/products')->with('success', "Produk {$row['code']} berhasil dihapus permanen");
+}
+
+
     public function toggle($id)
     {
         \Config\Database::connect()->query(

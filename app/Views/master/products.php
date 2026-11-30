@@ -144,26 +144,33 @@
                 </span>
               <?php endif ?>
             </td>
-            <td class="text-end text-nowrap">
-              <!-- TAMBAHKAN min_stock & max_stock KE data-row -->
-              <button type="button" class="btn btn-sm btn-outline-primary btn-edit"
-                data-row="<?= esc(json_encode([
-                    'id' => $r['id'], 'code' => $r['code'], 'name' => $r['name'],
-                    'category_id' => $r['category_id'], 'unit_id' => $r['unit_id'],
-                    'purchase_price' => (float) $r['purchase_price'],
-                    'selling_price'  => (float) $r['selling_price'],
-                    'min_stock'      => (int) ($r['min_stock'] ?? 0),
-                    'max_stock'      => (int) ($r['max_stock'] ?? 0),
-                ]), 'attr') ?>">
-                <i class="bi bi-pencil"></i> Edit
-              </button>
-              <form class="d-inline" method="post" action="<?= site_url("master/products/{$r['id']}/toggle") ?>">
-                <?= csrf_field() ?>
-                <button class="btn btn-sm btn-outline-secondary">
-                  <?= $r['is_active'] ? 'Nonaktifkan' : 'Aktifkan' ?>
-                </button>
-              </form>
-            </td>
+<td class="text-end text-nowrap">
+    <!-- Edit -->
+    <button type="button" class="btn btn-sm btn-outline-primary btn-edit"
+        data-row="<?= esc(json_encode([
+            'id' => $r['id'], 'code' => $r['code'], 'name' => $r['name'],
+            'category_id' => $r['category_id'], 'unit_id' => $r['unit_id'],
+            'purchase_price' => (float) $r['purchase_price'], 'selling_price'  => (float) $r['selling_price'],
+            'min_stock' => (int) ($r['min_stock'] ?? 0), 'max_stock' => (int) ($r['max_stock'] ?? 0),
+        ]), 'attr') ?>">
+        <i class="bi bi-pencil"></i> Edit
+    </button>
+
+    <!-- Toggle (Soft Delete) -->
+    <form class="d-inline" method="post" action="<?= site_url("master/products/{$r['id']}/toggle") ?>">
+        <?= csrf_field() ?>
+        <button class="btn btn-sm btn-outline-secondary">
+            <?= $r['is_active'] ? 'Nonaktifkan' : 'Aktifkan' ?>
+        </button>
+    </form>
+
+    <!-- Hapus (Hard Delete) - Perhatikan URL sudah diganti ke master/products -->
+    <form class="d-inline" method="post" action="<?= site_url("master/products/{$r['id']}/delete") ?>"
+          onsubmit="return confirm('Hapus Produk ini secara PERMANEN?')">
+        <?= csrf_field() ?>
+        <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
+    </form>
+</td>
           </tr>
         <?php endforeach ?>
         </tbody>

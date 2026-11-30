@@ -28,19 +28,20 @@ $routes->group('', ['filter' => 'auth'], static function ($routes) {
             'customers'  => 'Customers',
             'users'      => 'Users',
             'roles'      => 'Roles',
-            'dashboard'   => 'Dashboard',
+            'dashboard'  => 'Dashboard',
         ] as $path => $ctrl) {
             $routes->get($path, "$ctrl::index");
             $routes->post($path, "$ctrl::store");
             $routes->post("$path/(:num)/update", "$ctrl::update/$1");
             $routes->post("$path/(:num)/toggle", "$ctrl::toggle/$1");
+            $routes->post("$path/(:num)/delete", "$ctrl::delete/$1");
         }
     });
 
     // ==========================================
     // GRUP PURCHASING
     // ==========================================
-    $routes->group('purchasing', ['filter' => 'auth', 'namespace' => 'App\Controllers\Purchasing'], static function ($routes) {
+    $routes->group('purchasing', ['namespace' => 'App\Controllers\Purchasing'], static function ($routes) {
         $routes->get('orders', 'PurchaseOrders::index');
         $routes->get('orders/new', 'PurchaseOrders::create');
         $routes->post('orders', 'PurchaseOrders::store');
@@ -60,41 +61,44 @@ $routes->group('', ['filter' => 'auth'], static function ($routes) {
     // ==========================================
     // GRUP MANAJER — Approval PO
     // ==========================================
-    $routes->group('manager', ['filter' => 'auth', 'namespace' => 'App\Controllers\Purchasing'], static function ($routes) {
+    $routes->group('manager', ['namespace' => 'App\Controllers\Purchasing'], static function ($routes) {
         $routes->get('approvals', 'PurchaseOrders::approval', ['filter' => 'role:Manajer,Admin']);
     });
 
     // ==========================================
     // GRUP INVENTORY (Staf Gudang)
     // ==========================================
-    $routes->group('inventory', ['filter' => 'auth', 'namespace' => 'App\Controllers\Inventory'], static function ($routes) {
-$routes->get('gr', 'GoodsReceipts::index', ['filter' => 'role:Staf Gudang,Admin']);
-$routes->get('gr/create/(:num)', 'GoodsReceipts::create/$1', ['filter' => 'role:Staf Gudang,Admin']);
-$routes->post('gr/store', 'GoodsReceipts::store', ['filter' => 'role:Staf Gudang,Admin']);
-$routes->get('gr/history', 'GoodsReceipts::history', ['filter' => 'role:Staf Gudang,Admin']);
-$routes->get('stocks', 'Stocks::index', ['filter' => 'role:Staf Gudang,Staf Pembelian,Manajer,Admin']);
-    });
+    $routes->group('inventory', ['namespace' => 'App\Controllers\Inventory'], static function ($routes) {
+        $routes->get('gr', 'GoodsReceipts::index', ['filter' => 'role:Staf Gudang,Admin']);
+        $routes->get('gr/create/(:num)', 'GoodsReceipts::create/$1', ['filter' => 'role:Staf Gudang,Admin']);
+        $routes->post('gr/store', 'GoodsReceipts::store', ['filter' => 'role:Staf Gudang,Admin']);
+        $routes->get('gr/history', 'GoodsReceipts::history', ['filter' => 'role:Staf Gudang,Admin']);
 
+        $routes->get('stocks', 'Stocks::index', ['filter' => 'role:Staf Gudang,Staf Pembelian,Manajer,Admin']);
+        $routes->get('movements', 'Movements::index', ['filter' => 'role:Staf Gudang,Staf Pembelian,Manajer,Admin']);
+    });
 
     // ==========================================
     // GRUP SALES (Staf Penjualan)
     // ==========================================
     $routes->group('sales', ['namespace' => 'App\Controllers\Sales'], static function ($routes) {
 
-        // 1. AKSES FULL (Buat, Simpan, Batal) - Hanya Admin & Staf Penjualan
+        // 1. AKSES FULL (Buat, Simpan, Edit, Batal) - Hanya Admin & Staf Penjualan
         $routes->group('', ['filter' => 'role:Admin,Staf Penjualan'], static function ($routes) {
             $routes->get('orders/new', 'SalesOrders::create');
             $routes->post('orders', 'SalesOrders::store');
+            $routes->get('orders/(:num)/edit', 'SalesOrders::edit/$1');
+            $routes->post('orders/(:num)', 'SalesOrders::update/$1');
+            $routes->post('orders/(:num)/items', 'SalesOrderItems::save/$1');
             $routes->post('orders/(:num)/cancel', 'SalesOrders::cancel/$1');
         });
-$routes->get('orders/(:num)/edit', 'SalesOrders::edit/$1');
-$routes->post('orders/(:num)', 'SalesOrders::update/$1');
-        // 2. AKSES LIHAT SAJA (Read-Only) - Tambahkan Staf Pembelian di sini
+
+        // 2. AKSES LIHAT SAJA (Read-Only)
         $routes->group('', ['filter' => 'role:Admin,Staf Penjualan,Staf Gudang,Staf Pembelian'], static function ($routes) {
             $routes->get('orders', 'SalesOrders::index');
             $routes->get('orders/(:num)', 'SalesOrders::show/$1');
         });
-$routes->post('orders/(:num)/items', 'SalesOrderItems::save/$1');
+
         // 3. AKSES DELIVERY - Hanya Admin & Staf Gudang
         $routes->group('', ['filter' => 'role:Admin,Staf Gudang'], static function ($routes) {
             $routes->get('deliveries/create/(:num)', 'Deliveries::create/$1');
@@ -114,20 +118,11 @@ $routes->post('orders/(:num)/items', 'SalesOrderItems::save/$1');
         $routes->get('stock', 'Reports::stock');
     });
 
-    // Grup Manajer
-    $routes->group('manager', ['filter' => 'auth', 'namespace' => 'App\Controllers\Purchasing'], static function ($routes) {
-    $routes->get('approvals', 'PurchaseOrders::approval', ['filter' => 'role:Manajer,Admin']);
-    });
-
     $routes->get('manager/overview', 'Manager\Overview::index', ['filter' => 'role:Manajer,Admin']);
 
+    // ==========================================
+    // Delivery (di luar grup sales)
+    // ==========================================
     $routes->get('delivery', 'Sales\Deliveries::index');
-    $routes->group('inventory', ['filter' => 'auth', 'namespace' => 'App\Controllers\Inventory'], static function ($routes) {
-        // ...baris gr yang sudah ada tetap
-        $routes->get('stocks', 'Stocks::index'); // baris lama, biarkan apa adanya
-        $routes->get('movements', 'Movements::index', ['filter' => 'role:Staf Gudang,Staf Pembelian,Manajer,Admin']);
-    });
     $routes->post('sales/deliveries/cancel/(:num)', 'Sales\Deliveries::cancel/$1');
-
-    
 });

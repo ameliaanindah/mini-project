@@ -4,6 +4,7 @@ namespace App\Controllers\Master;
 
 use App\Controllers\BaseController;
 use App\Models\RoleModel;
+use App\Models\UserModel;
 
 class Roles extends BaseController
 {
@@ -17,52 +18,57 @@ class Roles extends BaseController
     public function index()
     {
         $rows = $this->m->orderBy('name')->findAll();
-
         return view('master/roles', [
-            'title' => 'Kelola Role',
+            'title' => 'Roles',
             'rows'  => $rows,
-            'newId' => session()->getFlashdata('new_id'), // Ambil flashdata di sini
+            'newId' => session()->getFlashdata('new_id'),
         ]);
     }
 
     public function store()
     {
-        if (! $this->validate([
-            'name' => 'required|is_unique[roles.name]|max_length[50]',
-        ])) {
-            return redirect()->back()->withInput()->with('error', implode(' ', $this->validator->getErrors()));
+        $name = trim((string) $this->request->getPost('name'));
+        if ($name === '') {
+            return redirect()->back()->with('error', 'Nama role wajib diisi.');
         }
-
-        $this->m->save([
-            'name' => $this->request->getPost('name'),
-        ]);
-        
-        $newId = $this->m->getInsertID();
-
-        return redirect()->to('master/roles')
-            ->with('success', 'Role berhasil ditambahkan.')
-            ->with('new_id', $newId);
+        if ($this->m->where('LOWER(name)', strtolower($name))->first()) {
+            return redirect()->back()->with('error', "Role {$name} sudah ada.");
+        }
+        $id = $this->m->insert(['name' => $name]);
+        return redirect()->to('master/roles')->with('success', 'Role ditambahkan.')->with('new_id', $id);
     }
 
     public function update($id)
     {
-        $role = $this->m->find($id);
-        if (! $role) {
-            return redirect()->back()->with('error', 'Role tidak ditemukan.');
+        $name = trim((string) $this->request->getPost('name'));
+        if ($name === '') {
+            return redirect()->back()->with('error', 'Nama role wajib diisi.');
         }
-
-        if (! $this->validate([
-            'name' => "required|is_unique[roles.name,id,{$id}]|max_length[50]",
-        ])) {
-            return redirect()->back()->withInput()->with('error', implode(' ', $this->validator->getErrors()));
+        $dup = $this->m->where('LOWER(name)', strtolower($name))->where('id !=', $id)->first();
+        if ($dup) {
+            return redirect()->back()->with('error', "Role {$name} sudah ada.");
         }
-
-        $this->m->update($id, [
-            'name' => $this->request->getPost('name'),
-        ]);
-
-        return redirect()->to('master/roles')
-            ->with('success', 'Role berhasil diperbarui.')
-            ->with('new_id', $id);
+        $this->m->update($id, ['name' => $name]);
+        return redirect()->to('master/roles')->with('success', 'Role diperbarui.')->with('new_id', $id);
     }
+
+public function delete($id)
+{
+    $row = $this->m->find($id);
+    if (! $row) return redirect()->to('master/roles')->with('error', 'Data tidak ditemukan');
+
+    // Cek apakah role dipakai user
+    $used = (new \App\Models\UserModel())->where('role_id', $id)->countAllResults();
+    if ($used > 0) {
+        return redirect()->to('master/roles')->with('error', "Role \"{$row['name']}\" masih dipakai {$used} user, tidak bisa dihapus.");
+    }
+
+    try {
+        $this->m->delete($id); // Hard delete
+    } catch (\Throwable $e) {
+        return redirect()->to('master/roles')->with('error', 'Role tidak dapat dihapus karena terhubung dengan data lain.');
+    }
+
+    return redirect()->to('master/roles')->with('success', "Role \"{$row['name']}\" berhasil dihapus permanen");
+}
 }

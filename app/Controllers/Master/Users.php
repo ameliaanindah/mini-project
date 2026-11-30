@@ -98,6 +98,34 @@ class Users extends BaseController
             ->with('new_id', $id);
     }
 
+public function delete($id)
+{
+    $user = $this->m->find($id);
+    if (! $user) return redirect()->to('master/users')->with('error', 'User tidak ditemukan.');
+
+    // Cegah hapus diri sendiri
+    $currentId = session()->get('user_id') ?? session()->get('id');
+    if ($currentId !== null && (int) $currentId === (int) $id) {
+        return redirect()->to('master/users')->with('error', 'Anda tidak bisa menghapus akun yang sedang dipakai.');
+    }
+
+    // Cek relasi ke transaksi
+    $db = \Config\Database::connect();
+    if ($db->tableExists('sales') && $db->fieldExists('user_id', 'sales')) {
+        if ($db->table('sales')->where('user_id', $id)->countAllResults() > 0) {
+            return redirect()->to('master/users')->with('error', "User \"{$user['username']}\" tidak dapat dihapus karena sudah dipakai di transaksi.");
+        }
+    }
+
+    try {
+        $this->m->delete($id); // Hard delete
+    } catch (\Throwable $e) {
+        return redirect()->to('master/users')->with('error', "User \"{$user['username']}\" tidak dapat dihapus karena terhubung dengan data lain.");
+    }
+
+    return redirect()->to('master/users')->with('success', "User \"{$user['username']}\" berhasil dihapus permanen.");
+}
+
     public function toggle($id)
     {
         \Config\Database::connect()->query(

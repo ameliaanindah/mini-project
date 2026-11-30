@@ -4,6 +4,7 @@ namespace App\Controllers\Master;
 
 use App\Controllers\BaseController;
 use App\Models\CategoryModel;
+use App\Models\ProductModel;
 
 class Categories extends BaseController
 {
@@ -60,6 +61,26 @@ class Categories extends BaseController
             ->with('success', 'Kategori diperbarui')
             ->with('new_id', $id);
     }
+
+public function delete($id)
+{
+    $row = $this->m->find($id);
+    if (! $row) return redirect()->to('master/categories')->with('error', 'Data tidak ditemukan');
+
+    // Cek apakah dipakai di tabel produk
+    $used = (new ProductModel())->where('category_id', $id)->countAllResults();
+    if ($used > 0) {
+        return redirect()->to('master/categories')->with('error', "Kategori \"{$row['name']}\" masih dipakai {$used} produk, tidak bisa dihapus.");
+    }
+
+    try {
+        $this->m->delete($id); // Hard delete (pastikan Model $useSoftDeletes = false)
+    } catch (\Throwable $e) {
+        return redirect()->to('master/categories')->with('error', 'Kategori tidak dapat dihapus karena terhubung dengan data lain.');
+    }
+
+    return redirect()->to('master/categories')->with('success', "Kategori \"{$row['name']}\" berhasil dihapus permanen");
+}
 
     public function toggle($id)
     {

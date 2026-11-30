@@ -91,6 +91,36 @@ if (!$validation->withRequest($this->request)->run()) {
     }
     
 
+public function delete($id)
+{
+    $row = $this->m->find($id);
+    if (! $row) return redirect()->to("master/{$this->path}")->with('error', 'Data tidak ditemukan');
+
+    // Cek apakah dipakai di tabel penjualan/pembelian
+    $db = \Config\Database::connect();
+    $relations = [
+        'sales' => "{$this->table}_id",     // asumsi tabel sales punya kolom customer_id
+        'purchases' => "{$this->table}_id"  // asumsi tabel purchases punya kolom supplier_id
+    ];
+    
+    foreach ($relations as $tbl => $col) {
+        if ($db->tableExists($tbl) && $db->fieldExists($col, $tbl)) {
+            $cnt = $db->table($tbl)->where($col, $id)->countAllResults();
+            if ($cnt > 0) {
+                return redirect()->to("master/{$this->path}")->with('error', "{$this->label} \"{$row['name']}\" tidak dapat dihapus karena sudah dipakai di transaksi.");
+            }
+        }
+    }
+
+    try {
+        $this->m->delete($id); // Hard delete
+    } catch (\Throwable $e) {
+        return redirect()->to("master/{$this->path}")->with('error', "{$this->label} \"{$row['name']}\" tidak dapat dihapus karena terhubung dengan data lain.");
+    }
+
+    return redirect()->to("master/{$this->path}")->with('success', "{$this->label} \"{$row['name']}\" berhasil dihapus permanen");
+}
+
     public function toggle($id)
     {
         \Config\Database::connect()->query(

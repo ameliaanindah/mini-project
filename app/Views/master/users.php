@@ -84,21 +84,30 @@
                 <?= $r['is_active'] ? 'Aktif' : 'Nonaktif' ?>
               </span>
             </td>
-            <td class="text-end text-nowrap">
-              <button type="button" class="btn btn-sm btn-outline-primary btn-edit"
-                data-row="<?= esc(json_encode([
-                    'id' => $r['id'], 'username' => $r['username'], 'full_name' => $r['full_name'],
-                    'role_id' => $r['role_id'],
-                ]), 'attr') ?>">
-                <i class="bi bi-pencil"></i> Edit
-              </button>
-              <form class="d-inline" method="post" action="<?= site_url("master/users/{$r['id']}/toggle") ?>">
-                <?= csrf_field() ?>
-                <button class="btn btn-sm btn-outline-secondary">
-                  <?= $r['is_active'] ? 'Nonaktifkan' : 'Aktifkan' ?>
-                </button>
-              </form>
-            </td>
+<td class="text-end text-nowrap">
+    <!-- Edit -->
+    <button type="button" class="btn btn-sm btn-outline-primary btn-edit"
+        data-row="<?= esc(json_encode([
+            'id' => $r['id'], 'username' => $r['username'], 'full_name' => $r['full_name'], 'role_id' => $r['role_id'],
+        ]), 'attr') ?>">
+        <i class="bi bi-pencil"></i> Edit
+    </button>
+
+    <!-- Toggle (Soft Delete) -->
+    <form class="d-inline" method="post" action="<?= site_url("master/users/{$r['id']}/toggle") ?>">
+        <?= csrf_field() ?>
+        <button class="btn btn-sm btn-outline-secondary">
+            <?= $r['is_active'] ? 'Nonaktifkan' : 'Aktifkan' ?>
+        </button>
+    </form>
+
+    <!-- Hapus (Hard Delete) -->
+    <form class="d-inline" method="post" action="<?= site_url("master/users/{$r['id']}/delete") ?>"
+          onsubmit="return confirm('Hapus Pengguna ini secara PERMANEN?')">
+        <?= csrf_field() ?>
+        <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
+    </form>
+</td>
           </tr>
         <?php endforeach ?>
         </tbody>

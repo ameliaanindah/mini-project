@@ -58,16 +58,20 @@
 
         <?php foreach ($rows as $r): ?>
           <tr class="<?= (string) ($newId ?? '') === (string) $r['id'] ? 'row-new' : '' ?>">
-            <td><?= esc($r['id']) ?></td>
-            <td class="fw-medium"><?= esc($r['name']) ?></td>
-            <td class="text-end text-nowrap">
-              <button type="button" class="btn btn-sm btn-outline-primary btn-edit"
-                data-row="<?= esc(json_encode([
-                    'id' => $r['id'], 'name' => $r['name'],
-                ]), 'attr') ?>">
-                <i class="bi bi-pencil"></i> Edit
-              </button>
-            </td>
+<td class="text-end text-nowrap">
+    <!-- Edit -->
+    <button type="button" class="btn btn-sm btn-outline-primary btn-edit"
+        data-row="<?= esc(json_encode(['id' => $r['id'], 'name' => $r['name']]), 'attr') ?>">
+        <i class="bi bi-pencil"></i> Edit
+    </button>
+
+    <!-- Hapus (Hard Delete) -->
+    <form class="d-inline" method="post" action="<?= site_url("master/roles/{$r['id']}/delete") ?>"
+          onsubmit="return confirm('Hapus Role ini secara PERMANEN?')">
+        <?= csrf_field() ?>
+        <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
+    </form>
+</td>
           </tr>
         <?php endforeach ?>
         </tbody>
