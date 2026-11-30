@@ -276,9 +276,10 @@ class PurchaseOrders extends BaseController
     private function renderForm(?array $po)
     {
         $products = (new ProductModel())
-            ->select('id, code, name, unit, purchase_price, max_stock, min_stock, stock')
-            ->where('is_active', true)
-            ->orderBy('code')
+            ->select('products.*, units.name AS unit')
+            ->join('units', 'units.id = products.unit_id', 'left')
+            ->where('products.is_active', true)
+            ->orderBy('products.code')
             ->findAll();
 
         $suppliers = (new SupplierModel())

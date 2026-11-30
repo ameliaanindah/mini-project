@@ -132,11 +132,11 @@ class SalesOrders extends BaseController
             SELECT soi.*,
                    p.code AS product_code,
                    p.name AS product_name,
-                   u.name AS unit,                     /* <-- UBAH JADI u.name */
+                   u.name AS unit,
                    w.name AS warehouse_name
             FROM sales_order_items soi
             JOIN products p ON p.id = soi.product_id
-            LEFT JOIN units u ON u.id = p.unit_id      /* <-- TAMBAHKAN JOIN INI */
+            LEFT JOIN units u ON u.id = p.unit_id
             LEFT JOIN warehouses w ON w.id = soi.warehouse_id
             WHERE soi.sales_order_id = ?
             ORDER BY soi.id
@@ -304,7 +304,7 @@ class SalesOrders extends BaseController
                    STRING_AGG(w.name || ': ' || s.qty, ', ' ORDER BY w.name) AS warehouse_name
             FROM per_wh s
             JOIN products p ON p.id = s.product_id
-            LEFT JOIN units u ON u.id = p.unit_id      /* <-- PINDAHKAN KE SINI */
+            LEFT JOIN units u ON u.id = p.unit_id
             LEFT JOIN warehouses w ON w.id = s.warehouse_id
             WHERE p.is_active = TRUE
             GROUP BY s.product_id, s.variant, p.code, p.name, u.name, p.selling_price

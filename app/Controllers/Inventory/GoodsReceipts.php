@@ -48,11 +48,12 @@ class GoodsReceipts extends BaseController
             ->select('purchase_order_items.*,
                       products.name as product_name,
                       products.code as product_code,
-                      products.unit,
+                      units.name AS unit,
                       COALESCE((SELECT SUM(gri.quantity_received)
                                 FROM goods_receipt_items gri
                                 WHERE gri.purchase_order_item_id = purchase_order_items.id), 0) AS received_total', false)
             ->join('products', 'products.id = purchase_order_items.product_id', 'left')
+            ->join('units', 'units.id = products.unit_id', 'left')
             ->where('purchase_order_items.purchase_order_id', $poId)
             ->orderBy('purchase_order_items.id', 'ASC')
             ->findAll();

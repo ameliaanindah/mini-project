@@ -40,8 +40,9 @@ public function findDetail($id)
 
     if ($so) {
         $so['items'] = (new SalesOrderItemModel())
-            ->select('sales_order_items.*, products.code as product_code, products.name as product_name, products.unit as product_unit')
+            ->select('sales_order_items.*, products.code as product_code, products.name as product_name, units.name as product_unit')
             ->join('products', 'products.id = sales_order_items.product_id')
+            ->join('units', 'units.id = products.unit_id', 'left')
             ->where('sales_order_id', $id)
             ->findAll();
     }

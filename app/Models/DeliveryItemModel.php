@@ -16,7 +16,7 @@ class DeliveryItemModel extends Model
     {
         return $this->db->table('delivery_items di')
             ->select('di.*, soi.product_id, soi.quantity AS ordered_quantity, soi.unit_price,
-                      p.code AS product_code, p.name AS product_name, p.unit AS product_unit')
+                      p.code AS product_code, p.name AS product_name, u.name AS product_unit')
             ->join('sales_order_items soi', 'soi.id = di.sales_order_item_id')
             ->join('products p', 'p.id = soi.product_id')
             ->join('units u', 'u.id = p.unit_id', 'left')

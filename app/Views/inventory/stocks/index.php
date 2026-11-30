@@ -53,7 +53,7 @@
               <td class="text-end fw-bold <?= $r['current_stock'] <= 0 ? 'text-danger' : 'text-success' ?>">
                   <?= esc($r['current_stock']) ?>
               </td>
-              <td><?= esc($r['unit']) ?></td>
+              <td><?= esc($r['unit_id']) ?></td>
             </tr>
           <?php endforeach; ?>
         </tbody>

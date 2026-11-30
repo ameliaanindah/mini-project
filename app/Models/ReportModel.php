@@ -74,10 +74,11 @@ class ReportModel
                 . 'SUM(soi.quantity * soi.unit_price) AS revenue', false)
             ->join('sales_orders so', 'so.id = soi.sales_order_id')
             ->join('products p', 'p.id = soi.product_id')
+            ->join('units u', 'u.id = p.unit_id', 'left')
             ->where('so.status !=', 'Cancelled')
             ->where('so.order_date >=', $from)
             ->where('so.order_date <', $this->nextDay($to))
-            ->groupBy('p.id, p.code, p.name, u.name AS unit')
+            ->groupBy('p.id, p.code, p.name, u.name')
             ->orderBy('qty', 'DESC')
             ->limit($limit)
             ->get()->getResultArray();
@@ -93,6 +94,7 @@ class ReportModel
         $products = $this->db->table('products p')
             ->select('p.id, p.code, p.name, u.name AS unit, cat.name AS category_name')
             ->join('categories cat', 'cat.id = p.category_id', 'left')
+            ->join('units u', 'u.id = p.unit_id', 'left')
             ->orderBy('p.code')
             ->get()->getResultArray();
 
@@ -130,7 +132,7 @@ class ReportModel
     ): array {
         $b = $this->db->table('stock_movements sm')
             ->select('sm.*, p.code AS product_code, p.name AS product_name, '
-                . 'u.name AS unit AS product_unit, w.name AS warehouse_name')
+                . 'u.name AS product_unit, w.name AS warehouse_name')
             ->join('products p', 'p.id = sm.product_id')
             ->join('units u', 'u.id = p.unit_id', 'left')
             ->join('warehouses w', 'w.id = sm.warehouse_id', 'left')

@@ -14,7 +14,7 @@ class PurchaseOrderItemModel extends Model
     public function byPurchaseOrder(int $poId): array
     {
         return $this->db->table('purchase_order_items poi')
-            ->select('poi.*, p.code AS product_code, p.name AS product_name, p.unit AS product_unit,
+            ->select('poi.*, p.code AS product_code, p.name AS product_name, u.name AS product_unit,
                       (poi.quantity * poi.unit_price) AS subtotal,
                       (poi.quantity - poi.received_quantity) AS remaining_quantity')
             ->join('products p', 'p.id = poi.product_id')
