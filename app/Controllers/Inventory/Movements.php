@@ -12,17 +12,19 @@ class Movements extends BaseController
         $now   = new \DateTime('now', new \DateTimeZone('Asia/Jakarta'));
         $from  = (string) ($this->request->getGet('from') ?: $now->format('Y-m-01'));
         $to    = (string) ($this->request->getGet('to') ?: $now->format('Y-m-d'));
+        
         foreach (['from', 'to'] as $v) {
             if (! preg_match('/^\d{4}-\d{2}-\d{2}$/', $$v)) {
                 $$v = $now->format('Y-m-d');
             }
         }
+        
         $productId   = (int) $this->request->getGet('product_id');
         $warehouseId = (int) $this->request->getGet('warehouse_id');
-        $arah        = (string) $this->request->getGet('arah');
 
-        $where = 'm.waktu::date BETWEEN ? AND ?';
-        $bind  = [$from, $to];
+        $where = '1=1'; 
+$bind  = [];
+        
         if ($productId) {
             $where .= ' AND m.product_id = ?';
             $bind[] = $productId;
@@ -31,16 +33,13 @@ class Movements extends BaseController
             $where .= ' AND m.warehouse_id = ?';
             $bind[] = $warehouseId;
         }
-        if ($arah === 'IN') {
-            $where .= ' AND m.quantity_change > 0';
-        } elseif ($arah === 'OUT') {
-            $where .= ' AND m.quantity_change < 0';
-        }
 
-        // Saldo dihitung dari seluruh riwayat, baru kemudian difilter
+        // Saldo dihitung dari seluruh riwayat (sebelum filter), baru kemudian difilter
         $rows = $db->query("
             SELECT m.*, p.name AS produk, w.name AS gudang, u_so.so_number,
-                   d.delivery_number, d_so.so_number AS so_delivery
+                   d.delivery_number, d_so.so_number AS so_delivery,
+                   m.quantity_change AS qty_in_out,
+                   m.saldo
             FROM (
                 SELECT id, product_id, variant, warehouse_id, quantity_change,
                        reference_type, reference_id, reason,
@@ -67,7 +66,6 @@ class Movements extends BaseController
             'to'           => $to,
             'product_id'   => $productId,
             'warehouse_id' => $warehouseId,
-            'arah'         => $arah,
             'products'     => $db->query('SELECT id, name FROM products ORDER BY name')->getResultArray(),
             'warehouses'   => $db->query('SELECT id, name FROM warehouses ORDER BY name')->getResultArray(),
         ]);

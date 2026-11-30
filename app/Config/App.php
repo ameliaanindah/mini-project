@@ -29,7 +29,7 @@ class App extends BaseConfig
      *
      * @var list<string>
      */
-    public array $allowedHostnames = [];
+    public array $allowedHostnames = ['localhost', '127.0.0.1', 'app3.localhost', 'app4.localhost', 'app5.localhost', 'app6.localhost', 'app7.localhost', 'app8.localhost', 'app9.localhost', 'app10.localhost',];
 
     /**
      * --------------------------------------------------------------------------
@@ -133,7 +133,7 @@ class App extends BaseConfig
      * @see https://www.php.net/manual/en/timezones.php for list of timezones
      *      supported by PHP.
      */
-    public string $appTimezone = 'Asia/Jakarta';
+    public string $appTimezone = 'UTC';
 
     /**
      * --------------------------------------------------------------------------

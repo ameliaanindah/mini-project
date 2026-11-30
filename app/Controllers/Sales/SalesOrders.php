@@ -63,7 +63,19 @@ class SalesOrders extends BaseController
         }
 
         // ==========================================
-        // 1. PANGGIL PROTEKSI HARGA (SEBELUM TRANSAKSI DB)
+        // 1. CEK KETERSEDIAAN STOK UNTUK STATUS
+        // ==========================================
+        $semuaStokCukup = true;
+        foreach ($result['items'] as $item) {
+            if (!$item['is_stock_enough']) {
+                $semuaStokCukup = false;
+                break;
+            }
+        }
+        $statusSO = $semuaStokCukup ? 'Open' : 'Draft';
+
+        // ==========================================
+        // 2. PROTEKSI HARGA (OTORISASI MANAJER)
         // ==========================================
         if (!$this->verifyPriceAuthorization($result['items'])) {
             return redirect()->to('/sales/orders/new')->withInput()
@@ -83,7 +95,7 @@ class SalesOrders extends BaseController
             $number = DocumentNumber::next('sales_orders', 'so_number', 'SO');
             $soId = (int) $this->sos->insert($result['header'] + [
                 'so_number'  => $number,
-                'status'     => 'Open',
+                'status'     => $statusSO, // Open atau Draft
                 'created_by' => session('user_id'),
             ]);
 
@@ -93,7 +105,7 @@ class SalesOrders extends BaseController
 
             $this->insertItems($soId, $result['items']);
 
-            // Potong stok dari gudang terbanyak, varian sama, tidak sampai minus
+            // Potong stok (meskipun Draft, stok yang tersedia tetap dipotong)
             foreach ($result['items'] as $it) {
                 StockReservation::reserve(
                     $soId,
@@ -114,7 +126,7 @@ class SalesOrders extends BaseController
         }
 
         return redirect()->to('/sales/orders/' . $soId)
-            ->with('success', "SO {$number} berhasil dibuat dengan status Open.");
+            ->with('success', "SO {$number} berhasil dibuat dengan status {$statusSO}.");
     }
 
     public function show($id)
@@ -155,10 +167,10 @@ class SalesOrders extends BaseController
         }
         unset($it);
 
-        // Alert stok hanya relevan selama SO masih Open
+        // Alert stok hanya relevan selama SO masih Open atau Draft
         $shortages = [];
 
-        if ($so['status'] === 'Open' && $so['items']) {
+        if (in_array($so['status'], ['Open', 'Draft']) && $so['items']) {
             $reservedLeft = [];
             $freeLeft     = [];
 
@@ -245,11 +257,11 @@ class SalesOrders extends BaseController
                 return redirect()->to('/sales/orders')->with('error', 'Sales Order tidak ditemukan.');
             }
 
-            if ($so['status'] !== 'Open') {
+            if (!in_array($so['status'], ['Open', 'Draft'])) {
                 $db->transRollback();
                 return redirect()->to('/sales/orders')->with(
                     'error',
-                    "SO {$so['so_number']} berstatus {$so['status']} dan tidak dapat dibatalkan. Hanya SO berstatus Open yang bisa dibatalkan."
+                    "SO {$so['so_number']} berstatus {$so['status']} dan tidak dapat dibatalkan. Hanya SO berstatus Open atau Draft yang bisa dibatalkan."
                 );
             }
 
@@ -432,12 +444,19 @@ class SalesOrders extends BaseController
 
             $opt = $optMap[$key];
 
+            // ==========================================
+            // CEK KETERSEDIAAN STOK DI SINI
+            // ==========================================
+            $stokTersedia = \App\Libraries\StockReservation::stock($opt['product_id'], $opt['variant']);
+            $isStockEnough = ($stokTersedia >= (int) $qty);
+
             $items[$key] = [
-                'product_id'   => (int) $opt['product_id'],
-                'warehouse_id' => null,
-                'variant'      => (string) $opt['variant'],
-                'quantity'     => (int) $qty,
-                'unit_price'   => round((float) $price, 2),
+                'product_id'      => (int) $opt['product_id'],
+                'warehouse_id'    => null,
+                'variant'         => (string) $opt['variant'],
+                'quantity'        => (int) $qty,
+                'unit_price'      => round((float) $price, 2),
+                'is_stock_enough' => $isStockEnough, // <--- Simpan status stok
             ];
         }
 
@@ -453,13 +472,17 @@ class SalesOrders extends BaseController
             'items' => array_values($items),
         ];
     }
+    
     public function edit(int $id)
     {
         $so = db_connect()->table('sales_orders')->where('id', $id)->get()->getRowArray();
 
-        if (! $so || $so['status'] !== 'Open') {
-            return redirect()->to('/sales/orders/' . $id)->with('error', 'Hanya SO Open yang bisa diedit.');
+        if (! $so || !in_array($so['status'], ['Open', 'Draft'])) {
+            return redirect()->to('/sales/orders/' . $id)->with('error', 'Hanya SO Open atau Draft yang bisa diedit.');
         }
+
+        // Ambil item SO saat ini untuk ditampilkan di form
+        $so['items'] = db_connect()->table('sales_order_items')->where('sales_order_id', $id)->get()->getResultArray();
 
         return $this->renderForm($so);
     }
@@ -472,9 +495,17 @@ class SalesOrders extends BaseController
             return redirect()->to($back)->withInput()->with('errors', $result['errors']);
         }
 
-        // ==========================================
-        // 1. PANGGIL PROTEKSI HARGA (SEBELUM TRANSAKSI DB)
-        // ==========================================
+        // 1. Cek ketersediaan stok untuk menentukan status
+        $semuaStokCukup = true;
+        foreach ($result['items'] as $item) {
+            if (!$item['is_stock_enough']) {
+                $semuaStokCukup = false;
+                break;
+            }
+        }
+        $statusSO = $semuaStokCukup ? 'Open' : 'Draft';
+
+        // 2. Proteksi Harga
         if (!$this->verifyPriceAuthorization($result['items'])) {
             return redirect()->to($back)->withInput()
                 ->with('error', 'Anda mengubah harga tanpa otorisasi Manajer yang valid. Silakan simpan ulang.');
@@ -486,8 +517,8 @@ class SalesOrders extends BaseController
 
         try {
             $so = $db->query('SELECT so_number, status FROM sales_orders WHERE id = ? FOR UPDATE', [$id])->getRowArray();
-            if (! $so || $so['status'] !== 'Open') {
-                throw new \RuntimeException('Hanya SO Open yang bisa diedit.');
+            if (! $so || !in_array($so['status'], ['Open', 'Draft'])) {
+                throw new \RuntimeException('Hanya SO Open atau Draft yang bisa diedit.');
             }
 
             $old = $db->table('sales_order_items')->where('sales_order_id', $id)->get()->getResultArray();
@@ -510,8 +541,8 @@ class SalesOrders extends BaseController
                 HAVING SUM(quantity_change) < 0
             ", [$id, 'Edit ' . $so['so_number'], session('user_id'), $id]);
 
-            // 2. Perbarui header
-            $this->sos->update($id, $result['header']);
+            // 2. Perbarui header (termasuk status baru)
+            $this->sos->update($id, $result['header'] + ['status' => $statusSO]);
 
             // 3. Cocokkan item lama dengan item baru
             $sisa = [];
@@ -571,40 +602,31 @@ class SalesOrders extends BaseController
             return redirect()->to($back)->withInput()->with('error', 'SO gagal diubah: ' . $e->getMessage());
         }
 
-        return redirect()->to('/sales/orders/' . $id)->with('success', "SO {$so['so_number']} berhasil diubah.");
+        return redirect()->to('/sales/orders/' . $id)->with('success', "SO {$so['so_number']} berhasil diubah dengan status {$statusSO}.");
     }
 
     private function verifyPriceAuthorization(array $items): bool
     {
-        // 1. Cek apakah ada perubahan harga
         $priceChanged = false;
         $productModel = new \App\Models\ProductModel();
 
         foreach ($items as $item) {
             $product = $productModel->find($item['product_id']);
-            
-            // Bandingkan harga input dengan harga jual master
             if ($product && abs((float)$item['unit_price'] - (float)$product['selling_price']) > 0.01) {
                 $priceChanged = true;
                 break;
             }
         }
 
-        // Jika tidak ada perubahan harga, lolos
-        if (!$priceChanged) {
-            return true; 
-        }
+        if (!$priceChanged) return true; 
 
-        // 2. Jika ada perubahan, cek token otorisasi Manajer
         $authToken = session()->get('manager_auth_token');
         $authTime  = session()->get('manager_auth_time');
 
-        // Token harus ada dan belum kedaluwarsa (maksimal 5 menit / 300 detik)
         if (!$authToken || (time() - $authTime > 300)) {
             return false;
         }
 
-        // Opsional: Hapus token setelah dipakai agar tidak bisa dipakai berkali-kali
         session()->remove('manager_auth_token');
         session()->remove('manager_auth_time');
 
@@ -613,7 +635,6 @@ class SalesOrders extends BaseController
 
     private function insertItems(int $soId, array $items): void
     {
-        // Lewat query builder supaya kolom warehouse_id dan variant tidak terbuang
         $now = date('c');
 
         db_connect()->table('sales_order_items')->insertBatch(array_map(static fn ($it) => [

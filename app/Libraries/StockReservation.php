@@ -2,24 +2,22 @@
 
 namespace App\Libraries;
 
+use App\Models\ProductModel;
+
 class StockReservation
 {
-    /** Stok total, atau stok satu gudang jika $warehouseId diisi. */
     public static function stock(int $productId, string $variant, ?int $warehouseId = null): int
     {
         $sql    = "SELECT COALESCE(SUM(quantity_change), 0) AS s FROM stock_movements
                    WHERE product_id = ? AND variant = ?";
         $params = [$productId, $variant];
-
         if ($warehouseId !== null) {
             $sql .= ' AND warehouse_id = ?';
             $params[] = $warehouseId;
         }
-
         return (int) db_connect()->query($sql, $params)->getRowArray()['s'];
     }
 
-    /** Jumlah yang sedang dipotong untuk satu SO. */
     public static function reserved(int $soId, int $productId, string $variant): int
     {
         return (int) db_connect()->query("
@@ -29,16 +27,19 @@ class StockReservation
         ", [$soId, $productId, $variant])->getRowArray()['s'];
     }
 
-    /** Potong stok untuk SO, mulai dari gudang dengan stok terbanyak. */
     public static function reserve(int $soId, int $productId, string $variant, int $qty, string $reason): void
     {
-        // Batasi dengan stok total supaya tidak pernah minus
-        $remaining = min($qty, max(0, self::stock($productId, $variant)));
+        $product = (new ProductModel())->find($productId);
+        $minStock = $product ? (int) $product['min_stock'] : 0;
+
+        $totalStok = max(0, self::stock($productId, $variant));
+        $remaining = min($qty, $totalStok);
 
         if ($remaining === 0) {
             return;
         }
 
+        // Ambil data stok per gudang. Urutkan dari yang terbanyak.
         $warehouses = db_connect()->query("
             SELECT sm.warehouse_id, SUM(sm.quantity_change) AS stock
             FROM stock_movements sm
@@ -50,30 +51,32 @@ class StockReservation
         ", [$productId, $variant])->getResultArray();
 
         foreach ($warehouses as $w) {
-            $take = min($remaining, (int) $w['stock']);
+            if ($remaining <= 0) break;
 
-            StockLedger::record([
-                'product_id'      => $productId,
-                'variant'         => $variant,
-                'warehouse_id'    => (int) $w['warehouse_id'],
-                'movement_type'   => 'OUT',
-                'quantity_change' => -$take,
-                'reference_type'  => 'sales_order',
-                'reference_id'    => $soId,
-                'reason'          => $reason,
-                'created_by'      => session('user_id'),
-                'created_at'      => date('c'),
-            ]);
+            $stokGudang = (int) $w['stock'];
+            
+            // Hitung berapa yang boleh diambil (menyisakan safe stock)
+            $bolehDiambil = max(0, $stokGudang - $minStock);
+            $take = min($remaining, $bolehDiambil);
 
-            $remaining -= $take;
-
-            if ($remaining === 0) {
-                break;
+            if ($take > 0) {
+                StockLedger::record([
+                    'product_id'      => $productId,
+                    'variant'         => $variant,
+                    'warehouse_id'    => (int) $w['warehouse_id'],
+                    'movement_type'   => 'OUT',
+                    'quantity_change' => -$take,
+                    'reference_type'  => 'sales_order',
+                    'reference_id'    => $soId,
+                    'reason'          => $reason,
+                    'created_by'      => session('user_id'),
+                    'created_at'      => date('c'),
+                ]);
+                $remaining -= $take;
             }
         }
     }
 
-    /** Kembalikan semua potongan milik satu SO ke gudang asalnya. */
     public static function release(int $soId, string $reason): void
     {
         $rows = db_connect()->query("
