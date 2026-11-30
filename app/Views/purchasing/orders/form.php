@@ -144,30 +144,56 @@ data-limit="<?= esc($p['batas'] ?? '') ?>"
     <?= $renderRow(['product_id' => '', 'quantity' => 1, 'unit_price' => '', 'item_notes' => '']) ?>
 </template>
 
+<!-- Modal Otorisasi Manajer -->
+<div class="modal fade" id="modalAuthManager" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title text-danger"><i class="bi bi-shield-lock"></i> Otorisasi Manajer</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" id="btnCloseAuth"></button>
+      </div>
+      <div class="modal-body">
+        <p class="text-muted small">Anda mencoba mengubah harga. Masukkan kredensial Manajer untuk melanjutkan.</p>
+        <div class="mb-3">
+          <label class="form-label">Username Manajer</label>
+          <input type="text" id="mgr_username" class="form-control">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Password Manajer</label>
+          <input type="password" id="mgr_password" class="form-control">
+        </div>
+        <div id="auth_error" class="alert alert-danger d-none py-1 px-2 small"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="btnCancelAuth">Batal</button>
+        <button type="button" class="btn btn-primary" id="btnSubmitAuth">Verifikasi</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- Script Form PO -->
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     const tbody   = document.getElementById('itemRows');
     const tpl     = document.getElementById('rowTemplate');
     const totalEl = document.getElementById('grandTotal');
-    
-    // Pengaman: Jika bukan di halaman PO, hentikan script
     if (!tbody) return; 
 
     const fmt = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
+    let previousPrices = {}; // Menyimpan harga lama sebelum diedit
+    let currentEditingRow = null; // Baris yang sedang diedit
 
     function recalc() {
         let total = 0;
-        tbody.querySelectorAll('tr').forEach(tr => {
+        tbody.querySelectorAll('tr').forEach((tr, index) => {
             const qty   = parseFloat(tr.querySelector('.qty').value) || 0;
             const price = parseFloat(tr.querySelector('.price').value) || 0;
             const opt   = tr.querySelector('.product').selectedOptions[0];
             
- {
-tr.querySelector('.unit').textContent = opt && opt.value
-    ? (opt.dataset.unit || '') + (opt.dataset.limit !== '' ? ' · maks pesan ' + opt.dataset.limit : '')
-    : '';
-            }
+            tr.querySelector('.unit').textContent = opt && opt.value
+                ? (opt.dataset.unit || '') + (opt.dataset.limit !== '' ? ' · maks pesan ' + opt.dataset.limit : '')
+                : '';
             
             tr.querySelector('.subtotal').textContent = fmt(qty * price);
             total += qty * price;
@@ -177,14 +203,88 @@ tr.querySelector('.unit').textContent = opt && opt.value
 
     tbody.addEventListener('input', recalc);
 
+    // Saat produk diganti, otomatis isi harga awal
     tbody.addEventListener('change', e => {
         if (e.target.classList.contains('product')) {
             const opt = e.target.selectedOptions[0];
+            const tr = e.target.closest('tr');
             if (opt && opt.value) {
-                e.target.closest('tr').querySelector('.price').value = opt.dataset.price;
+                tr.querySelector('.price').value = opt.dataset.price;
+                previousPrices[tr.rowIndex] = opt.dataset.price; // Simpan harga awal
             }
             recalc();
         }
+    });
+
+    // LOGIKA OTORISASI MANAJER
+    tbody.addEventListener('focusin', e => {
+        if (e.target.classList.contains('price')) {
+            currentEditingRow = e.target.closest('tr');
+            // Simpan harga lama
+            previousPrices[currentEditingRow.rowIndex] = e.target.value;
+        }
+    });
+
+    tbody.addEventListener('change', e => {
+        if (e.target.classList.contains('price')) {
+            const tr = e.target.closest('tr');
+            const oldVal = previousPrices[tr.rowIndex];
+            const newVal = e.target.value;
+
+            // Jika harga diubah (berbeda dari yang lama)
+            if (oldVal !== newVal) {
+                // Munculkan modal
+                const modal = new bootstrap.Modal(document.getElementById('modalAuthManager'));
+                modal.show();
+            }
+        }
+    });
+
+    // Tombol Verifikasi di Modal
+    document.getElementById('btnSubmitAuth').addEventListener('click', function() {
+        const btn = this;
+        const user = document.getElementById('mgr_username').value;
+        const pass = document.getElementById('mgr_password').value;
+        const err  = document.getElementById('auth_error');
+
+        btn.disabled = true;
+        btn.textContent = 'Memverifikasi...';
+        err.classList.add('d-none');
+
+        // Kirim request ke backend
+        fetch('<?= site_url("auth/verify-manager") ?>', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'X-Requested-With': 'XMLHttpRequest' },
+            body: new URLSearchParams({ username: user, password: pass, '<?= csrf_token() ?>': '<?= csrf_hash() ?>' })
+        })
+        .then(res => res.json())
+        .then(res => {
+            if (res.status === 'success') {
+                // Jika sukses, tutup modal dan bersihkan form
+                bootstrap.Modal.getInstance(document.getElementById('modalAuthManager')).hide();
+                document.getElementById('mgr_username').value = '';
+                document.getElementById('mgr_password').value = '';
+                recalc(); // Hitung ulang total
+            } else {
+                err.textContent = res.message;
+                err.classList.remove('d-none');
+                // Jika gagal, kembalikan harga ke angka semula
+                if(currentEditingRow) currentEditingRow.querySelector('.price').value = previousPrices[currentEditingRow.rowIndex];
+            }
+        })
+        .catch(() => {
+            err.textContent = 'Terjadi kesalahan sistem.';
+            err.classList.remove('d-none');
+        })
+        .finally(() => {
+            btn.disabled = false;
+            btn.textContent = 'Verifikasi';
+        });
+    });
+
+    // Jika Batal, kembalikan harga lama
+    document.getElementById('btnCancelAuth').addEventListener('click', function() {
+        if(currentEditingRow) currentEditingRow.querySelector('.price').value = previousPrices[currentEditingRow.rowIndex];
     });
 
     tbody.addEventListener('click', e => {
@@ -201,17 +301,6 @@ tr.querySelector('.unit').textContent = opt && opt.value
     });
 
     recalc();
-});
-</script>
-
-<!-- Script Toast Notifikasi (Global) -->
-<script>
-document.addEventListener("DOMContentLoaded", function() {
-    document.querySelectorAll('.toast').forEach(function(el) {
-        if (window.bootstrap && bootstrap.Toast) {
-            new bootstrap.Toast(el, { delay: 4000 }).show();
-        }
-    });
 });
 </script>
 <?= $this->endSection() ?>

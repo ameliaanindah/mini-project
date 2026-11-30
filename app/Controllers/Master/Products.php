@@ -209,22 +209,16 @@ private function clean(): array
         'purchase_price', 'selling_price', 'min_stock', 'max_stock'
     ]);
 
-    $data = [
+    return [
         'code'           => strtoupper(trim((string) $in['code'])),
         'name'           => trim((string) $in['name']),
         'category_id'    => $in['category_id'],
         'unit_id'        => $in['unit_id'],
+        'purchase_price' => $in['purchase_price'], // Kembali normal
+        'selling_price'  => $in['selling_price'],  // Kembali normal
         'min_stock'      => (int) $in['min_stock'],
         'max_stock'      => (int) $in['max_stock'],
     ];
-
-    // PROTEKSI HARGA MASTER: Hanya Admin & Manajer yang boleh mengubah
-    if ($this->isAdmin()) {
-        $data['purchase_price'] = $in['purchase_price'];
-        $data['selling_price']  = $in['selling_price'];
-    }
-
-    return $data;
 }
 
     private function check(array $data, ?int $ignoreId): ?string

@@ -62,6 +62,14 @@ class SalesOrders extends BaseController
             return redirect()->to('/sales/orders/new')->withInput()->with('errors', $result['errors']);
         }
 
+        // ==========================================
+        // 1. PANGGIL PROTEKSI HARGA (SEBELUM TRANSAKSI DB)
+        // ==========================================
+        if (!$this->verifyPriceAuthorization($result['items'])) {
+            return redirect()->to('/sales/orders/new')->withInput()
+                ->with('error', 'Anda mengubah harga tanpa otorisasi Manajer yang valid. Silakan simpan ulang.');
+        }
+
         $db = db_connect();
         $db->transException(true);
         $db->transBegin();
@@ -464,6 +472,14 @@ class SalesOrders extends BaseController
             return redirect()->to($back)->withInput()->with('errors', $result['errors']);
         }
 
+        // ==========================================
+        // 1. PANGGIL PROTEKSI HARGA (SEBELUM TRANSAKSI DB)
+        // ==========================================
+        if (!$this->verifyPriceAuthorization($result['items'])) {
+            return redirect()->to($back)->withInput()
+                ->with('error', 'Anda mengubah harga tanpa otorisasi Manajer yang valid. Silakan simpan ulang.');
+        }
+
         $db = db_connect();
         $db->transException(true);
         $db->transBegin();
@@ -557,6 +573,44 @@ class SalesOrders extends BaseController
 
         return redirect()->to('/sales/orders/' . $id)->with('success', "SO {$so['so_number']} berhasil diubah.");
     }
+
+    private function verifyPriceAuthorization(array $items): bool
+    {
+        // 1. Cek apakah ada perubahan harga
+        $priceChanged = false;
+        $productModel = new \App\Models\ProductModel();
+
+        foreach ($items as $item) {
+            $product = $productModel->find($item['product_id']);
+            
+            // Bandingkan harga input dengan harga jual master
+            if ($product && abs((float)$item['unit_price'] - (float)$product['selling_price']) > 0.01) {
+                $priceChanged = true;
+                break;
+            }
+        }
+
+        // Jika tidak ada perubahan harga, lolos
+        if (!$priceChanged) {
+            return true; 
+        }
+
+        // 2. Jika ada perubahan, cek token otorisasi Manajer
+        $authToken = session()->get('manager_auth_token');
+        $authTime  = session()->get('manager_auth_time');
+
+        // Token harus ada dan belum kedaluwarsa (maksimal 5 menit / 300 detik)
+        if (!$authToken || (time() - $authTime > 300)) {
+            return false;
+        }
+
+        // Opsional: Hapus token setelah dipakai agar tidak bisa dipakai berkali-kali
+        session()->remove('manager_auth_token');
+        session()->remove('manager_auth_time');
+
+        return true;
+    }
+
     private function insertItems(int $soId, array $items): void
     {
         // Lewat query builder supaya kolom warehouse_id dan variant tidak terbuang

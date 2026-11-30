@@ -117,6 +117,9 @@ $routes->group('', ['filter' => 'auth'], static function ($routes) {
         $routes->get('sales', 'Reports::sales');
         $routes->get('stock', 'Reports::stock');
     });
+    
+
+    $routes->post('auth/verify-manager', 'Auth::verifyManager');
 
     $routes->get('manager/overview', 'Manager\Overview::index', ['filter' => 'role:Manajer,Admin']);
 

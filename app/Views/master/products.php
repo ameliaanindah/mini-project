@@ -66,19 +66,11 @@
       <?php $isAdmin = in_array(session()->get('role_name'), ['Admin', 'Manajer']); ?>
 <div class="col-md-4">
     <label class="form-label">Harga beli</label>
-    <input type="number" name="purchase_price" 
-           class="form-control <?= !$isAdmin ? 'bg-light' : '' ?>" 
-           min="0" step="0.01" required <?= !$isAdmin ? 'readonly' : '' ?> 
-           value="<?= esc(old('purchase_price')) ?>">
-    <?php if(!$isAdmin): ?><small class="text-muted">Hanya Manajer/Admin yang bisa ubah.</small><?php endif; ?>
+    <input type="number" name="purchase_price" class="form-control" min="0" step="0.01" required value="<?= esc(old('purchase_price')) ?>">
 </div>
 <div class="col-md-5">
     <label class="form-label">Harga jual</label>
-    <input type="number" name="selling_price" 
-           class="form-control <?= !$isAdmin ? 'bg-light' : '' ?>" 
-           min="0" step="0.01" required <?= !$isAdmin ? 'readonly' : '' ?> 
-           value="<?= esc(old('selling_price')) ?>">
-    <?php if(!$isAdmin): ?><small class="text-muted">Hanya Manajer/Admin yang bisa ubah.</small><?php endif; ?>
+    <input type="number" name="selling_price" class="form-control" min="0" step="0.01" required value="<?= esc(old('selling_price')) ?>">
 </div>
 
       <!-- BARIS 3: Min Stok, Max Stok, Tombol Tambah -->

@@ -43,6 +43,40 @@ class Auth extends BaseController
         return redirect()->to('/dashboard');
     }
 
+public function verifyManager()
+{
+    if (!$this->request->isAJAX()) {
+        return $this->response->setStatusCode(403)->setJSON(['status' => 'error', 'message' => 'Invalid request']);
+    }
+
+    $username = $this->request->getPost('username');
+    $password = $this->request->getPost('password');
+
+    $userModel = new \App\Models\UserModel();
+    $roleModel = new \App\Models\RoleModel();
+
+    $user = $userModel->where('username', $username)->first();
+
+    if (!$user) {
+        return $this->response->setJSON(['status' => 'error', 'message' => 'Username tidak ditemukan.']);
+    }
+
+    if (!password_verify($password, $user['password_hash'])) {
+        return $this->response->setJSON(['status' => 'error', 'message' => 'Password salah.']);
+    }
+
+    $role = $roleModel->find($user['role_id']);
+    if (!$role || !in_array(strtolower($role['name']), ['manajer', 'admin'])) {
+        return $this->response->setJSON(['status' => 'error', 'message' => 'Akses ditolak. Akun ini bukan Manajer/Admin.']);
+    }
+
+    // Berhasil! Simpan token sementara di session (berlaku 15 menit)
+    session()->set('manager_auth_token', $user['id']);
+    session()->set('manager_auth_time', time());
+
+    return $this->response->setJSON(['status' => 'success', 'message' => 'Otorisasi berhasil.']);
+}
+
     public function logout()
     {
         session()->destroy();

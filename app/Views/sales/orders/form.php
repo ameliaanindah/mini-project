@@ -4,15 +4,11 @@
 <?php
 $renderOptions = function (string $selected = '') use ($options): string {
     $html = '<option value="">Pilih produk</option>';
-
     foreach ($options as $o) {
         $label = $o['code'] . ' - ' . $o['name'];
-        
         if ($o['variant'] !== '') {
             $label .= ' (' . $o['variant'] . ')';
         }
-        
-        // ✅ TAMPILKAN NAMA GUDANG DAN STOK
         $label .= ' | Gudang: ' . $o['warehouse_name'] . ' (Stok: ' . $o['stock'] . ')';
 
         $html .= '<option value="' . esc($o['key'], 'attr') . '"'
@@ -24,7 +20,6 @@ $renderOptions = function (string $selected = '') use ($options): string {
             . esc($label)
             . '</option>';
     }
-
     return $html;
 };
 ?>
@@ -166,9 +161,39 @@ $renderOptions = function (string $selected = '') use ($options): string {
     </tr>
 </template>
 
+<!-- MODAL OTORISASI MANAJER -->
+<div class="modal fade" id="modalAuthManager" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title text-danger"><i class="bi bi-shield-lock"></i> Otorisasi Manajer</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" id="btnCloseAuth"></button>
+      </div>
+      <div class="modal-body">
+        <p class="text-muted small">Anda mencoba mengubah harga. Masukkan kredensial Manajer untuk melanjutkan.</p>
+        <div class="mb-3">
+          <label class="form-label">Username Manajer</label>
+          <input type="text" id="mgr_username" class="form-control">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Password Manajer</label>
+          <input type="password" id="mgr_password" class="form-control">
+        </div>
+        <div id="auth_error" class="alert alert-danger d-none py-1 px-2 small"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="btnCancelAuth">Batal</button>
+        <button type="button" class="btn btn-primary" id="btnSubmitAuth">Verifikasi</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 (function () {
     const table = document.getElementById('items-table');
+    let previousPrices = {}; 
+    let currentEditingRow = null;
 
     function updateRow(row) {
         const sel   = row.querySelector('.product-select');
@@ -179,11 +204,13 @@ $renderOptions = function (string $selected = '') use ($options): string {
         const priceInput = row.querySelector('.price-input');
 
         // Auto-isi harga kalau kosong
-        if (!priceInput.value && price) priceInput.value = price.toFixed(2);
+        if (!priceInput.value && price) {
+            priceInput.value = price.toFixed(2);
+            previousPrices[row.rowIndex] = priceInput.value; // Simpan harga awal
+        }
 
         const unitPrice = parseFloat(priceInput.value || 0);
 
-        // Info stok
         const info = row.querySelector('.stock-info');
         if (!sel.value) {
             info.textContent = '';
@@ -199,9 +226,7 @@ $renderOptions = function (string $selected = '') use ($options): string {
             row.classList.remove('table-warning');
         }
 
-        row.querySelector('.subtotal-cell').textContent =
-            'Rp ' + (qty * unitPrice).toLocaleString('id-ID');
-
+        row.querySelector('.subtotal-cell').textContent = 'Rp ' + (qty * unitPrice).toLocaleString('id-ID');
         recalcTotal();
     }
 
@@ -212,20 +237,84 @@ $renderOptions = function (string $selected = '') use ($options): string {
             const price = parseFloat(row.querySelector('.price-input').value || 0);
             total += qty * price;
         });
-        document.getElementById('grand-total').textContent =
-            'Rp ' + total.toLocaleString('id-ID');
+        document.getElementById('grand-total').textContent = 'Rp ' + total.toLocaleString('id-ID');
     }
 
-    table.addEventListener('input',  e => {
+    table.addEventListener('input', e => {
         const row = e.target.closest('.item-row');
         if (row) updateRow(row);
     });
+
     table.addEventListener('change', e => {
         const row = e.target.closest('.item-row');
         if (row) updateRow(row);
     });
 
-    // Hapus baris
+    // Simpan harga sebelum diedit
+    table.addEventListener('focusin', e => {
+        if (e.target.classList.contains('price-input')) {
+            currentEditingRow = e.target.closest('.item-row');
+            previousPrices[currentEditingRow.rowIndex] = e.target.value;
+        }
+    });
+
+    // Deteksi perubahan harga, munculkan modal
+    table.addEventListener('change', e => {
+        if (e.target.classList.contains('price-input')) {
+            const row = e.target.closest('.item-row');
+            const oldVal = previousPrices[row.rowIndex];
+            const newVal = e.target.value;
+
+            if (oldVal !== newVal) {
+                const modal = new bootstrap.Modal(document.getElementById('modalAuthManager'));
+                modal.show();
+            }
+        }
+    });
+
+    // Tombol Verifikasi
+    document.getElementById('btnSubmitAuth').addEventListener('click', function() {
+        const btn = this;
+        const user = document.getElementById('mgr_username').value;
+        const pass = document.getElementById('mgr_password').value;
+        const err  = document.getElementById('auth_error');
+
+        btn.disabled = true;
+        btn.textContent = 'Memverifikasi...';
+        err.classList.add('d-none');
+
+        fetch('<?= site_url("auth/verify-manager") ?>', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'X-Requested-With': 'XMLHttpRequest' },
+            body: new URLSearchParams({ username: user, password: pass, '<?= csrf_token() ?>': '<?= csrf_hash() ?>' })
+        })
+        .then(res => res.json())
+        .then(res => {
+            if (res.status === 'success') {
+                bootstrap.Modal.getInstance(document.getElementById('modalAuthManager')).hide();
+                document.getElementById('mgr_username').value = '';
+                document.getElementById('mgr_password').value = '';
+                recalcTotal();
+            } else {
+                err.textContent = res.message;
+                err.classList.remove('d-none');
+                if(currentEditingRow) currentEditingRow.querySelector('.price-input').value = previousPrices[currentEditingRow.rowIndex];
+            }
+        })
+        .catch(() => {
+            err.textContent = 'Terjadi kesalahan sistem.';
+            err.classList.remove('d-none');
+        })
+        .finally(() => {
+            btn.disabled = false;
+            btn.textContent = 'Verifikasi';
+        });
+    });
+
+    document.getElementById('btnCancelAuth').addEventListener('click', function() {
+        if(currentEditingRow) currentEditingRow.querySelector('.price-input').value = previousPrices[currentEditingRow.rowIndex];
+    });
+
     table.addEventListener('click', e => {
         if (e.target.closest('.remove-row')) {
             const row = e.target.closest('.item-row');
@@ -236,13 +325,11 @@ $renderOptions = function (string $selected = '') use ($options): string {
         }
     });
 
-    // Tambah baris
     document.getElementById('add-row').addEventListener('click', () => {
         const tpl = document.getElementById('row-template').content.cloneNode(true);
         table.querySelector('tbody').appendChild(tpl);
     });
 
-    // Init
     table.querySelectorAll('.item-row').forEach(updateRow);
 })();
 </script>
