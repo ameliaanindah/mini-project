@@ -19,12 +19,15 @@ $menus = [
 'admin' => [
     ['label' => 'Dashboard', 'icon' => 'bi-grid-1x2', 'url' => 'dashboard'],
     ['section' => 'Data Master'],
+        ['label' => 'Gudang', 'icon' => 'bi-building', 'url' => 'master/warehouses'], 
     ['label' => 'Kategori', 'icon' => 'bi-tags', 'url' => 'master/categories'],
     ['label' => 'Produk', 'icon' => 'bi-box-seam', 'url' => 'master/products'],
     ['label' => 'Supplier', 'icon' => 'bi-truck', 'url' => 'master/suppliers'],
     ['label' => 'Customer', 'icon' => 'bi-people', 'url' => 'master/customers'],
+    ['label' => 'Log Aktivitas', 'icon' => 'bi-journal-text', 'url' => 'master/activity-logs'],
     ['section' => 'Pengguna'],
     ['label' => 'User', 'icon' => 'bi-person-gear', 'url' => 'master/users'],
+
     ['label' => 'Role', 'icon' => 'bi-shield-lock', 'url' => 'master/roles'],
 ],
     'purchasing' => [

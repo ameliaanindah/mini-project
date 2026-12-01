@@ -3,6 +3,7 @@
 namespace App\Controllers\Master;
 
 use App\Controllers\BaseController;
+use App\Libraries\ActivityLogger; // Tambahan
 
 abstract class PartyController extends BaseController
 {
@@ -41,10 +42,12 @@ abstract class PartyController extends BaseController
             return redirect()->to("master/{$this->path}")->withInput()->with('error', $err);
         }
 
-        // Auto Generate Code
         $data['code'] = $this->generateCode();
 
         $id = $this->m->insert($data);
+
+        // LOG
+        ActivityLogger::log('CREATE', $this->table, $id, null, $data);
 
         return redirect()->to("master/{$this->path}")
             ->with('success', "{$this->label} \"{$data['name']}\" berhasil disimpan")
@@ -53,7 +56,8 @@ abstract class PartyController extends BaseController
 
     public function update($id)
     {
-        if (! $this->m->find($id)) {
+        $oldData = $this->m->find($id);
+        if (! $oldData) {
             return redirect()->to("master/{$this->path}")->with('error', 'Data tidak ditemukan');
         }
 
@@ -64,6 +68,9 @@ abstract class PartyController extends BaseController
 
         $data['updated_at'] = date('c');
         $this->m->update($id, $data);
+
+        // LOG
+        ActivityLogger::log('UPDATE', $this->table, $id, $oldData, $data);
 
         return redirect()->to("master/{$this->path}")
             ->with('success', "{$this->label} berhasil disimpan")
@@ -92,6 +99,8 @@ abstract class PartyController extends BaseController
 
         try {
             $this->m->delete($id);
+            // LOG
+            ActivityLogger::log('DELETE', $this->table, $id, $row, null);
         } catch (\Throwable $e) {
             return redirect()->to("master/{$this->path}")->with('error', "{$this->label} \"{$row['name']}\" tidak dapat dihapus karena terhubung dengan data lain.");
         }

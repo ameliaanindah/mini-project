@@ -26,6 +26,7 @@ $routes->group('', ['filter' => 'auth'], static function ($routes) {
             'products'   => 'Products',
             'suppliers'  => 'Suppliers',
             'customers'  => 'Customers',
+            'warehouses' => 'Warehouses',
             'users'      => 'Users',
             'roles'      => 'Roles',
             'dashboard'  => 'Dashboard',
@@ -36,7 +37,13 @@ $routes->group('', ['filter' => 'auth'], static function ($routes) {
             $routes->post("$path/(:num)/toggle", "$ctrl::toggle/$1");
             $routes->post("$path/(:num)/delete", "$ctrl::delete/$1");
         }
+
+        // ROUTE LOG AKTIVITAS (Tambahan Fitur 6)
+        $routes->get('activity-logs', 'ActivityLogs::index');
     });
+
+    // Route untuk Otorisasi Manajer saat ubah harga
+    $routes->post('auth/verify-manager', 'Auth::verifyManager');
 
     // ==========================================
     // GRUP PURCHASING
@@ -49,7 +56,9 @@ $routes->group('', ['filter' => 'auth'], static function ($routes) {
         $routes->get('orders/(:num)/edit', 'PurchaseOrders::edit/$1');
         $routes->post('orders/(:num)/update', 'PurchaseOrders::update/$1');
 
+        // Fitur Partial Cancel PO
         $routes->post('orders/(:num)/items/(:num)/cancel', 'PurchaseOrders::cancelItem/$1/$2');
+        
         // Hanya Staf Pembelian / Admin
         $routes->post('orders/(:num)/submit', 'PurchaseOrders::submit/$1', ['filter' => 'role:Staf Pembelian,Admin']);
         $routes->post('orders/(:num)/cancel', 'PurchaseOrders::cancel/$1', ['filter' => 'role:Staf Pembelian,Admin']);
@@ -118,9 +127,6 @@ $routes->group('', ['filter' => 'auth'], static function ($routes) {
         $routes->get('sales', 'Reports::sales');
         $routes->get('stock', 'Reports::stock');
     });
-    
-
-    $routes->post('auth/verify-manager', 'Auth::verifyManager');
 
     $routes->get('manager/overview', 'Manager\Overview::index', ['filter' => 'role:Manajer,Admin']);
 
@@ -130,4 +136,3 @@ $routes->group('', ['filter' => 'auth'], static function ($routes) {
     $routes->get('delivery', 'Sales\Deliveries::index');
     $routes->post('sales/deliveries/cancel/(:num)', 'Sales\Deliveries::cancel/$1');
 });
-

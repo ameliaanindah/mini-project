@@ -6,15 +6,15 @@ use App\Controllers\BaseController;
 use App\Models\CategoryModel;
 use App\Models\ProductModel;
 use App\Models\UnitModel;
+use App\Libraries\ActivityLogger; // Tambahan
 
 class Products extends BaseController
 {
+    private function isAdmin(): bool
+    {
+        return in_array(session()->get('role_name'), ['Admin', 'Manajer']);
+    }
 
-private function isAdmin(): bool
-{
-    // Asumsi role disimpan di session saat login. Sesuaikan 'role_name' dengan nama session Anda.
-    return in_array(session()->get('role_name'), ['Admin', 'Manajer']);
-}
     private ProductModel $m;
     private UnitModel $units;
 
@@ -49,110 +49,114 @@ private function isAdmin(): bool
         ]);
     }
 
-public function store()
-{
-    $categoryId = (int) $this->request->getPost('category_id');
-    
-    $min = (int) $this->request->getPost('min_stock');
-    $max = (int) $this->request->getPost('max_stock');
-    if ($min <= 0 || $max <= 0 || $max <= $min) {
-        return redirect()->back()->withInput()->with('error', 'Stok minimum/maksimum tidak valid.');
+    public function store()
+    {
+        $categoryId = (int) $this->request->getPost('category_id');
+        
+        $min = (int) $this->request->getPost('min_stock');
+        $max = (int) $this->request->getPost('max_stock');
+        if ($min <= 0 || $max <= 0 || $max <= $min) {
+            return redirect()->back()->withInput()->with('error', 'Stok minimum/maksimum tidak valid.');
+        }
+
+        $code = $this->generateProductCode($categoryId);
+        
+        $name = trim((string) $this->request->getPost('name'));
+        if (strpos($name, "'") !== false) {
+            return redirect()->back()->withInput()->with('error', "Nama produk tidak boleh mengandung petik tunggal (')");
+        }
+
+        $data = [
+            'code'           => $code,
+            'name'           => $name,
+            'category_id'    => $categoryId,
+            'unit_id'        => (int) $this->request->getPost('unit_id'),
+            'purchase_price' => (float) $this->request->getPost('purchase_price'),
+            'selling_price'  => (float) $this->request->getPost('selling_price'),
+            'min_stock'      => $min,
+            'max_stock'      => $max,
+            'is_active'      => true,
+        ];
+
+        $this->m->insert($data);
+        $newId = $this->m->getInsertID();
+        
+        // LOG
+        ActivityLogger::log('CREATE', 'products', $newId, null, $data);
+
+        return redirect()->to(site_url('master/products'))
+            ->with('success', "Produk dengan kode {$code} berhasil ditambahkan.")
+            ->with('new_id', $newId);
     }
 
-    // AUTO GENERATE CODE
-    $code = $this->generateProductCode($categoryId);
-    
-    // VALIDASI NAMA (Anti Petik)
-    $name = trim((string) $this->request->getPost('name'));
-    if (strpos($name, "'") !== false) {
-        return redirect()->back()->withInput()->with('error', "Nama produk tidak boleh mengandung petik tunggal (')");
+    private function generateProductCode(int $categoryId): string
+    {
+        $category = (new CategoryModel())->find($categoryId);
+        $prefix   = !empty($category['code_prefix']) ? strtoupper($category['code_prefix']) . '-' : 'PRD-';
+
+        $lastProduct = $this->m->like('code', $prefix, 'after')->orderBy('code', 'DESC')->first();
+
+        if (!$lastProduct) return $prefix . '001';
+
+        $lastNumber = (int) substr($lastProduct['code'], strlen($prefix));
+        return $prefix . str_pad($lastNumber + 1, 3, '0', STR_PAD_LEFT);
     }
 
-    $data = [
-        'code'           => $code,
-        'name'           => $name,
-        'category_id'    => $categoryId,
-        'unit_id'        => (int) $this->request->getPost('unit_id'),
-        'purchase_price' => (float) $this->request->getPost('purchase_price'),
-        'selling_price'  => (float) $this->request->getPost('selling_price'),
-        'min_stock'      => $min,
-        'max_stock'      => $max,
-        'is_active'      => true,
-    ];
+    public function update($id)
+    {
+        $oldData = $this->m->find($id);
+        if (! $oldData) {
+            return redirect()->to('master/products')->with('error', 'Data tidak ditemukan');
+        }
 
-    $this->m->insert($data);
-    $newId = $this->m->getInsertID();
+        $data = $this->clean();
+        
+        if ($data['min_stock'] <= 0 || $data['max_stock'] <= 0 || $data['max_stock'] <= $data['min_stock']) {
+            return redirect()->to('master/products')->withInput()->with('error', 'Stok minimum/maksimum tidak valid.');
+        }
 
-    return redirect()->to(site_url('master/products'))
-        ->with('success', "Produk dengan kode {$code} berhasil ditambahkan.")
-        ->with('new_id', $newId);
-}
+        $data['updated_at'] = date('c');
+        $this->m->update($id, $data);
+        
+        // LOG
+        ActivityLogger::log('UPDATE', 'products', $id, $oldData, $data);
 
-private function generateProductCode(int $categoryId): string
-{
-    $category = (new CategoryModel())->find($categoryId);
-    $prefix   = !empty($category['code_prefix']) ? strtoupper($category['code_prefix']) . '-' : 'PRD-';
-
-    $lastProduct = $this->m->like('code', $prefix, 'after')->orderBy('code', 'DESC')->first();
-
-    if (!$lastProduct) return $prefix . '001';
-
-    $lastNumber = (int) substr($lastProduct['code'], strlen($prefix));
-    return $prefix . str_pad($lastNumber + 1, 3, '0', STR_PAD_LEFT);
-}
-
-public function update($id)
-{
-    if (! $this->m->find($id)) {
-        return redirect()->to('master/products')->with('error', 'Data tidak ditemukan');
+        return redirect()->to('master/products')
+            ->with('success', 'Produk diperbarui')
+            ->with('new_id', $id);
     }
 
-    $data = $this->clean();
-    
-    // Validasi stok
-    if ($data['min_stock'] <= 0 || $data['max_stock'] <= 0 || $data['max_stock'] <= $data['min_stock']) {
-        return redirect()->to('master/products')->withInput()->with('error', 'Stok minimum/maksimum tidak valid.');
-    }
+    public function delete($id)
+    {
+        $row = $this->m->find($id);
+        if (! $row) return redirect()->to('master/products')->with('error', 'Data tidak ditemukan');
 
-    $data['updated_at'] = date('c');
-    $this->m->update($id, $data);
-
-    return redirect()->to('master/products')
-        ->with('success', 'Produk diperbarui')
-        ->with('new_id', $id);
-}
-
-public function delete($id)
-{
-    $row = $this->m->find($id);
-    if (! $row) return redirect()->to('master/products')->with('error', 'Data tidak ditemukan');
-
-    // Cek relasi ke tabel anak. Sesuaikan nama tabel dengan database Anda!
-    $db = \Config\Database::connect();
-    $relations = [
-        'purchase_order_items' => 'product_id',
-        'sales_order_items'    => 'product_id',
-        'stock_movements'      => 'product_id'
-    ];
-    
-    foreach ($relations as $tbl => $col) {
-        if ($db->tableExists($tbl) && $db->fieldExists($col, $tbl)) {
-            $cnt = $db->table($tbl)->where($col, $id)->countAllResults();
-            if ($cnt > 0) {
-                return redirect()->to('master/products')->with('error', "Produk {$row['code']} tidak dapat dihapus karena sudah dipakai di transaksi ({$tbl}).");
+        $db = \Config\Database::connect();
+        $relations = [
+            'purchase_order_items' => 'product_id',
+            'sales_order_items'    => 'product_id',
+            'stock_movements'      => 'product_id'
+        ];
+        
+        foreach ($relations as $tbl => $col) {
+            if ($db->tableExists($tbl) && $db->fieldExists($col, $tbl)) {
+                $cnt = $db->table($tbl)->where($col, $id)->countAllResults();
+                if ($cnt > 0) {
+                    return redirect()->to('master/products')->with('error', "Produk {$row['code']} tidak dapat dihapus karena sudah dipakai di transaksi ({$tbl}).");
+                }
             }
         }
+
+        try {
+            $this->m->delete($id);
+            // LOG
+            ActivityLogger::log('DELETE', 'products', $id, $row, null);
+        } catch (\Throwable $e) {
+            return redirect()->to('master/products')->with('error', "Produk {$row['code']} tidak dapat dihapus karena terhubung dengan data lain.");
+        }
+
+        return redirect()->to('master/products')->with('success', "Produk {$row['code']} berhasil dihapus permanen");
     }
-
-    try {
-        $this->m->delete($id); // Hard delete
-    } catch (\Throwable $e) {
-        return redirect()->to('master/products')->with('error', "Produk {$row['code']} tidak dapat dihapus karena terhubung dengan data lain.");
-    }
-
-    return redirect()->to('master/products')->with('success', "Produk {$row['code']} berhasil dihapus permanen");
-}
-
 
     public function toggle($id)
     {
@@ -164,30 +168,27 @@ public function delete($id)
         return redirect()->to('master/products')->with('success', 'Status produk diubah')->with('new_id', $id);
     }
 
-    // ==================== UNIT (digabung di sini) ====================
+    public function storeUnit()
+    {
+        $name = trim((string) $this->request->getPost('name'));
 
-public function storeUnit()
-{
-    $name = trim((string) $this->request->getPost('name'));
+        if ($name === '') return redirect()->back()->with('error', 'Nama satuan wajib diisi.');
+        if (strpos($name, "'") !== false) return redirect()->back()->with('error', "Nama satuan tidak boleh mengandung petik tunggal (')");
 
-    if ($name === '') return redirect()->back()->with('error', 'Nama satuan wajib diisi.');
-    if (strpos($name, "'") !== false) return redirect()->back()->with('error', "Nama satuan tidak boleh mengandung petik tunggal (')");
+        $exists = $this->units->where('LOWER(name)', strtolower($name))->first();
+        if ($exists) return redirect()->back()->with('error', "Satuan {$name} sudah ada.");
 
-    $exists = $this->units->where('LOWER(name)', strtolower($name))->first();
-    if ($exists) return redirect()->back()->with('error', "Satuan {$name} sudah ada.");
+        $prefix = 'SAT-';
+        $lastUnit = $this->units->like('code', $prefix, 'after')->orderBy('code', 'DESC')->first();
+        $lastNum = $lastUnit ? (int) substr($lastUnit['code'], strlen($prefix)) : 0;
+        $newCode = $prefix . str_pad($lastNum + 1, 3, '0', STR_PAD_LEFT);
 
-    // AUTO GENERATE CODE UNTUK UNIT
-    $prefix = 'SAT-';
-    $lastUnit = $this->units->like('code', $prefix, 'after')->orderBy('code', 'DESC')->first();
-    $lastNum = $lastUnit ? (int) substr($lastUnit['code'], strlen($prefix)) : 0;
-    $newCode = $prefix . str_pad($lastNum + 1, 3, '0', STR_PAD_LEFT);
+        $this->units->insert(['name' => $name, 'code' => $newCode]);
 
-    $this->units->insert(['name' => $name, 'code' => $newCode]);
-
-    return redirect()->to(site_url('master/products'))
-        ->with('success', "Satuan {$name} ditambahkan.")
-        ->with('new_unit_id', $this->units->getInsertID());
-}
+        return redirect()->to(site_url('master/products'))
+            ->with('success', "Satuan {$name} ditambahkan.")
+            ->with('new_unit_id', $this->units->getInsertID());
+    }
 
     public function deleteUnit($id)
     {
@@ -200,26 +201,24 @@ public function storeUnit()
         return redirect()->to(site_url('master/products'))->with('success', 'Satuan dihapus.');
     }
 
-    // ================================================================
-// UBAH FUNGSI clean()
-private function clean(): array
-{
-    $in = $this->request->getPost([
-        'code', 'name', 'category_id', 'unit_id',
-        'purchase_price', 'selling_price', 'min_stock', 'max_stock'
-    ]);
+    private function clean(): array
+    {
+        $in = $this->request->getPost([
+            'code', 'name', 'category_id', 'unit_id',
+            'purchase_price', 'selling_price', 'min_stock', 'max_stock'
+        ]);
 
-    return [
-        'code'           => strtoupper(trim((string) $in['code'])),
-        'name'           => trim((string) $in['name']),
-        'category_id'    => $in['category_id'],
-        'unit_id'        => $in['unit_id'],
-        'purchase_price' => $in['purchase_price'], // Kembali normal
-        'selling_price'  => $in['selling_price'],  // Kembali normal
-        'min_stock'      => (int) $in['min_stock'],
-        'max_stock'      => (int) $in['max_stock'],
-    ];
-}
+        return [
+            'code'           => strtoupper(trim((string) $in['code'])),
+            'name'           => trim((string) $in['name']),
+            'category_id'    => $in['category_id'],
+            'unit_id'        => $in['unit_id'],
+            'purchase_price' => $in['purchase_price'],
+            'selling_price'  => $in['selling_price'],
+            'min_stock'      => (int) $in['min_stock'],
+            'max_stock'      => (int) $in['max_stock'],
+        ];
+    }
 
     private function check(array $data, ?int $ignoreId): ?string
     {

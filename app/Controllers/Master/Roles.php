@@ -5,6 +5,7 @@ namespace App\Controllers\Master;
 use App\Controllers\BaseController;
 use App\Models\RoleModel;
 use App\Models\UserModel;
+use App\Libraries\ActivityLogger; // Tambahan
 
 class Roles extends BaseController
 {
@@ -36,7 +37,6 @@ class Roles extends BaseController
             return redirect()->back()->with('error', "Nama role tidak boleh mengandung petik tunggal (')");
         }
 
-        // Cegah pembuatan role "Admin" baru
         if (strtolower($name) === 'admin') {
             return redirect()->back()->with('error', 'Role "Admin" sudah ada dan tidak boleh diduplikasi.');
         }
@@ -46,6 +46,10 @@ class Roles extends BaseController
         }
         
         $id = $this->m->insert(['name' => $name]);
+        
+        // LOG
+        ActivityLogger::log('CREATE', 'roles', $id, null, ['name' => $name]);
+
         return redirect()->to('master/roles')->with('success', 'Role ditambahkan.')->with('new_id', $id);
     }
 
@@ -54,7 +58,6 @@ class Roles extends BaseController
         $row = $this->m->find($id);
         if (!$row) return redirect()->to('master/roles')->with('error', 'Data tidak ditemukan');
 
-        // Proteksi: Role Admin tidak bisa diedit namanya
         if (strtolower($row['name']) === 'admin') {
             return redirect()->to('master/roles')->with('error', 'Role Admin tidak dapat diubah.');
         }
@@ -67,7 +70,6 @@ class Roles extends BaseController
             return redirect()->back()->with('error', "Nama role tidak boleh mengandung petik tunggal (')");
         }
         
-        // Cegah rename menjadi "Admin"
         if (strtolower($name) === 'admin') {
             return redirect()->back()->with('error', 'Tidak boleh menggunakan nama "Admin".');
         }
@@ -78,6 +80,10 @@ class Roles extends BaseController
         }
 
         $this->m->update($id, ['name' => $name]);
+
+        // LOG
+        ActivityLogger::log('UPDATE', 'roles', $id, $row, ['name' => $name]);
+
         return redirect()->to('master/roles')->with('success', 'Role diperbarui.')->with('new_id', $id);
     }
 
@@ -86,12 +92,10 @@ class Roles extends BaseController
         $row = $this->m->find($id);
         if (! $row) return redirect()->to('master/roles')->with('error', 'Data tidak ditemukan');
 
-        // Proteksi: Role Admin tidak bisa dihapus
         if (strtolower($row['name']) === 'admin') {
             return redirect()->to('master/roles')->with('error', 'Role Admin tidak dapat dihapus.');
         }
 
-        // Cek apakah role dipakai user
         $used = (new UserModel())->where('role_id', $id)->countAllResults();
         if ($used > 0) {
             return redirect()->to('master/roles')->with('error', "Role \"{$row['name']}\" masih dipakai {$used} user, tidak bisa dihapus.");
@@ -99,6 +103,9 @@ class Roles extends BaseController
 
         try {
             $this->m->delete($id);
+            
+            // LOG
+            ActivityLogger::log('DELETE', 'roles', $id, $row, null);
         } catch (\Throwable $e) {
             return redirect()->to('master/roles')->with('error', 'Role tidak dapat dihapus karena terhubung dengan data lain.');
         }

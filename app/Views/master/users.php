@@ -31,12 +31,12 @@
           <option value="">Pilih Role</option>
           <?php foreach ($roles as $r): ?>
             <option value="<?= $r['id'] ?>"><?= esc($r['name']) ?></option>
-          <?php endforeach ?>
+          <?php endforeach; ?>
         </select>
       </div>
       <div class="col-md-2">
         <label class="form-label">Password</label>
-        <input type="password" name="password" class="form-control" placeholder="Min. 6 karakter">
+        <input type="password" name="password" class="form-control" placeholder="Min. 8 karakter">
         <div class="form-text small" id="pwHelp" style="display:none">Kosongkan jika tidak diubah.</div>
       </div>
       
@@ -60,7 +60,6 @@
         </thead>
         <tbody>
         <?php
-        // Logika Pindah ke Atas
         if (!empty($newId)) {
             foreach ($rows as $i => $r) {
                 if ((string) $r['id'] === (string) $newId) {
@@ -75,81 +74,58 @@
         ?>
 
         <?php foreach ($rows as $r): ?>
-          <!-- Di dalam perulangan foreach ($rows as $r) di users.php -->
-<?php 
-    $isAdmin = strtolower($r['role_name']) === 'admin'; 
-?>
-<tr class="<?= (string) ($newId ?? '') === (string) $r['id'] ? 'row-new' : '' ?>">
-    <td class="fw-medium"><?= esc($r['username']) ?></td>
-    <td><?= esc($r['full_name']) ?></td>
-    <td><span class="badge bg-<?= $isAdmin ? 'danger' : 'secondary' ?>"><?= esc($r['role_name']) ?></span></td>
-    <td>
-        <span class="badge bg-<?= $r['is_active'] ? 'success' : 'danger' ?>">
-            <?= $r['is_active'] ? 'Aktif' : 'Nonaktif' ?>
-        </span>
-    </td>
-    <td class="text-end text-nowrap">
-        <!-- Edit -->
-        <button type="button" class="btn btn-sm btn-outline-primary btn-edit"
-            data-row="<?= esc(json_encode([
-                'id' => $r['id'], 'username' => $r['username'], 'full_name' => $r['full_name'],
-                'role_id' => $r['role_id'], 'is_admin' => $isAdmin
-            ]), 'attr') ?>">
-            <i class="bi bi-pencil"></i> Edit
-        </button>
-
-        <!-- Toggle & Hapus: Sembunyikan jika akun adalah Admin -->
-        <?php if (!$isAdmin): ?>
-            <form class="d-inline" method="post" action="<?= site_url("master/users/{$r['id']}/toggle") ?>">
-                <?= csrf_field() ?>
-                <button class="btn btn-sm btn-outline-secondary">
-                    <?= $r['is_active'] ? 'Nonaktifkan' : 'Aktifkan' ?>
-                </button>
-            </form>
-
-            <form class="d-inline" method="post" action="<?= site_url("master/users/{$r['id']}/delete") ?>"
-                  onsubmit="return confirm('Hapus Pengguna ini secara PERMANEN?')">
-                <?= csrf_field() ?>
-                <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
-            </form>
-        <?php endif ?>
-    </td>
-</tr>
+          <?php 
+              // Cek apakah user ini Admin atau user yang sedang login
+              $isAdminAccount = (int)$r['role_id'] === (int)$adminRoleId;
+              $isMyAccount = (int)$r['id'] === (int)session()->get('user_id');
+          ?>
           <tr class="<?= (string) ($newId ?? '') === (string) $r['id'] ? 'row-new' : '' ?>">
-            <td class="fw-medium"><?= esc($r['username']) ?></td>
+            <td class="fw-medium">
+                <?= esc($r['username']) ?>
+                <?php if($isMyAccount): ?>
+                    <span class="badge bg-primary ms-1">Anda</span>
+                <?php endif; ?>
+            </td>
             <td><?= esc($r['full_name']) ?></td>
-            <td><span class="badge bg-secondary"><?= esc($r['role_name']) ?></span></td>
+            <td>
+                <span class="badge bg-<?= $isAdminAccount ? 'danger' : 'secondary' ?>">
+                    <?= esc($r['role_name']) ?>
+                </span>
+            </td>
             <td>
               <span class="badge bg-<?= $r['is_active'] ? 'success' : 'danger' ?>">
                 <?= $r['is_active'] ? 'Aktif' : 'Nonaktif' ?>
               </span>
             </td>
-<td class="text-end text-nowrap">
-    <!-- Edit -->
-    <button type="button" class="btn btn-sm btn-outline-primary btn-edit"
-        data-row="<?= esc(json_encode([
-            'id' => $r['id'], 'username' => $r['username'], 'full_name' => $r['full_name'], 'role_id' => $r['role_id'],
-        ]), 'attr') ?>">
-        <i class="bi bi-pencil"></i> Edit
-    </button>
+            <td class="text-end text-nowrap">
+              <?php if ($isAdminAccount): ?>
+                  <!-- Jika Admin, tampilkan label terkunci -->
+                  <span class="text-muted small"><i class="bi bi-lock-fill"></i> Terkunci</span>
+              <?php else: ?>
+                  <!-- Jika bukan Admin, tampilkan tombol aksi -->
+                  <button type="button" class="btn btn-sm btn-outline-primary btn-edit"
+                    data-row="<?= esc(json_encode([
+                        'id' => $r['id'], 'username' => $r['username'], 'full_name' => $r['full_name'], 'role_id' => $r['role_id'],
+                    ]), 'attr') ?>">
+                    <i class="bi bi-pencil"></i> Edit
+                  </button>
+                  
+                  <form class="d-inline" method="post" action="<?= site_url("master/users/{$r['id']}/toggle") ?>">
+                    <?= csrf_field() ?>
+                    <button class="btn btn-sm btn-outline-secondary">
+                      <?= $r['is_active'] ? 'Nonaktifkan' : 'Aktifkan' ?>
+                    </button>
+                  </form>
 
-    <!-- Toggle (Soft Delete) -->
-    <form class="d-inline" method="post" action="<?= site_url("master/users/{$r['id']}/toggle") ?>">
-        <?= csrf_field() ?>
-        <button class="btn btn-sm btn-outline-secondary">
-            <?= $r['is_active'] ? 'Nonaktifkan' : 'Aktifkan' ?>
-        </button>
-    </form>
-
-    <!-- Hapus (Hard Delete) -->
-    <form class="d-inline" method="post" action="<?= site_url("master/users/{$r['id']}/delete") ?>"
-          onsubmit="return confirm('Hapus Pengguna ini secara PERMANEN?')">
-        <?= csrf_field() ?>
-        <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
-    </form>
-</td>
+                  <form class="d-inline" method="post" action="<?= site_url("master/users/{$r['id']}/delete") ?>"
+                        onsubmit="return confirm('Hapus Pengguna ini secara PERMANEN?')">
+                    <?= csrf_field() ?>
+                    <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
+                  </form>
+              <?php endif; ?>
+            </td>
           </tr>
-        <?php endforeach ?>
+        <?php endforeach; ?>
         </tbody>
       </table>
     </div>

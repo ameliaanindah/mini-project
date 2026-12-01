@@ -5,6 +5,7 @@ namespace App\Controllers\Master;
 use App\Controllers\BaseController;
 use App\Models\CategoryModel;
 use App\Models\ProductModel;
+use App\Libraries\ActivityLogger; // Tambahan
 
 class Categories extends BaseController
 {
@@ -37,6 +38,9 @@ class Categories extends BaseController
         }
 
         $id = $this->m->insert($data);
+        
+        // LOG
+        ActivityLogger::log('CREATE', 'categories', $id, null, $data);
 
         return redirect()->to('master/categories')
             ->with('success', 'Kategori "' . $data['name'] . '" ditambahkan')
@@ -45,7 +49,8 @@ class Categories extends BaseController
 
     public function update($id)
     {
-        if (! $this->m->find($id)) {
+        $oldData = $this->m->find($id);
+        if (! $oldData) {
             return redirect()->to('master/categories')->with('error', 'Data tidak ditemukan');
         }
 
@@ -56,6 +61,9 @@ class Categories extends BaseController
 
         $data['updated_at'] = date('c');
         $this->m->update($id, $data);
+        
+        // LOG
+        ActivityLogger::log('UPDATE', 'categories', $id, $oldData, $data);
 
         return redirect()->to('master/categories')
             ->with('success', 'Kategori diperbarui')
@@ -74,6 +82,8 @@ class Categories extends BaseController
 
         try {
             $this->m->delete($id);
+            // LOG
+            ActivityLogger::log('DELETE', 'categories', $id, $row, null);
         } catch (\Throwable $e) {
             return redirect()->to('master/categories')->with('error', 'Kategori tidak dapat dihapus karena terhubung dengan data lain.');
         }
@@ -104,7 +114,6 @@ class Categories extends BaseController
 
     private function check(array $data, ?int $ignoreId): ?string
     {
-        // Validasi Dasar (max length, anti petik tunggal)
         if (! $this->validateData($data, [
             'name'        => "required|max_length[100]|regex_match[/^[^']+$/]",
             'description' => "permit_empty|max_length[255]|regex_match[/^[^']+$/]",
@@ -118,11 +127,9 @@ class Categories extends BaseController
 
         $db = \Config\Database::connect();
 
-        // Cek Duplikat Nama
         $dupName = $db->query('SELECT 1 FROM categories WHERE lower(name) = lower(?) AND id <> ?', [$data['name'], $ignoreId ?? 0])->getRow();
         if ($dupName) return 'Nama kategori sudah ada';
 
-        // Cek Duplikat Deskripsi (Jika diisi)
         if (!empty($data['description'])) {
             $dupDesc = $db->query('SELECT 1 FROM categories WHERE lower(description) = lower(?) AND id <> ?', [$data['description'], $ignoreId ?? 0])->getRow();
             if ($dupDesc) return 'Deskripsi kategori sudah ada (harus unique)';
