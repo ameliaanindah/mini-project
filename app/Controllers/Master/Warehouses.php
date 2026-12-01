@@ -100,10 +100,20 @@ class Warehouses extends BaseController
 
     public function toggle($id)
     {
+        $row = $this->m->find($id);
+
         \Config\Database::connect()->query(
             'UPDATE warehouses SET is_active = NOT is_active, updated_at = now() WHERE id = ?',
             [$id]
         );
+
+        $after = $this->m->find($id);
+        if ($after) {
+            ActivityLogger::log('TOGGLE', 'warehouses', $id, ['is_active' => $row['is_active'] ?? null], [
+                'is_active' => $after['is_active'],
+                'keterangan' => 'Mengubah status ' . ($after['name'] ?? $after['username'] ?? $id),
+            ]);
+        }
 
         return redirect()->to('master/warehouses')->with('success', 'Status gudang diubah')->with('new_id', $id);
     }

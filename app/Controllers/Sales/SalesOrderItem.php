@@ -3,6 +3,7 @@
 namespace App\Controllers\Sales;
 
 use App\Controllers\BaseController;
+use App\Libraries\ActivityLogger;
 
 class SalesOrderItems extends BaseController
 {
@@ -18,10 +19,12 @@ class SalesOrderItems extends BaseController
         $db->transException(true)->transBegin();
 
         try {
-            $so = $db->query('SELECT status FROM sales_orders WHERE id = ? FOR UPDATE', [$soId])->getRowArray();
+            $so = $db->query('SELECT so_number, status FROM sales_orders WHERE id = ? FOR UPDATE', [$soId])->getRowArray();
             if (! $so || $so['status'] !== 'Open') {
                 throw new \RuntimeException('Hanya SO Open yang bisa diubah.');
             }
+
+            $old = $db->table('sales_order_items')->where('sales_order_id', $soId)->get()->getResultArray();
 
             // Ubah qty barang lama
             foreach ($qtys as $itemId => $q) {
@@ -70,6 +73,11 @@ class SalesOrderItems extends BaseController
 
             return redirect()->back()->with('error', 'Gagal menyimpan: ' . $e->getMessage());
         }
+
+        ActivityLogger::log('UPDATE', 'sales_orders', $soId, ['items' => $old], [
+            'items' => $db->table('sales_order_items')->where('sales_order_id', $soId)->get()->getResultArray(),
+            'keterangan' => "Mengubah item SO {$so['so_number']}",
+        ]);
 
         return redirect()->to(site_url('sales/orders/' . $soId))->with('success', 'SO berhasil diubah.');
     }

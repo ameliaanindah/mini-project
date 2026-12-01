@@ -3,6 +3,7 @@
 namespace App\Controllers\Sales;
 
 use App\Controllers\BaseController;
+use App\Libraries\ActivityLogger;
 use App\Models\SalesOrderModel;
 use App\Models\CustomerModel;
 use App\Libraries\DocumentNumber;
@@ -124,6 +125,11 @@ class SalesOrders extends BaseController
             return redirect()->to('/sales/orders/new')->withInput()
                 ->with('error', 'SO gagal disimpan: ' . $e->getMessage());
         }
+
+        ActivityLogger::log('CREATE', 'sales_orders', $soId, null, $result['header'] + [
+            'so_number' => $number, 'status' => $statusSO, 'items' => $result['items'],
+            'keterangan' => "Membuat SO {$number}",
+        ]);
 
         return redirect()->to('/sales/orders/' . $soId)
             ->with('success', "SO {$number} berhasil dibuat dengan status {$statusSO}.");
@@ -295,6 +301,10 @@ class SalesOrders extends BaseController
             return redirect()->to('/sales/orders')
                 ->with('error', 'Terjadi kesalahan saat membatalkan SO. Silakan coba lagi.');
         }
+
+        ActivityLogger::log('CANCEL', 'sales_orders', $id, ['status' => $so['status']], [
+            'status' => 'Cancelled', 'alasan' => $reason, 'keterangan' => "Membatalkan SO {$so['so_number']}",
+        ]);
 
         return redirect()->to('/sales/orders')
             ->with('success', "SO {$so['so_number']} berhasil dibatalkan.");
@@ -516,7 +526,7 @@ class SalesOrders extends BaseController
         $db->transBegin();
 
         try {
-            $so = $db->query('SELECT so_number, status FROM sales_orders WHERE id = ? FOR UPDATE', [$id])->getRowArray();
+            $so = $db->query('SELECT so_number, status, customer_id, order_date, notes FROM sales_orders WHERE id = ? FOR UPDATE', [$id])->getRowArray();
             if (! $so || !in_array($so['status'], ['Open', 'Draft'])) {
                 throw new \RuntimeException('Hanya SO Open atau Draft yang bisa diedit.');
             }
@@ -601,6 +611,10 @@ class SalesOrders extends BaseController
 
             return redirect()->to($back)->withInput()->with('error', 'SO gagal diubah: ' . $e->getMessage());
         }
+
+        ActivityLogger::log('UPDATE', 'sales_orders', $id, $so + ['items' => $old], $result['header'] + [
+            'status' => $statusSO, 'items' => $result['items'], 'keterangan' => "Mengubah SO {$so['so_number']}",
+        ]);
 
         return redirect()->to('/sales/orders/' . $id)->with('success', "SO {$so['so_number']} berhasil diubah dengan status {$statusSO}.");
     }

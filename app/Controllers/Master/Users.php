@@ -16,13 +16,33 @@ class Users extends BaseController
         $this->m = new UserModel();
     }
 
+    // ID user yang sedang login
+    private function currentUserId(): int
+    {
+        return (int) (session()->get('user_id') ?? session()->get('id') ?? 0);
+    }
+
+    private function adminRoleId(): int
+    {
+        $adminRole = (new RoleModel())->where('LOWER(name)', 'admin')->first();
+        return $adminRole ? (int) $adminRole['id'] : 1;
+    }
+
+    // Cek apakah yang sedang login adalah Admin
+    private function isLoginAdmin(): bool
+    {
+        $role = session()->get('role_name') ?? session()->get('role');
+        return strtolower((string) $role) === 'admin';
+    }
+
+    private function backWithError(string $message)
+    {
+        return redirect()->to('master/users')->with('error', $message);
+    }
+
     public function index()
     {
-        // Ambil ID Role Admin
-        $adminRole = (new RoleModel())->where('LOWER(name)', 'admin')->first();
-        $adminRoleId = $adminRole ? $adminRole['id'] : 1;
-
-        // Ambil semua user kecuali User ID 1 (Superadmin)
+        // Tampilkan semua user (termasuk Admin lain), kecuali Superadmin (ID 1)
         $rows = $this->m
             ->select('users.*, roles.name as role_name')
             ->join('roles', 'roles.id = users.role_id')
@@ -30,26 +50,21 @@ class Users extends BaseController
             ->orderBy('users.full_name')
             ->findAll();
 
-        // Cek role user yang sedang login
-        $currentRole = session()->get('role_name') ?? session()->get('role');
-        
-        if ($currentRole === 'Admin') {
-            // Jika Admin, tampilkan semua role (termasuk Admin)
-            $roles = (new RoleModel())->orderBy('name')->findAll();
-        } else {
+        $roleModel = new RoleModel();
+        if (! $this->isLoginAdmin()) {
             // Jika bukan Admin, sembunyikan role Admin
-            $roles = (new RoleModel())
-                ->where('LOWER(name) !=', 'admin')
-                ->orderBy('name')
-                ->findAll();
+            $roleModel->where('LOWER(name) !=', 'admin');
         }
+        $roles = $roleModel->orderBy('name')->findAll();
 
         return view('master/users', [
-            'title'       => 'Kelola Pengguna',
-            'rows'        => $rows,
-            'roles'       => $roles,
-            'adminRoleId' => $adminRoleId,
-            'newId'       => session()->getFlashdata('new_id'),
+            'title'        => 'Kelola Pengguna',
+            'rows'         => $rows,
+            'roles'        => $roles,
+            'adminRoleId'  => $this->adminRoleId(),
+            'currentId'    => $this->currentUserId(),
+            'isLoginAdmin' => $this->isLoginAdmin(),
+            'newId'        => session()->getFlashdata('new_id'),
         ]);
     }
 
@@ -67,6 +82,11 @@ class Users extends BaseController
             'password' => ['min_length' => 'Password minimal 8 karakter.'],
         ])) {
             return redirect()->back()->withInput()->with('error', implode(' ', $this->validator->getErrors()));
+        }
+
+        // Hanya Admin yang boleh menambah akun Admin
+        if ((int) $this->request->getPost('role_id') === $this->adminRoleId() && ! $this->isLoginAdmin()) {
+            return $this->backWithError('Hanya Admin yang dapat menambah akun Admin.');
         }
 
         $data = [
@@ -95,22 +115,28 @@ class Users extends BaseController
             return redirect()->back()->with('error', 'User tidak ditemukan.');
         }
 
-        // Proteksi: Cegah edit Superadmin (ID 1)
-        if ((int)$id === 1) {
-            return redirect()->back()->with('error', 'Akun Superadmin tidak dapat diubah.');
+        // Proteksi: Superadmin (ID 1)
+        if ((int) $id === 1) {
+            return $this->backWithError('Akun Superadmin tidak dapat diubah.');
         }
 
-        // Proteksi: Cegah Admin mengedit akun Admin lain / dirinya sendiri
-        $adminRole = (new RoleModel())->where('LOWER(name)', 'admin')->first();
-        if ($adminRole && (int)$user['role_id'] === (int)$adminRole['id']) {
-            return redirect()->back()->with('error', 'Akun dengan Role Admin tidak dapat diubah.');
+        $isSelf        = (int) $id === $this->currentUserId();
+        $isTargetAdmin = (int) $user['role_id'] === $this->adminRoleId();
+
+        // Proteksi: akun Admin hanya boleh diubah oleh Admin
+        if ($isTargetAdmin && ! $this->isLoginAdmin()) {
+            return $this->backWithError('Hanya Admin yang dapat mengubah akun Admin.');
         }
 
         $rules = [
             'username'  => "required|is_unique[users.username,id,{$id}]|regex_match[/^[^']+$/]",
             'full_name' => "required|regex_match[/^[^']+$/]",
-            'role_id'   => 'required|is_natural_no_zero',
         ];
+
+        // Role akun Admin terkunci, jadi tidak perlu divalidasi
+        if (! $isTargetAdmin && ! $isSelf) {
+            $rules['role_id'] = 'required|is_natural_no_zero';
+        }
         
         $password = $this->request->getPost('password');
         if (!empty($password)) {
@@ -123,10 +149,18 @@ class Users extends BaseController
             return redirect()->back()->withInput()->with('error', implode(' ', $this->validator->getErrors()));
         }
 
+        // Akun Admin (dan akun sendiri): role selalu memakai role lama
+        $roleId = ($isTargetAdmin || $isSelf) ? (int) $user['role_id'] : (int) $this->request->getPost('role_id');
+
+        // Proteksi: user non-Admin tidak bisa dijadikan Admin lewat edit
+        if (! $isTargetAdmin && $roleId === $this->adminRoleId()) {
+            return $this->backWithError('Role user lain tidak dapat diubah menjadi Admin.');
+        }
+
         $data = [
             'username'  => $this->request->getPost('username'),
             'full_name' => $this->request->getPost('full_name'),
-            'role_id'   => $this->request->getPost('role_id'),
+            'role_id'   => $roleId,
         ];
 
         if (!empty($password)) {
@@ -137,7 +171,19 @@ class Users extends BaseController
 
         $oldLog = $user; unset($oldLog['password_hash']);
         $newLog = $data; unset($newLog['password_hash']);
+        if (! empty($password)) {
+            $newLog['ganti_sandi'] = true;
+        }
         ActivityLogger::log('UPDATE', 'users', $id, $oldLog, $newLog);
+
+        // Perbarui nama di sesi jika mengedit akun sendiri
+        if ($isSelf) {
+            foreach (['username', 'full_name'] as $key) {
+                if (session()->has($key)) {
+                    session()->set($key, $data[$key]);
+                }
+            }
+        }
 
         return redirect()->to('master/users')
             ->with('success', 'User berhasil diperbarui.')
@@ -151,21 +197,21 @@ class Users extends BaseController
             return redirect()->to('master/users')->with('error', 'User tidak ditemukan.');
         }
 
-        // Proteksi: Cegah hapus Superadmin (ID 1)
-        if ((int)$id === 1) {
-            return redirect()->to('master/users')->with('error', 'Akun Superadmin tidak dapat dihapus.');
+        // Proteksi: Superadmin (ID 1)
+        if ((int) $id === 1) {
+            return $this->backWithError('Akun Superadmin tidak dapat dihapus.');
         }
 
-        // Proteksi: Cegah hapus akun Admin
-        $adminRole = (new RoleModel())->where('LOWER(name)', 'admin')->first();
-        if ($adminRole && (int)$user['role_id'] === (int)$adminRole['id']) {
-            return redirect()->to('master/users')->with('error', 'Akun dengan Role Admin tidak dapat dihapus.');
-        }
+        $currentId = $this->currentUserId();
 
         // Proteksi: Cegah hapus diri sendiri
-        $currentId = session()->get('user_id') ?? session()->get('id');
-        if ($currentId !== null && (int) $currentId === (int) $id) {
-            return redirect()->to('master/users')->with('error', 'Anda tidak bisa menghapus akun yang sedang dipakai.');
+        if ($currentId === 0 || $currentId === (int) $id) {
+            return $this->backWithError('Anda tidak bisa menghapus akun yang sedang dipakai.');
+        }
+
+        // Proteksi: akun Admin hanya boleh dihapus oleh Admin
+        if ((int) $user['role_id'] === $this->adminRoleId() && ! $this->isLoginAdmin()) {
+            return $this->backWithError('Hanya Admin yang dapat menghapus akun Admin.');
         }
 
         // Proteksi: Minimal 1 User per Role
@@ -179,7 +225,9 @@ class Users extends BaseController
         }
 
         try {
-            $this->m->delete($id);
+            if (! $this->m->delete($id)) {
+                return $this->backWithError("User \"{$user['username']}\" tidak dapat dihapus karena terhubung dengan data lain.");
+            }
             
             $logUser = $user; unset($logUser['password_hash']);
             ActivityLogger::log('DELETE', 'users', $id, $logUser, null);
@@ -194,20 +242,39 @@ class Users extends BaseController
     {
         $user = $this->m->find($id);
         
-        // Proteksi: Cegah toggle Superadmin & Admin
-        if ((int)$id === 1) {
-            return redirect()->to('master/users')->with('error', 'Status Akun Superadmin tidak dapat diubah.');
+        if (! $user) {
+            return $this->backWithError('User tidak ditemukan.');
         }
 
-        $adminRole = (new RoleModel())->where('LOWER(name)', 'admin')->first();
-        if ($adminRole && (int)$user['role_id'] === (int)$adminRole['id']) {
-            return redirect()->to('master/users')->with('error', 'Status Akun Admin tidak dapat diubah.');
+        // Proteksi: Superadmin (ID 1)
+        if ((int) $id === 1) {
+            return $this->backWithError('Status akun Superadmin tidak dapat diubah.');
+        }
+
+        $currentId = $this->currentUserId();
+
+        // Proteksi: Cegah menonaktifkan diri sendiri
+        if ($currentId === 0 || $currentId === (int) $id) {
+            return $this->backWithError('Anda tidak bisa menonaktifkan akun yang sedang dipakai.');
+        }
+
+        // Proteksi: status akun Admin hanya boleh diubah oleh Admin
+        if ((int) $user['role_id'] === $this->adminRoleId() && ! $this->isLoginAdmin()) {
+            return $this->backWithError('Hanya Admin yang dapat mengubah status akun Admin.');
         }
 
         \Config\Database::connect()->query(
             'UPDATE users SET is_active = NOT is_active WHERE id = ?',
             [$id]
         );
+
+        $after = $this->m->find($id);
+        if ($after) {
+            ActivityLogger::log('TOGGLE', 'users', $id, ['is_active' => $user['is_active'] ?? null], [
+                'is_active' => $after['is_active'],
+                'keterangan' => 'Mengubah status ' . ($after['name'] ?? $after['username'] ?? $id),
+            ]);
+        }
 
         return redirect()->to('master/users')
             ->with('success', 'Status user diubah.')

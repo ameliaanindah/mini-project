@@ -216,10 +216,20 @@ class Products extends BaseController
 
     public function toggle($id)
     {
+        $row = $this->m->find($id);
+
         \Config\Database::connect()->query(
             'UPDATE products SET is_active = NOT is_active, updated_at = now() WHERE id = ?',
             [$id]
         );
+
+        $after = $this->m->find($id);
+        if ($after) {
+            ActivityLogger::log('TOGGLE', 'products', $id, ['is_active' => $row['is_active'] ?? null], [
+                'is_active' => $after['is_active'],
+                'keterangan' => 'Mengubah status ' . ($after['name'] ?? $after['username'] ?? $id),
+            ]);
+        }
 
         return redirect()->to('master/products')->with('success', 'Status produk diubah')->with('new_id', $id);
     }
@@ -240,10 +250,12 @@ class Products extends BaseController
         $newCode = $prefix . str_pad($lastNum + 1, 3, '0', STR_PAD_LEFT);
 
         $this->units->insert(['name' => $name, 'code' => $newCode]);
+        $unitId = $this->units->getInsertID();
+        ActivityLogger::log('CREATE', 'units', $unitId, null, ['name' => $name, 'code' => $newCode]);
 
         return redirect()->to(site_url('master/products'))
             ->with('success', "Satuan {$name} ditambahkan.")
-            ->with('new_unit_id', $this->units->getInsertID());
+            ->with('new_unit_id', $unitId);
     }
 
     public function deleteUnit($id)
@@ -253,7 +265,11 @@ class Products extends BaseController
             return redirect()->back()->with('error', 'Satuan masih dipakai produk, tidak bisa dihapus.');
         }
 
+        $unit = $this->units->find($id);
         $this->units->delete($id);
+        if ($unit) {
+            ActivityLogger::log('DELETE', 'units', $id, (array) $unit, null);
+        }
         return redirect()->to(site_url('master/products'))->with('success', 'Satuan dihapus.');
     }
 

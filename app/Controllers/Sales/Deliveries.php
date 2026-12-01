@@ -3,6 +3,7 @@
 namespace App\Controllers\Sales;
 
 use App\Controllers\BaseController;
+use App\Libraries\ActivityLogger;
 use App\Models\SalesOrderModel;
 use App\Libraries\DocumentNumber;
 use App\Libraries\StockLedger;
@@ -229,6 +230,12 @@ if (preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', $jam)) {
             );
         }
 
+        ActivityLogger::log('KIRIM_BARANG', 'deliveries', $deliveryId, ['status_so' => 'Open'], [
+            'delivery_number' => $number, 'so_number' => $so['so_number'], 'gudang' => $from,
+            'tanggal' => $date, 'items' => $items, 'status_so' => 'Delivered',
+            'keterangan' => "Mengirim barang {$number} untuk SO {$so['so_number']}",
+        ]);
+
         return redirect()->to('/sales/orders/' . $soId)
             ->with('success', "Delivery {$number} berhasil dibuat dari {$from}. SO {$so['so_number']} berstatus Delivered dan stok sudah berkurang.");
     }
@@ -294,6 +301,11 @@ if (preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', $jam)) {
 
             return redirect()->back()->with('error', 'Gagal membatalkan: ' . $e->getMessage());
         }
+
+        ActivityLogger::log('CANCEL', 'deliveries', $dos[0]['id'], ['status_so' => 'Delivered'], [
+            'delivery_number' => implode(', ', array_column($dos, 'delivery_number')), 'so_number' => $so['so_number'],
+            'alasan' => $alasan, 'status_so' => 'Open', 'keterangan' => "Membatalkan DO untuk SO {$so['so_number']}",
+        ]);
 
         return redirect()->to(site_url('sales/orders/' . $soId))
             ->with('success', 'DO dibatalkan. SO kembali Open dengan nomor yang sama.');

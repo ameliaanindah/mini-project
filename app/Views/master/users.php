@@ -74,10 +74,13 @@
         ?>
 
         <?php foreach ($rows as $r): ?>
-          <?php 
-              // Cek apakah user ini Admin atau user yang sedang login
+          <?php
               $isAdminAccount = (int)$r['role_id'] === (int)$adminRoleId;
-              $isMyAccount = (int)$r['id'] === (int)session()->get('user_id');
+              $isMyAccount    = (int)$r['id'] === (int)$currentId;
+              // Akun Admin hanya bisa dikelola oleh Admin
+              $canManage      = ! $isAdminAccount || $isLoginAdmin;
+              // PostgreSQL mengembalikan boolean sebagai 't' / 'f'
+              $r['is_active'] = in_array($r['is_active'], [true, 't', 'true', 1, '1'], true);
           ?>
           <tr class="<?= (string) ($newId ?? '') === (string) $r['id'] ? 'row-new' : '' ?>">
             <td class="fw-medium">
@@ -98,30 +101,33 @@
               </span>
             </td>
             <td class="text-end text-nowrap">
-              <?php if ($isAdminAccount): ?>
-                  <!-- Jika Admin, tampilkan label terkunci -->
+              <?php if (! $canManage): ?>
                   <span class="text-muted small"><i class="bi bi-lock-fill"></i> Terkunci</span>
               <?php else: ?>
-                  <!-- Jika bukan Admin, tampilkan tombol aksi -->
                   <button type="button" class="btn btn-sm btn-outline-primary btn-edit"
+                    data-self="<?= $isMyAccount ? '1' : '0' ?>"
+                    data-admin="<?= $isAdminAccount ? '1' : '0' ?>"
                     data-row="<?= esc(json_encode([
                         'id' => $r['id'], 'username' => $r['username'], 'full_name' => $r['full_name'], 'role_id' => $r['role_id'],
                     ]), 'attr') ?>">
                     <i class="bi bi-pencil"></i> Edit
                   </button>
-                  
-                  <form class="d-inline" method="post" action="<?= site_url("master/users/{$r['id']}/toggle") ?>">
-                    <?= csrf_field() ?>
-                    <button class="btn btn-sm btn-outline-secondary">
-                      <?= $r['is_active'] ? 'Nonaktifkan' : 'Aktifkan' ?>
-                    </button>
-                  </form>
 
-                  <form class="d-inline" method="post" action="<?= site_url("master/users/{$r['id']}/delete") ?>"
-                        onsubmit="return confirm('Hapus Pengguna ini secara PERMANEN?')">
-                    <?= csrf_field() ?>
-                    <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
-                  </form>
+                  <?php if (! $isMyAccount): ?>
+                      <!-- Akun yang sedang login tidak bisa dinonaktifkan / dihapus -->
+                      <form class="d-inline" method="post" action="<?= site_url("master/users/{$r['id']}/toggle") ?>">
+                        <?= csrf_field() ?>
+                        <button class="btn btn-sm btn-outline-secondary">
+                          <?= $r['is_active'] ? 'Nonaktifkan' : 'Aktifkan' ?>
+                        </button>
+                      </form>
+
+                      <form class="d-inline" method="post" action="<?= site_url("master/users/{$r['id']}/delete") ?>"
+                            onsubmit="return confirm('Hapus Pengguna ini secara PERMANEN?')">
+                        <?= csrf_field() ?>
+                        <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
+                      </form>
+                  <?php endif; ?>
               <?php endif; ?>
             </td>
           </tr>
@@ -133,4 +139,31 @@
 </div>
 
 <?= $this->include('master/_crud_script') ?>
+
+<script>
+(function () {
+  const select = document.querySelector('#crudForm select[name="role_id"]');
+  const adminOption = select.querySelector('option[value="<?= (int) $adminRoleId ?>"]');
+
+  function setRoleState(showAdmin, lockRole) {
+    if (adminOption) {
+      adminOption.hidden = !showAdmin;
+      adminOption.disabled = !showAdmin;
+    }
+    select.disabled = lockRole;
+  }
+
+  // Fase capture: dijalankan sebelum script CRUD mengisi form
+  document.addEventListener('click', function (e) {
+    const edit = e.target.closest('.btn-edit');
+    if (edit) {
+      const isAdmin = edit.dataset.admin === '1';
+      // Role akun Admin dan akun sendiri terkunci
+      setRoleState(isAdmin, isAdmin || edit.dataset.self === '1');
+    } else if (e.target.closest('#btnCancel')) {
+      setRoleState(true, false); // kembali ke mode Tambah
+    }
+  }, true);
+})();
+</script>
 <?= $this->endSection() ?>

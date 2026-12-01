@@ -3,6 +3,7 @@
 namespace App\Controllers\Inventory;
 
 use App\Controllers\BaseController;
+use App\Libraries\ActivityLogger;
 use App\Models\PurchaseOrderModel;
 use App\Models\PurchaseOrderItemModel;
 use App\Models\WarehouseModel;
@@ -310,6 +311,12 @@ class GoodsReceipts extends BaseController
             $msg = $isAllReceived
                 ? "Semua barang PO {$po['po_number']} berhasil diterima. Status: Received."
                 : "Penerimaan barang berhasil disimpan. Masih terdapat barang yang belum diterima. Status: Partially Received.";
+
+            ActivityLogger::log('TERIMA_BARANG', 'goods_receipts', $grId, ['status_po' => $po['status']], [
+                'gr_number' => $grNumber, 'po_number' => $po['po_number'], 'warehouse_id' => $warehouseId,
+                'items' => $itemsToReceive, 'status_po' => $newStatus,
+                'keterangan' => "Menerima barang {$grNumber} untuk PO {$po['po_number']}",
+            ]);
 
             return redirect()->to('inventory/gr')->with('success', $msg);
 
