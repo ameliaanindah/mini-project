@@ -10,7 +10,7 @@ class PurchaseOrderItemModel extends Model
     protected $primaryKey    = 'id';
     protected $returnType    = 'array';
     protected $useTimestamps = false;
-    protected $allowedFields = ['purchase_order_id', 'product_id', 'quantity', 'unit_price', 'notes', 'received_quantity'];
+    protected $allowedFields = ['purchase_order_id', 'product_id', 'quantity', 'unit_price', 'notes', 'received_quantity', 'cancelled_quantity', 'cancel_reason'];
     public function byPurchaseOrder(int $poId): array
     {
         return $this->db->table('purchase_order_items poi')

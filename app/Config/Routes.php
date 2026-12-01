@@ -49,6 +49,7 @@ $routes->group('', ['filter' => 'auth'], static function ($routes) {
         $routes->get('orders/(:num)/edit', 'PurchaseOrders::edit/$1');
         $routes->post('orders/(:num)/update', 'PurchaseOrders::update/$1');
 
+        $routes->post('orders/(:num)/items/(:num)/cancel', 'PurchaseOrders::cancelItem/$1/$2');
         // Hanya Staf Pembelian / Admin
         $routes->post('orders/(:num)/submit', 'PurchaseOrders::submit/$1', ['filter' => 'role:Staf Pembelian,Admin']);
         $routes->post('orders/(:num)/cancel', 'PurchaseOrders::cancel/$1', ['filter' => 'role:Staf Pembelian,Admin']);
@@ -129,3 +130,4 @@ $routes->group('', ['filter' => 'auth'], static function ($routes) {
     $routes->get('delivery', 'Sales\Deliveries::index');
     $routes->post('sales/deliveries/cancel/(:num)', 'Sales\Deliveries::cancel/$1');
 });
+

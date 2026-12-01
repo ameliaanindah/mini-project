@@ -69,6 +69,15 @@ class PurchaseOrders extends BaseController
 
         $isManager = in_array($role, ['Manajer', 'Admin'], true);
         $isStaff   = in_array($role, ['Staf Pembelian', 'Admin'], true);
+        
+        // Cek apakah item-item ini sudah memiliki GR
+        $db = db_connect();
+        foreach ($po['items'] as &$item) {
+            $item['has_gr'] = $db->table('goods_receipt_items')
+                                 ->where('purchase_order_item_id', $item['id'])
+                                 ->countAllResults() > 0;
+        }
+        unset($item);
 
         return view('purchasing/orders/show', [
             'title'      => 'Detail ' . $po['po_number'],
@@ -273,6 +282,68 @@ class PurchaseOrders extends BaseController
             ->with('success', "PO {$po['po_number']} telah dibatalkan.");
     }
 
+    // ==========================================
+    // FITUR BARU: BATAL SEBAGIAN ITEM PO
+    // ==========================================
+    public function cancelItem(int $poId, int $itemId)
+    {
+        $reason = trim((string) $this->request->getPost('cancel_reason'));
+        if (strlen($reason) < 5) {
+            return redirect()->back()->with('error', 'Alasan pembatalan wajib diisi minimal 5 karakter.');
+        }
+
+        $db = db_connect();
+        $db->transException(true);
+        $db->transBegin();
+
+        try {
+            $item = $this->items->where(['id' => $itemId, 'purchase_order_id' => $poId])->first();
+            if (!$item) {
+                throw new \RuntimeException('Item PO tidak ditemukan.');
+            }
+
+            // 1. Cek apakah barang sudah pernah diterima (GR)
+            $hasGR = $db->table('goods_receipt_items')->where('purchase_order_item_id', $itemId)->countAllResults() > 0;
+            if ($hasGR) {
+                throw new \RuntimeException('Barang ini sudah pernah diterima (memiliki GR) dan tidak bisa dibatalkan.');
+            }
+
+            // 2. Hitung sisa
+            $sisa = (int)$item['quantity'] - (int)$item['received_quantity'] - (int)($item['cancelled_quantity'] ?? 0);
+            if ($sisa <= 0) {
+                throw new \RuntimeException('Tidak ada sisa barang yang bisa dibatalkan.');
+            }
+
+            // 3. Update item
+            $this->items->update($itemId, [
+                'cancelled_quantity' => $sisa,
+                'cancel_reason'      => $reason
+            ]);
+
+            // 4. Cek status PO
+            $itemsPending = $db->table('purchase_order_items')
+                ->where('purchase_order_id', $poId)
+                ->where('cancelled_quantity < quantity')
+                ->countAllResults();
+
+            if ($itemsPending == 0) {
+                $adaYangDiterima = $db->table('purchase_order_items')
+                    ->where('purchase_order_id', $poId)
+                    ->where('received_quantity >', 0)
+                    ->countAllResults() > 0;
+                $statusPO = $adaYangDiterima ? 'Partially Received' : 'Cancelled';
+                $this->pos->update($poId, ['status' => $statusPO, 'updated_at' => date('c')]);
+            }
+
+            $db->transCommit();
+        } catch (\Throwable $e) {
+            $db->transRollback();
+            return redirect()->back()->with('error', 'Gagal membatalkan item: ' . $e->getMessage());
+        }
+
+        return redirect()->back()->with('success', 'Item berhasil dibatalkan.');
+    }
+
     private function renderForm(?array $po)
     {
         $products = (new ProductModel())
@@ -398,7 +469,6 @@ class PurchaseOrders extends BaseController
 
             $product = (new ProductModel())->find($pid);
 
-
             if (! ctype_digit($qty) || (int) $qty < 1) {
                 $errors[] = "Item {$no}: kuantitas harus bilangan bulat lebih dari 0.";
                 continue;
@@ -408,8 +478,6 @@ class PurchaseOrders extends BaseController
                 continue;
             }
 
-            // ✅ OTOMATIS EKSTRAK VARIAN DARI NAMA PRODUK
-            // Contoh: "Hydrating Toner (Wardah)" -> "Wardah"
             $extractedVariant = '';
             if (preg_match('/\((.*?)\)/', $product['name'] ?? '', $matches)) {
                 $extractedVariant = trim($matches[1]);
@@ -422,13 +490,12 @@ class PurchaseOrders extends BaseController
                 'notes'      => !empty($note) ? $note : ($extractedVariant ?: null),
             ];
         }
-        // Dijumlahkan per produk, agar tidak bisa diakali dengan dua baris
+        
         $perProduk = [];
         foreach ($items as $it) {
             $perProduk[$it['product_id']] = ($perProduk[$it['product_id']] ?? 0) + $it['quantity'];
         }
         $errors = array_merge($errors, $this->cekMaxStok($perProduk, $excludePoId));
-
 
         if (! $items && ! $errors) {
             $errors[] = 'Minimal satu item produk harus diisi.';
@@ -459,7 +526,6 @@ class PurchaseOrders extends BaseController
         ], $items));
     }
 
-        /** Batas qty PO = max - stok - dalam PO + permintaan SO. Null jika tanpa batas. */
     private function hitungBatas(int $productId, int $excludePoId = 0): ?array
     {
         $r = db_connect()->query("
@@ -492,7 +558,6 @@ class PurchaseOrders extends BaseController
         return $r;
     }
 
-    /** @param array<int,int> $qtyPerProduk */
     private function cekMaxStok(array $qtyPerProduk, int $excludePoId = 0): array
     {
         $errors = [];
