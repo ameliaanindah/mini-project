@@ -19,7 +19,13 @@ class Users extends BaseController
     // ID user yang sedang login
     private function currentUserId(): int
     {
-        return (int) (session()->get('user_id') ?? session()->get('id') ?? 0);
+        $s  = session();
+        $id = $s->get('user_id')
+            ?? $s->get('id')
+            ?? $s->get('userId')
+            ?? ($s->get('user')['id'] ?? null);
+
+        return (int) ($id ?? 0);
     }
 
     private function adminRoleId(): int
@@ -38,6 +44,41 @@ class Users extends BaseController
     private function backWithError(string $message)
     {
         return redirect()->to('master/users')->with('error', $message);
+    }
+
+    // PostgreSQL mengembalikan boolean sebagai 't' / 'f'
+    private function toBool($value): bool
+    {
+        return in_array($value, [true, 't', 'true', 1, '1'], true);
+    }
+
+    /**
+     * User dianggap ONLINE jika catatan login/logout terakhirnya adalah LOGIN
+     * dan waktunya belum lewat 2 jam (perkiraan masa berlaku session).
+     *
+     * SESUAIKAN nama tabel, kolom, dan nilai aksi dengan tabel log kamu.
+     */
+    private function isOnline(int $id): bool
+    {
+        $table     = 'activity_logs';
+        $colUser   = 'user_id';
+        $colAction = 'action';
+        $colTime   = 'created_at';
+
+        $last = \Config\Database::connect()->table($table)
+            ->select("{$colAction} AS act, {$colTime} AS waktu")
+            ->where($colUser, $id)
+            ->whereIn($colAction, ['LOGIN', 'LOGOUT'])
+            ->orderBy($colTime, 'DESC')
+            ->limit(1)
+            ->get()
+            ->getRowArray();
+
+        if (! $last || strtoupper((string) $last['act']) !== 'LOGIN') {
+            return false;
+        }
+
+        return strtotime($last['waktu']) > time() - 7200;
     }
 
     public function index()
@@ -77,9 +118,9 @@ class Users extends BaseController
             'role_id'   => 'required|is_natural_no_zero',
             'password'  => 'required|min_length[8]',
         ], [
-            'username' => ['regex_match' => "Username tidak boleh mengandung petik tunggal (')"],
+            'username'  => ['regex_match' => "Username tidak boleh mengandung petik tunggal (')"],
             'full_name' => ['regex_match' => "Nama tidak boleh mengandung petik tunggal (')"],
-            'password' => ['min_length' => 'Password minimal 8 karakter.'],
+            'password'  => ['min_length' => 'Password minimal 8 karakter.'],
         ])) {
             return redirect()->back()->withInput()->with('error', implode(' ', $this->validator->getErrors()));
         }
@@ -137,9 +178,9 @@ class Users extends BaseController
         if (! $isTargetAdmin && ! $isSelf) {
             $rules['role_id'] = 'required|is_natural_no_zero';
         }
-        
+
         $password = $this->request->getPost('password');
-        if (!empty($password)) {
+        if (! empty($password)) {
             $rules['password'] = 'min_length[8]';
         }
 
@@ -163,7 +204,7 @@ class Users extends BaseController
             'role_id'   => $roleId,
         ];
 
-        if (!empty($password)) {
+        if (! empty($password)) {
             $data['password_hash'] = password_hash($password, PASSWORD_DEFAULT);
         }
 
@@ -209,15 +250,20 @@ class Users extends BaseController
             return $this->backWithError('Anda tidak bisa menghapus akun yang sedang dipakai.');
         }
 
+        // Proteksi: user lain yang sedang login tidak bisa dihapus
+        if ($this->isOnline((int) $id)) {
+            return $this->backWithError("User \"{$user['username']}\" sedang login, tidak bisa dihapus.");
+        }
+
         // Proteksi: akun Admin hanya boleh dihapus oleh Admin
         if ((int) $user['role_id'] === $this->adminRoleId() && ! $this->isLoginAdmin()) {
             return $this->backWithError('Hanya Admin yang dapat menghapus akun Admin.');
         }
 
         // Proteksi: Minimal 1 User per Role
-        $roleId = (int)$user['role_id'];
+        $roleId      = (int) $user['role_id'];
         $countInRole = $this->m->where('role_id', $roleId)->countAllResults();
-        
+
         if ($countInRole <= 1) {
             $roleName = (new RoleModel())->find($roleId)['name'] ?? 'ini';
             return redirect()->to('master/users')
@@ -228,7 +274,7 @@ class Users extends BaseController
             if (! $this->m->delete($id)) {
                 return $this->backWithError("User \"{$user['username']}\" tidak dapat dihapus karena terhubung dengan data lain.");
             }
-            
+
             $logUser = $user; unset($logUser['password_hash']);
             ActivityLogger::log('DELETE', 'users', $id, $logUser, null);
         } catch (\Throwable $e) {
@@ -241,7 +287,7 @@ class Users extends BaseController
     public function toggle($id)
     {
         $user = $this->m->find($id);
-        
+
         if (! $user) {
             return $this->backWithError('User tidak ditemukan.');
         }
@@ -258,6 +304,12 @@ class Users extends BaseController
             return $this->backWithError('Anda tidak bisa menonaktifkan akun yang sedang dipakai.');
         }
 
+        // Proteksi: user lain yang sedang login tidak bisa dinonaktifkan
+        // (mengaktifkan kembali akun yang sudah nonaktif tetap diizinkan)
+        if ($this->toBool($user['is_active']) && $this->isOnline((int) $id)) {
+            return $this->backWithError("User \"{$user['username']}\" sedang login, tidak bisa dinonaktifkan.");
+        }
+
         // Proteksi: status akun Admin hanya boleh diubah oleh Admin
         if ((int) $user['role_id'] === $this->adminRoleId() && ! $this->isLoginAdmin()) {
             return $this->backWithError('Hanya Admin yang dapat mengubah status akun Admin.');
@@ -271,8 +323,8 @@ class Users extends BaseController
         $after = $this->m->find($id);
         if ($after) {
             ActivityLogger::log('TOGGLE', 'users', $id, ['is_active' => $user['is_active'] ?? null], [
-                'is_active' => $after['is_active'],
-                'keterangan' => 'Mengubah status ' . ($after['name'] ?? $after['username'] ?? $id),
+                'is_active'  => $after['is_active'],
+                'keterangan' => 'Mengubah status ' . ($after['full_name'] ?? $after['username'] ?? $id),
             ]);
         }
 
