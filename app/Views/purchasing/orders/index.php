@@ -93,35 +93,73 @@ $shortSOs = $db->query("
         
     </div>
 <?php endif; ?>
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <div class="text-muted small"><?= esc($total) ?> PO ditemukan</div>
-    <a href="<?= site_url('purchasing/orders/new') ?>" class="btn btn-primary">
-        <i class="bi bi-plus-lg me-1"></i>Buat PO
-    </a>
+
+
+
+<!-- JUMLAH DATA -->
+<div class="mb-3">
+    <span class="text-muted small">
+        <?= esc($total) ?> PO ditemukan
+    </span>
 </div>
 
+<!-- FILTER PURCHASE ORDER -->
 <div class="card mb-3">
-    <div class="card-body">
-        <form method="get" action="<?= site_url('purchasing/orders') ?>" class="row g-2">
-            <div class="col-md-5">
-                <input type="text" name="q" value="<?= esc($search) ?>" class="form-control"
-                       placeholder="Cari nomor PO atau supplier">
+    <div class="card-body p-3">
+        <form method="get"
+              action="<?= site_url('purchasing/orders') ?>"
+              class="row g-2 align-items-center">
+
+            <div class="col-12 col-lg-5">
+                <input
+                    type="text"
+                    name="q"
+                    value="<?= esc($search) ?>"
+                    class="form-control"
+                    placeholder="Cari nomor PO atau supplier..."
+                >
             </div>
-            <div class="col-md-3">
+
+            <div class="col-12 col-lg-3">
                 <select name="status" class="form-select">
                     <option value="">Semua status</option>
+
                     <?php foreach ($statuses as $s): ?>
-                        <option value="<?= esc($s) ?>" <?= $status === $s ? 'selected' : '' ?>><?= esc($s) ?></option>
+                        <option value="<?= esc($s) ?>"
+                            <?= $status === $s ? 'selected' : '' ?>>
+                            <?= esc($s) ?>
+                        </option>
                     <?php endforeach; ?>
+
                 </select>
             </div>
-            <div class="col-md-4 d-flex gap-2">
-                <button class="btn btn-dark"><i class="bi bi-search me-1"></i>Cari</button>
-                <a href="<?= site_url('purchasing/orders') ?>" class="btn btn-outline-secondary">Reset</a>
+
+            <div class="col-12 col-lg-4">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+
+                    <button type="submit" class="btn btn-dark">
+                        <i class="bi bi-search me-1"></i>
+                        Cari
+                    </button>
+
+                    <a href="<?= site_url('purchasing/orders') ?>"
+                       class="btn btn-outline-secondary">
+                        Reset
+                    </a>
+
+                    <a href="<?= site_url('purchasing/orders/new') ?>"
+                       class="btn btn-primary">
+                        <i class="bi bi-plus-lg me-1"></i>
+                        Buat PO
+                    </a>
+
+                </div>
             </div>
+
         </form>
     </div>
 </div>
+
 
 <div class="card">
     <div class="table-responsive">

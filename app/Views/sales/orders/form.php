@@ -24,9 +24,83 @@ $renderOptions = function (string $selected = '') use ($options): string {
 };
 ?>
 
-<div class="page-header">
-    <h1 class="page-title"><?= esc($title) ?></h1>
-</div>
+<style>
+    /* Tombol hapus dibuat mandiri agar tidak bergantung pada Bootstrap/Tabler icon */
+    #items-table th:last-child,
+    #items-table td:last-child {
+        width: 96px !important;
+        min-width: 96px !important;
+        text-align: center !important;
+        vertical-align: middle !important;
+        white-space: nowrap;
+    }
+
+    #items-table .remove-row-btn {
+        appearance: none !important;
+        -webkit-appearance: none !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 7px !important;
+        min-width: 82px !important;
+        height: 36px !important;
+        padding: 0 11px !important;
+        margin: 0 auto !important;
+        color: #C7355E !important;
+        background: #FFF1F5 !important;
+        border: 1px solid #EFBBCB !important;
+        border-radius: 9px !important;
+        font-family: 'Poppins', sans-serif !important;
+        font-size: 10px !important;
+        font-weight: 600 !important;
+        line-height: 1 !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        cursor: pointer !important;
+        position: relative !important;
+        z-index: 2 !important;
+        box-shadow: none !important;
+    }
+
+    #items-table .remove-row-btn svg {
+        display: block !important;
+        width: 15px !important;
+        height: 15px !important;
+        flex: 0 0 15px !important;
+        fill: none !important;
+        stroke: currentColor !important;
+        stroke-width: 1.8 !important;
+        stroke-linecap: round !important;
+        stroke-linejoin: round !important;
+    }
+
+    #items-table .remove-row-btn:hover {
+        color: #FFFFFF !important;
+        background: #CC3A63 !important;
+        border-color: #CC3A63 !important;
+    }
+
+    #items-table .remove-row-btn:focus-visible {
+        outline: 3px solid rgba(204, 58, 99, .2) !important;
+        outline-offset: 2px !important;
+    }
+
+    @media (max-width: 575.98px) {
+        #items-table th:last-child,
+        #items-table td:last-child {
+            width: 58px !important;
+            min-width: 58px !important;
+        }
+        #items-table .remove-row-btn {
+            min-width: 36px !important;
+            width: 36px !important;
+            padding: 0 !important;
+        }
+        #items-table .remove-row-btn .remove-label {
+            display: none !important;
+        }
+    }
+</style>
 
 <?php if (session()->getFlashdata('error')): ?>
     <div class="alert alert-danger"><?= esc(session()->getFlashdata('error')) ?></div>
@@ -89,7 +163,7 @@ $renderOptions = function (string $selected = '') use ($options): string {
                         <th style="width: 12%">Kuantitas</th>
                         <th style="width: 18%">Harga Satuan</th>
                         <th style="width: 18%" class="text-end">Subtotal</th>
-                        <th style="width: 60px"></th>
+                        <th style="width: 90px" class="text-center">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -113,8 +187,14 @@ $renderOptions = function (string $selected = '') use ($options): string {
                             </td>
                             <td class="text-end subtotal-cell">Rp 0</td>
                             <td>
-                                <button type="button" class="btn btn-sm btn-outline-danger remove-row">
-                                    <i class="ti ti-trash"></i>
+                                <button type="button" class="remove-row-btn" onclick="removeSalesOrderItem(this)" aria-label="Hapus item" title="Hapus item">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M4 7h16"></path>
+                                        <path d="M10 11v6M14 11v6"></path>
+                                        <path d="M5 7l1 14h12l1-14"></path>
+                                        <path d="M9 7V4h6v3"></path>
+                                    </svg>
+                                    <span class="remove-label">Hapus</span>
                                 </button>
                             </td>
                         </tr>
@@ -154,8 +234,14 @@ $renderOptions = function (string $selected = '') use ($options): string {
         </td>
         <td class="text-end subtotal-cell">Rp 0</td>
         <td>
-            <button type="button" class="btn btn-sm btn-outline-danger remove-row">
-                <i class="ti ti-trash"></i>
+            <button type="button" class="remove-row-btn" onclick="removeSalesOrderItem(this)" aria-label="Hapus item" title="Hapus item">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 7h16"></path>
+                    <path d="M10 11v6M14 11v6"></path>
+                    <path d="M5 7l1 14h12l1-14"></path>
+                    <path d="M9 7V4h6v3"></path>
+                </svg>
+                <span class="remove-label">Hapus</span>
             </button>
         </td>
     </tr>
@@ -315,19 +401,24 @@ $renderOptions = function (string $selected = '') use ($options): string {
         if(currentEditingRow) currentEditingRow.querySelector('.price-input').value = previousPrices[currentEditingRow.rowIndex];
     });
 
-    table.addEventListener('click', e => {
-        if (e.target.closest('.remove-row')) {
-            const row = e.target.closest('.item-row');
-            if (table.querySelectorAll('.item-row').length > 1) {
-                row.remove();
-                recalcTotal();
-            }
-        }
-    });
+    // Fungsi hapus dipanggil langsung dari tombol (onclick), sehingga
+    // tidak bergantung pada event delegation atau icon library.
+    window.removeSalesOrderItem = function (button) {
+        const targetTable = document.getElementById('items-table');
+        if (!targetTable || !button) return;
+
+        const row = button.closest('tr.item-row');
+        if (!row || !targetTable.contains(row)) return;
+
+        row.remove();
+        recalcTotal();
+    };
 
     document.getElementById('add-row').addEventListener('click', () => {
         const tpl = document.getElementById('row-template').content.cloneNode(true);
         table.querySelector('tbody').appendChild(tpl);
+        const newRow = table.querySelector('tbody .item-row:last-child');
+        if (newRow) updateRow(newRow);
     });
 
     table.querySelectorAll('.item-row').forEach(updateRow);
