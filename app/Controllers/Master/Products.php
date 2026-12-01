@@ -27,7 +27,8 @@ class Products extends BaseController
     public function index()
     {
         $rows = $this->m
-            ->select('products.*, categories.name AS category_name, units.name AS unit_name')
+            ->select("products.*, categories.name AS category_name, units.name AS unit_name,
+                COALESCE((SELECT SUM(sm.quantity_change) FROM stock_movements sm WHERE sm.product_id = products.id), 0) AS total_stock")
             ->join('categories', 'categories.id = products.category_id')
             ->join('units', 'units.id = products.unit_id', 'left')
             ->orderBy('products.code')
@@ -37,14 +38,32 @@ class Products extends BaseController
             $r['is_active'] = in_array($r['is_active'], [true, 't', 'true', 1, '1'], true);
         }
 
+        // Rincian varian/merek per produk (diambil dari mutasi stok): [product_id => [[variant, qty], ...]]
+        $variants = [];
+        $vrows = \Config\Database::connect()->query("
+            SELECT product_id, TRIM(variant) AS variant, SUM(quantity_change) AS qty
+            FROM stock_movements
+            WHERE variant IS NOT NULL AND TRIM(variant) <> ''
+            GROUP BY product_id, TRIM(variant)
+            ORDER BY TRIM(variant)
+        ")->getResultArray();
+        foreach ($vrows as $v) {
+            $variants[$v['product_id']][] = ['variant' => $v['variant'], 'qty' => (int) $v['qty']];
+        }
+
         $cats  = (new CategoryModel())->where('is_active', true)->orderBy('name')->findAll();
         $units = $this->units->orderBy('name')->findAll();
+
+        $warehouses = \Config\Database::connect()
+            ->query('SELECT id, name FROM warehouses ORDER BY name')->getResultArray();
 
         return view('master/products', [
             'title' => 'Produk',
             'rows'  => $rows,
             'cats'  => $cats,
             'units' => $units,
+            'warehouses' => $warehouses,
+            'variants'   => $variants,
             'newId' => session()->getFlashdata('new_id'),
         ]);
     }
@@ -78,10 +97,47 @@ class Products extends BaseController
             'is_active'      => true,
         ];
 
+        // Stok awal (opsional)
+        $openingStock = (int) $this->request->getPost('opening_stock');
+        $openingWh    = (int) $this->request->getPost('opening_warehouse_id');
+        $openingVar   = trim((string) $this->request->getPost('opening_variant'));
+        if (strpos($openingVar, "'") !== false) {
+            return redirect()->back()->withInput()->with('error', "Varian tidak boleh mengandung petik tunggal (')");
+        }
+        if ($openingStock < 0) {
+            return redirect()->back()->withInput()->with('error', 'Stok awal tidak boleh negatif.');
+        }
+        if ($openingStock > 0 && $openingWh <= 0) {
+            return redirect()->back()->withInput()->with('error', 'Pilih gudang untuk stok awal.');
+        }
+
+        $db = \Config\Database::connect();
+        $db->transStart();
+
         $this->m->insert($data);
         $newId = $this->m->getInsertID();
-        
+
+        if ($openingStock > 0) {
+            $db->table('stock_movements')->insert([
+                'product_id'      => $newId,
+                'variant'         => $openingVar,
+                'warehouse_id'    => $openingWh,
+                'quantity_change' => $openingStock,
+                'reference_type'  => 'OPENING_BALANCE',
+                'reference_id'    => $newId,
+                'reason'          => 'Stok awal produk ' . $code,
+                'created_at'      => date('c'),
+            ]);
+        }
+
+        $db->transComplete();
+        if (! $db->transStatus()) {
+            return redirect()->back()->withInput()->with('error', 'Gagal menyimpan produk / stok awal.');
+        }
+
         // LOG
+        $data['opening_stock']        = $openingStock;
+        $data['opening_warehouse_id'] = $openingWh ?: null;
         ActivityLogger::log('CREATE', 'products', $newId, null, $data);
 
         return redirect()->to(site_url('master/products'))
@@ -242,4 +298,4 @@ class Products extends BaseController
 
         return $dup ? 'Kode produk sudah dipakai' : null;
     }
-}
+}   

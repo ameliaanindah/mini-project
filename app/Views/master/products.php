@@ -74,17 +74,43 @@
 </div>
 
       <!-- BARIS 3: Min Stok, Max Stok, Tombol Tambah -->
-      <div class="col-md-3">
+      <div class="col-md-2">
         <label class="form-label">Min. Stok</label>
         <input type="number" name="min_stock" class="form-control" min="1" step="1" required
                value="<?= esc(old('min_stock', $editId ? '' : '1')) ?>">
       </div>
-      <div class="col-md-3">
+      <div class="col-md-2">
         <label class="form-label">Max. Stok</label>
         <input type="number" name="max_stock" class="form-control" min="1" step="1" required
                value="<?= esc(old('max_stock', $editId ? '' : '1')) ?>">
       </div>
-      
+
+      <!-- STOK AWAL (hanya saat tambah produk baru) -->
+      <div class="col-md-2 opening-stock-field <?= $editId ? 'd-none' : '' ?>">
+        <label class="form-label">Stok Awal</label>
+        <input type="number" name="opening_stock" id="openingStock" class="form-control" min="0" step="1"
+               value="<?= esc(old('opening_stock', '0')) ?>" <?= $editId ? 'disabled' : '' ?>>
+      </div>
+      <div class="col-md-3 opening-stock-field <?= $editId ? 'd-none' : '' ?>">
+        <label class="form-label">Gudang Stok Awal</label>
+        <select name="opening_warehouse_id" id="openingWarehouse" class="form-select" <?= $editId ? 'disabled' : '' ?>>
+          <option value="">Pilih gudang</option>
+          <?php foreach ($warehouses as $w): ?>
+            <option value="<?= $w['id'] ?>" <?= (string) old('opening_warehouse_id') === (string) $w['id'] ? 'selected' : '' ?>>
+              <?= esc($w['name']) ?>
+            </option>
+          <?php endforeach ?>
+        </select>
+      </div>
+      <div class="col-md-3 opening-stock-field <?= $editId ? 'd-none' : '' ?>">
+        <label class="form-label">Varian / Merek <span class="text-secondary">(opsional)</span></label>
+        <input type="text" name="opening_variant" id="openingVariant" class="form-control" maxlength="100"
+               placeholder="mis. Skintific, Wardah" value="<?= esc(old('opening_variant')) ?>" <?= $editId ? 'disabled' : '' ?>>
+      </div>
+      <div class="col-12 opening-stock-field <?= $editId ? 'd-none' : '' ?>">
+        <div class="form-text mt-0">Isi stok awal &gt; 0 jika produk sudah punya barang fisik. Wajib memilih gudang. Tercatat otomatis di Mutasi Stok sebagai "Stok Awal".</div>
+      </div>
+
       <div class="col-md-3 d-flex align-items-end">
         <button id="btnSave" class="btn btn-primary w-100" style="max-width: 250px;">
           <?= $editId ? 'Simpan Perubahan' : 'Tambah Produk' ?>
@@ -107,13 +133,16 @@
             <th>Satuan</th>
             <th class="text-end">Harga beli</th>
             <th class="text-end">Harga jual</th>
+            <th class="text-end">Stok</th>
+            <th class="text-end">Min</th>
+            <th class="text-end">Max</th>
             <th>Status</th>
             <th class="text-end">Aksi</th>
           </tr>
         </thead>
         <tbody>
         <?php if (! $rows): ?>
-          <tr><td colspan="8" class="text-center text-secondary py-4">Belum ada produk</td></tr>
+          <tr><td colspan="11" class="text-center text-secondary py-4">Belum ada produk</td></tr>
         <?php endif ?>
 
         <?php
@@ -133,18 +162,39 @@
         <?php foreach ($rows as $r): ?>
           <tr class="<?= (string) $newId === (string) $r['id'] ? 'row-new' : '' ?>">
             <td class="fw-medium"><?= esc($r['code']) ?></td>
-            <td class="product-name-cell"><?= esc($r['name']) ?></td>
+            <td class="product-name-cell">
+              <?= esc($r['name']) ?>
+              <?php foreach (($variants[$r['id']] ?? []) as $v): ?>
+                <div class="mt-1">
+                  <span class="badge rounded-pill text-bg-light border text-dark fw-normal">
+                    <?= esc($v['variant']) ?> <span class="text-secondary">· stok <?= number_format($v['qty'], 0, ',', '.') ?></span>
+                  </span>
+                </div>
+              <?php endforeach ?>
+            </td>
             <td><?= esc($r['category_name']) ?></td>
             <td><?= esc($r['unit_name']) ?></td>
             <td class="text-end"><?= number_format((float) $r['purchase_price'], 0, ',', '.') ?></td>
             <td class="text-end"><?= number_format((float) $r['selling_price'], 0, ',', '.') ?></td>
+            <?php
+              $stok = (int) ($r['total_stock'] ?? 0);
+              $min  = (int) ($r['min_stock'] ?? 0);
+              $max  = (int) ($r['max_stock'] ?? 0);
+            ?>
+            <td class="text-end fw-semibold"><?= number_format($stok, 0, ',', '.') ?></td>
+            <td class="text-end"><?= number_format($min, 0, ',', '.') ?></td>
+            <td class="text-end"><?= number_format($max, 0, ',', '.') ?></td>
             <td>
-              <?php if (isset($r['stock']) && $r['stock'] <= $r['min_stock']): ?>
-                <span class="badge bg-danger">Stok Menipis (<?= $r['stock'] ?>)</span>
+              <?php if (! $r['is_active']): ?>
+                <span class="badge bg-secondary">Nonaktif</span>
+              <?php elseif ($stok <= 0): ?>
+                <span class="badge bg-danger">Habis</span>
+              <?php elseif ($stok <= $min): ?>
+                <span class="badge bg-warning text-dark">Stok Menipis (<?= $stok ?>)</span>
+              <?php elseif ($max > 0 && $stok > $max): ?>
+                <span class="badge bg-info text-dark">Melebihi Max (<?= $stok ?>)</span>
               <?php else: ?>
-                <span class="badge bg-<?= $r['is_active'] ? 'success' : 'secondary' ?>">
-                  <?= $r['is_active'] ? 'Aktif' : 'Nonaktif' ?>
-                </span>
+                <span class="badge bg-success">Aktif</span>
               <?php endif ?>
             </td>
             <td class="text-end text-nowrap">
@@ -222,4 +272,19 @@
   </div>
 </div>
 <?= $this->include('master/_crud_script') ?>
-<?= $this->endSection() ?>  
+<script>
+// Stok awal hanya untuk produk baru: sembunyikan & nonaktifkan saat mode edit
+(function () {
+  const fields = document.querySelectorAll('.opening-stock-field');
+  const inputs = document.querySelectorAll('#openingStock, #openingWarehouse, #openingVariant');
+  const setEdit = (on) => {
+    fields.forEach(el => el.classList.toggle('d-none', on));
+    inputs.forEach(el => { el.disabled = on; });
+  };
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('.btn-edit')) setEdit(true);
+    if (e.target.closest('#btnCancel')) setEdit(false);
+  });
+})();
+</script>
+<?= $this->endSection() ?>

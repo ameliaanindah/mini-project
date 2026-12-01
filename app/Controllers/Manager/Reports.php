@@ -63,11 +63,31 @@ class Reports extends BaseController
         $warehouseId = (int) $this->request->getGet('warehouse_id') ?: null;
         $type        = $this->request->getGet('type') ?: null;
 
+        $balances = $this->report->stockBalances($warehouseId);
+        $products = $this->report->products();
+
+        // Filter produk juga berlaku untuk tabel "Stok Saat Ini"
+        if ($productId) {
+            $codes = [];
+            foreach ($products as $p) {
+                if ((int) $p['id'] === $productId) {
+                    $codes[] = $p['code'];
+                }
+            }
+            $balances = array_values(array_filter(
+                $balances,
+                static fn ($b) => in_array($b['code'], $codes, true)
+            ));
+        }
+        [$groups, $stockSummary] = $this->buildStockGroups($balances, $warehouseId);
+
         return view('manager/reports/stock', [
             'title'        => 'Laporan Stok',
-            'balances'     => $this->report->stockBalances($warehouseId),
+            'balances'     => $balances,
+            'groups'       => $groups,
+            'stockSummary' => $stockSummary,
             'movements'    => $this->report->movements($from, $to, $productId, $type, $warehouseId),
-            'products'     => $this->report->products(),
+            'products'     => $products,
             'warehouses'   => $this->report->warehouses(),
             'from'         => $from,
             'to'           => $to,
@@ -75,6 +95,97 @@ class Reports extends BaseController
             'warehouse_id' => $warehouseId,
             'type'         => $type,
         ]);
+    }
+
+    /**
+     * Kelompokkan stok per nama produk (beberapa kode dengan nama sama jadi satu baris),
+     * lengkap dengan lokasi gudang, varian/merek, min/max dan status.
+     */
+    private function buildStockGroups(array $balances, ?int $warehouseId): array
+    {
+        $db = db_connect();
+
+        // Min/Max per kode produk
+        $meta = [];
+        foreach ($db->query('SELECT code, min_stock, max_stock FROM products')->getResultArray() as $r) {
+            $meta[$r['code']] = ['min' => (int) $r['min_stock'], 'max' => (int) $r['max_stock']];
+        }
+
+        // Lokasi stok per kode -> varian -> gudang
+        $sql = "
+            SELECT p.code,
+                   COALESCE(TRIM(sm.variant), '') AS variant,
+                   COALESCE(w.name, 'Tanpa Gudang') AS gudang,
+                   SUM(sm.quantity_change) AS qty
+            FROM stock_movements sm
+            JOIN products p ON p.id = sm.product_id
+            LEFT JOIN warehouses w ON w.id = sm.warehouse_id
+        ";
+        $bind = [];
+        if ($warehouseId) {
+            $sql  .= ' WHERE sm.warehouse_id = ? ';
+            $bind[] = $warehouseId;
+        }
+        $sql .= " GROUP BY p.code, COALESCE(TRIM(sm.variant), ''), w.name
+                  HAVING SUM(sm.quantity_change) <> 0
+                  ORDER BY COALESCE(TRIM(sm.variant), ''), w.name";
+
+        $loc = [];
+        foreach ($db->query($sql, $bind)->getResultArray() as $r) {
+            $loc[$r['code']][$r['variant']][] = ['gudang' => $r['gudang'], 'qty' => (int) $r['qty']];
+        }
+
+        $groups  = [];
+        $summary = ['products' => 0, 'codes' => 0, 'habis' => 0, 'menipis' => 0, 'berlebih' => 0];
+
+        foreach ($balances as $b) {
+            $key   = mb_strtolower(trim((string) $b['name']));
+            $stock = (int) $b['stock'];
+            $min   = $meta[$b['code']]['min'] ?? 0;
+            $max   = $meta[$b['code']]['max'] ?? 0;
+            $unit  = (string) ($b['unit'] ?? '');
+
+            $status = 'aman';
+            if ($stock <= 0) {
+                $status = 'habis';
+            } elseif ($stock <= $min) {
+                $status = 'menipis';
+            } elseif ($max > 0 && $stock > $max) {
+                $status = 'berlebih';
+            }
+
+            $item = [
+                'code' => $b['code'], 'unit' => $unit, 'stock' => $stock,
+                'min' => $min, 'max' => $max, 'status' => $status,
+                'loc' => $loc[$b['code']] ?? [],
+            ];
+
+            if (! isset($groups[$key])) {
+                $groups[$key] = [
+                    'name' => $b['name'], 'category' => $b['category_name'] ?? '-',
+                    'items' => [], 'totals' => [], 'wh' => [],
+                    'counts' => ['habis' => 0, 'menipis' => 0, 'berlebih' => 0],
+                ];
+            }
+            $g = &$groups[$key];
+            $g['items'][] = $item;
+            $g['totals'][$unit] = ($g['totals'][$unit] ?? 0) + $stock;
+            foreach ($item['loc'] as $locRows) {
+                foreach ($locRows as $l) {
+                    $g['wh'][$l['gudang']][$unit] = ($g['wh'][$l['gudang']][$unit] ?? 0) + $l['qty'];
+                }
+            }
+            if (isset($g['counts'][$status])) {
+                $g['counts'][$status]++;
+                $summary[$status]++;
+            }
+            $summary['codes']++;
+            unset($g);
+        }
+
+        $summary['products'] = count($groups);
+
+        return [array_values($groups), $summary];
     }
 
     /** Periode dari query string. Default: tanggal 1 bulan ini sampai hari ini. */

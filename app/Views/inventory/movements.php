@@ -50,6 +50,7 @@
                     <th>Tanggal</th>
                     <th>Produk</th>
                     <th>Gudang</th>
+                    <th class="text-end" style="width: 100px;">Stok Awal</th>
                     <th class="text-end" style="width: 100px;">Masuk (IN)</th>
                     <th class="text-end" style="width: 100px;">Keluar (OUT)</th>
                     <th class="text-end" style="width: 120px;">Saldo Akhir</th>
@@ -58,7 +59,7 @@
             </thead>
             <tbody>
                 <?php if (! $rows): ?>
-                    <tr><td colspan="7" class="text-center text-muted py-4">Tidak ada data mutasi untuk filter ini.</td></tr>
+                    <tr><td colspan="8" class="text-center text-muted py-4">Tidak ada data mutasi untuk filter ini.</td></tr>
                 <?php endif; ?>
                 
                 <?php foreach ($rows as $r): ?>
@@ -69,6 +70,7 @@
 
                     // Format keterangan
                     $jenis = match ($r['reference_type']) {
+                        'OPENING_BALANCE' => 'Stok Awal Produk',
                         'GOODS_RECEIPT' => 'Penerimaan Barang',
                         'DELIVERY'      => $isIn ? 'Batal Pengiriman' : 'Pengiriman',
                         'sales_order'   => $isIn ? 'Lepas Pesanan SO' : 'Pesanan SO',
@@ -87,6 +89,11 @@
                         <td><?= esc(trim($r['produk'] . ' ' . $r['variant'])) ?></td>
                         <td><?= esc($r['gudang'] ?? '-') ?></td>
                         
+                        <!-- KOLOM STOK AWAL -->
+                        <td class="text-end text-secondary">
+                            <?= number_format((int) $r['stok_awal']) ?>
+                        </td>
+
                         <!-- KOLOM IN -->
                         <td class="text-end fw-bold text-success">
                             <?= $isIn ? number_format($qty) : '0' ?>

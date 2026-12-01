@@ -33,7 +33,7 @@
         </select>
       </div>
       <div class="col-md-3">
-        <label class="form-label">Produk (mutasi)</label>
+        <label class="form-label">Produk</label>
         <select name="product_id" class="form-select">
           <option value="">Semua</option>
           <?php foreach ($products as $p): ?>
@@ -60,58 +60,176 @@
   </div>
 </div>
 
+<?php
+  $statusBadge = static function (string $st): string {
+      return match ($st) {
+          'habis'    => '<span class="badge text-bg-danger">Habis</span>',
+          'menipis'  => '<span class="badge text-bg-warning">Menipis</span>',
+          'berlebih' => '<span class="badge text-bg-info">Melebihi Max</span>',
+          default    => '<span class="badge text-bg-success">Aman</span>',
+      };
+  };
+  // [unit => qty] -> "7 Tube · 0 Botol"
+  $fmtTotals = static function (array $t): string {
+      $out = [];
+      foreach ($t as $unit => $q) { $out[] = number_format((int) $q, 0, ',', '.') . ' ' . esc($unit); }
+      return implode(' · ', $out);
+  };
+  $whBadge = static fn (string $g, string $val): string =>
+      '<span class="badge text-bg-light border text-dark fw-normal me-1 mb-1">' . esc($g) . ': <b>' . $val . '</b></span>';
+?>
+<style>
+  .grp-row{ cursor:pointer; }
+  .grp-row .chev{ transition: transform .15s; display:inline-block; }
+  .grp-row.open .chev{ transform: rotate(90deg); }
+  .child-row td{ background:#FAF7F8 !important; border-top:0; }
+  .child-row td:first-child{ padding-left:2.2rem; }
+</style>
+
 <div class="card stat-card mb-3">
   <div class="card-body">
-    <h6 class="fw-semibold text-erp-brown mb-3">
-      Stok Saat Ini per Produk
-      <?php if ($warehouse_id && ! empty($whCols)): ?>
-        <span class="text-muted fw-normal">(<?= esc($whCols[0]['name']) ?>)</span>
-      <?php endif; ?>
-    </h6>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <h6 class="fw-semibold text-erp-brown mb-0">
+        Stok Saat Ini per Produk
+        <?php if ($warehouse_id && ! empty($whCols)): ?>
+          <span class="text-muted fw-normal">(<?= esc($whCols[0]['name']) ?>)</span>
+        <?php endif; ?>
+      </h6>
+      <div class="d-flex flex-wrap gap-2 small">
+        <span class="badge text-bg-light border text-dark"><?= $stockSummary['products'] ?> produk · <?= $stockSummary['codes'] ?> kode</span>
+        <span class="badge text-bg-danger"><?= $stockSummary['habis'] ?> habis</span>
+        <span class="badge text-bg-warning"><?= $stockSummary['menipis'] ?> menipis</span>
+        <span class="badge text-bg-info"><?= $stockSummary['berlebih'] ?> melebihi max</span>
+        <button type="button" class="btn btn-sm btn-outline-secondary py-0" id="btnToggleAll">Buka semua</button>
+      </div>
+    </div>
+
     <div class="table-responsive">
       <table class="table table-hover align-middle mb-0">
         <thead>
           <tr>
-            <th>Kode</th>
             <th>Produk</th>
             <th>Kategori</th>
-            <?php foreach ($whCols as $w): ?>
-              <th class="text-end"><?= esc($w['name']) ?></th>
-            <?php endforeach; ?>
-            <?php if (! $warehouse_id && $hasUnassigned): ?>
-              <th class="text-end">Tanpa Gudang</th>
-            <?php endif; ?>
-            <th class="text-end"><?= $warehouse_id ? 'Stok' : 'Total' ?></th>
+            <th>Stok per Gudang</th>
+            <th class="text-end">Total</th>
+            <th class="text-end">Min</th>
+            <th class="text-end">Max</th>
+            <th>Status</th>
           </tr>
         </thead>
         <tbody>
-          <?php if (empty($balances)): ?>
-            <tr><td colspan="<?= 4 + count($whCols) ?>" class="text-center text-secondary py-4">Belum ada produk.</td></tr>
+          <?php if (empty($groups)): ?>
+            <tr><td colspan="7" class="text-center text-secondary py-4">Tidak ada produk untuk filter ini.</td></tr>
           <?php endif; ?>
-          <?php foreach ($balances as $b): ?>
-            <tr>
-              <td class="fw-medium"><?= esc($b['code']) ?></td>
-              <td><?= esc($b['name']) ?></td>
-              <td><?= esc($b['category_name'] ?? '-') ?></td>
-              <?php foreach ($whCols as $w): ?>
-                <td class="text-end"><?= (int) ($b['by_wh'][$w['id']] ?? 0) ?></td>
+
+          <?php foreach ($groups as $gi => $g): ?>
+            <?php $multi = count($g['items']) > 1; $one = $g['items'][0]; ?>
+
+            <?php if (! $multi): ?>
+              <!-- Produk dengan 1 kode: satu baris lengkap -->
+              <tr>
+                <td>
+                  <div class="fw-medium"><?= esc($g['name']) ?></div>
+                  <span class="badge text-bg-light border text-dark fw-normal"><?= esc($one['code']) ?></span>
+                </td>
+                <td><?= esc($g['category']) ?></td>
+                <td>
+                  <?php if (! $one['loc']): ?><span class="text-secondary">—</span><?php endif; ?>
+                  <?php foreach ($one['loc'] as $variant => $locs): ?>
+                    <div>
+                      <?php if ((string) $variant !== ''): ?><b class="small"><?= esc($variant) ?></b> <?php endif; ?>
+                      <?php foreach ($locs as $l): ?><?= $whBadge($l['gudang'], number_format($l['qty'], 0, ',', '.')) ?><?php endforeach; ?>
+                    </div>
+                  <?php endforeach; ?>
+                </td>
+                <td class="text-end fw-semibold"><?= $fmtTotals($g['totals']) ?></td>
+                <td class="text-end"><?= $one['min'] ?></td>
+                <td class="text-end"><?= $one['max'] ?></td>
+                <td><?= $statusBadge($one['status']) ?></td>
+              </tr>
+
+            <?php else: ?>
+              <!-- Beberapa kode, nama sama: baris ringkasan + rincian per kode -->
+              <tr class="grp-row" data-g="<?= $gi ?>">
+                <td>
+                  <div class="fw-medium"><i class="bi bi-chevron-right chev me-1"></i><?= esc($g['name']) ?></div>
+                  <?php foreach ($g['items'] as $it): ?>
+                    <span class="badge text-bg-light border text-dark fw-normal"><?= esc($it['code']) ?></span>
+                  <?php endforeach; ?>
+                </td>
+                <td><?= esc($g['category']) ?></td>
+                <td>
+                  <?php $any = false; foreach ($g['wh'] as $gudang => $byUnit):
+                      $parts = [];
+                      foreach ($byUnit as $unit => $q) { if ($q !== 0) $parts[] = number_format($q, 0, ',', '.') . ' ' . esc($unit); }
+                      if (! $parts) continue; $any = true; ?>
+                    <?= $whBadge((string) $gudang, implode(' · ', $parts)) ?>
+                  <?php endforeach; ?>
+                  <?php if (! $any): ?><span class="text-secondary">—</span><?php endif; ?>
+                </td>
+                <td class="text-end fw-semibold"><?= $fmtTotals($g['totals']) ?></td>
+                <td class="text-end text-secondary">—</td>
+                <td class="text-end text-secondary">—</td>
+                <td>
+                  <?php $c = $g['counts']; ?>
+                  <?php if ($c['habis'] === count($g['items'])): ?>
+                    <span class="badge text-bg-danger">Habis</span>
+                  <?php elseif (! $c['habis'] && ! $c['menipis'] && ! $c['berlebih']): ?>
+                    <span class="badge text-bg-success">Aman</span>
+                  <?php else: ?>
+                    <?php if ($c['habis']): ?><span class="badge text-bg-danger"><?= $c['habis'] ?> kode habis</span><?php endif; ?>
+                    <?php if ($c['menipis']): ?><span class="badge text-bg-warning"><?= $c['menipis'] ?> menipis</span><?php endif; ?>
+                    <?php if ($c['berlebih']): ?><span class="badge text-bg-info"><?= $c['berlebih'] ?> melebihi max</span><?php endif; ?>
+                  <?php endif; ?>
+                </td>
+              </tr>
+
+              <?php foreach ($g['items'] as $it): ?>
+                <tr class="child-row d-none" data-child="<?= $gi ?>">
+                  <td><span class="fw-medium"><?= esc($it['code']) ?></span> <span class="text-secondary small">(<?= esc($it['unit']) ?>)</span></td>
+                  <td></td>
+                  <td>
+                    <?php if (! $it['loc']): ?><span class="text-secondary">—</span><?php endif; ?>
+                    <?php foreach ($it['loc'] as $variant => $locs): ?>
+                      <div>
+                        <?php if ((string) $variant !== ''): ?><b class="small"><?= esc($variant) ?></b> <?php endif; ?>
+                        <?php foreach ($locs as $l): ?><?= $whBadge($l['gudang'], number_format($l['qty'], 0, ',', '.')) ?><?php endforeach; ?>
+                      </div>
+                    <?php endforeach; ?>
+                  </td>
+                  <td class="text-end fw-semibold"><?= number_format($it['stock'], 0, ',', '.') ?> <?= esc($it['unit']) ?></td>
+                  <td class="text-end"><?= $it['min'] ?></td>
+                  <td class="text-end"><?= $it['max'] ?></td>
+                  <td><?= $statusBadge($it['status']) ?></td>
+                </tr>
               <?php endforeach; ?>
-              <?php if (! $warehouse_id && $hasUnassigned): ?>
-                <td class="text-end"><?= (int) $b['unassigned'] ?></td>
-              <?php endif; ?>
-              <td class="text-end fw-semibold">
-                <?= (int) $b['stock'] ?> <?= esc($b['unit']) ?>
-                <?php if ((int) $b['stock'] <= 0): ?>
-                  <span class="badge text-bg-danger ms-1">Habis</span>
-                <?php endif; ?>
-              </td>
-            </tr>
+            <?php endif; ?>
           <?php endforeach; ?>
         </tbody>
       </table>
     </div>
+    <small class="text-muted d-block mt-2">Tabel ini menampilkan stok saat ini (filter Gudang dan Produk berlaku; filter tanggal dan jenis mutasi hanya untuk Histori Mutasi di bawah). Produk dengan nama sama tetapi kode berbeda digabung dalam satu baris; klik baris untuk melihat rincian per kode. Total dihitung per satuan.</small>
   </div>
 </div>
+
+<script>
+(function () {
+  const setOpen = (row, open) => {
+    row.classList.toggle('open', open);
+    document.querySelectorAll('[data-child="' + row.dataset.g + '"]').forEach(r => r.classList.toggle('d-none', !open));
+  };
+  document.querySelectorAll('.grp-row').forEach(row => {
+    row.addEventListener('click', () => setOpen(row, !row.classList.contains('open')));
+  });
+  const btn = document.getElementById('btnToggleAll');
+  let allOpen = false;
+  if (btn) btn.addEventListener('click', () => {
+    allOpen = !allOpen;
+    document.querySelectorAll('.grp-row').forEach(r => setOpen(r, allOpen));
+    btn.textContent = allOpen ? 'Tutup semua' : 'Buka semua';
+  });
+})();
+</script>
 
 <div class="card stat-card">
   <div class="card-body">

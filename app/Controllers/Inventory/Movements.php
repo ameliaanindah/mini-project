@@ -22,8 +22,9 @@ class Movements extends BaseController
         $productId   = (int) $this->request->getGet('product_id');
         $warehouseId = (int) $this->request->getGet('warehouse_id');
 
-        $where = '1=1'; 
-$bind  = [];
+        // Filter tanggal (berdasarkan waktu Jakarta). Saldo tetap dihitung dari seluruh riwayat.
+        $where = 'm.waktu::date BETWEEN ? AND ?';
+        $bind  = [$from, $to];
         
         if ($productId) {
             $where .= ' AND m.product_id = ?';
@@ -39,7 +40,8 @@ $bind  = [];
             SELECT m.*, p.name AS produk, w.name AS gudang, u_so.so_number,
                    d.delivery_number, d_so.so_number AS so_delivery,
                    m.quantity_change AS qty_in_out,
-                   m.saldo
+                   m.saldo,
+                   (m.saldo - m.quantity_change) AS stok_awal
             FROM (
                 SELECT id, product_id, variant, warehouse_id, quantity_change,
                        reference_type, reference_id, reason,
