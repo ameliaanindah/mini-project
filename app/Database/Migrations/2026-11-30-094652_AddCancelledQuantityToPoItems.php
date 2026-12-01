@@ -22,7 +22,7 @@ class AddCancelledQuantityToPoItems extends Migration
             ]
         ]);
     }
-
+    // menambahkan kolom cancelled_quantity dan cancel_reason pada tabel purchase_order_items untuk mencatat jumlah item yang dibatalkan dan alasan pembatalannya.
     public function down()
     {
         $this->forge->dropColumn('purchase_order_items', ['cancelled_quantity', 'cancel_reason']);
