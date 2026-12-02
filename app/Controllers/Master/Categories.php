@@ -37,8 +37,16 @@ class Categories extends BaseController
             return redirect()->to('master/categories')->withInput()->with('error', $err);
         }
 
-        $id = $this->m->insert($data);
-        
+        try {
+            $id = $this->m->insert($data);
+        } catch (\Throwable $e) {
+            // Jaring pengaman: unique index database menolak duplikat
+            if (str_contains(strtolower($e->getMessage()), 'duplicate')) {
+                return redirect()->to('master/categories')->withInput()->with('error', 'Nama kategori sudah ada');
+            }
+            throw $e;
+        }
+
         // LOG
         ActivityLogger::log('CREATE', 'categories', $id, null, $data);
 
@@ -60,8 +68,16 @@ class Categories extends BaseController
         }
 
         $data['updated_at'] = date('c');
-        $this->m->update($id, $data);
-        
+
+        try {
+            $this->m->update($id, $data);
+        } catch (\Throwable $e) {
+            if (str_contains(strtolower($e->getMessage()), 'duplicate')) {
+                return redirect()->to('master/categories')->withInput()->with('error', 'Nama kategori sudah ada');
+            }
+            throw $e;
+        }
+
         // LOG
         ActivityLogger::log('UPDATE', 'categories', $id, $oldData, $data);
 
@@ -111,38 +127,76 @@ class Categories extends BaseController
         return redirect()->to('master/categories')->with('success', 'Status kategori diubah')->with('new_id', $id);
     }
 
+    /**
+     * Ambil input dan rapikan: trim dan spasi ganda jadi satu spasi.
+     */
     private function clean(): array
     {
         $in = $this->request->getPost(['name', 'description', 'code_prefix']);
 
+        $tidy = static fn ($s) => trim(preg_replace('/\s+/', ' ', (string) $s));
+
         return [
-            'name'        => trim((string) $in['name']),
-            'description' => trim((string) $in['description']) ?: null,
+            'name'        => $tidy($in['name']),
+            'description' => $tidy($in['description']) ?: null,
             'code_prefix' => strtoupper(trim((string) $in['code_prefix'])) ?: null,
         ];
     }
 
+    /**
+     * Kunci pembanding duplikat: huruf kecil, hanya a-z dan 0-9.
+     * "Day Cream", "day-cream", "DayCream" semuanya jadi "daycream".
+     * Harus sama dengan ekspresi regexp_replace di query pada check().
+     */
+    private function normKey(?string $s): string
+    {
+        return preg_replace('/[^a-z0-9]/', '', mb_strtolower(trim((string) $s)));
+    }
+
     private function check(array $data, ?int $ignoreId): ?string
     {
+        // 1) Format: hanya huruf, angka, dan spasi. Karakter lain ditolak.
         if (! $this->validateData($data, [
-            'name'        => "required|max_length[100]|regex_match[/^[^']+$/]",
-            'description' => "permit_empty|max_length[255]|regex_match[/^[^']+$/]",
+            'name'        => 'required|max_length[100]|regex_match[/^[A-Za-z ]+$/]',
+            'description' => 'permit_empty|max_length[255]|regex_match[/^[A-Za-z0-9 ]+$/]',
             'code_prefix' => 'permit_empty|max_length[10]|alpha_numeric',
         ], [
-            'name' => ['regex_match' => "Karakter petik tunggal (') tidak diperbolehkan."],
-            'description' => ['regex_match' => "Karakter petik tunggal (') tidak diperbolehkan."],
+            'name' => ['regex_match' => 'Nama hanya boleh berisi huruf dan spasi (tanpa angka atau simbol).'],
+            'description' => ['regex_match' => 'Deskripsi hanya boleh berisi huruf, angka, dan spasi.'],
         ])) {
             return implode(' ', $this->validator->getErrors());
         }
 
         $db = \Config\Database::connect();
 
-        $dupName = $db->query('SELECT 1 FROM categories WHERE lower(name) = lower(?) AND id <> ?', [$data['name'], $ignoreId ?? 0])->getRow();
-        if ($dupName) return 'Nama kategori sudah ada';
+        // 2) Duplikat nama: bandingkan versi ternormalisasi (abaikan spasi dan huruf besar/kecil)
+        $nameKey = $this->normKey($data['name']);
+        if ($nameKey === '') {
+            return 'Nama kategori harus mengandung huruf atau angka';
+        }
 
+        $dupName = $db->query(
+            "SELECT name FROM categories
+             WHERE regexp_replace(lower(name), '[^a-z0-9]', '', 'g') = ? AND id <> ?
+             LIMIT 1",
+            [$nameKey, $ignoreId ?? 0]
+        )->getRow();
+        if ($dupName) {
+            return 'Nama kategori sudah ada (mirip dengan "' . $dupName->name . '")';
+        }
+
+        // 3) Duplikat deskripsi: aturan yang sama
         if (!empty($data['description'])) {
-            $dupDesc = $db->query('SELECT 1 FROM categories WHERE lower(description) = lower(?) AND id <> ?', [$data['description'], $ignoreId ?? 0])->getRow();
-            if ($dupDesc) return 'Deskripsi kategori sudah ada (harus unique)';
+            $descKey = $this->normKey($data['description']);
+            if ($descKey !== '') {
+                $dupDesc = $db->query(
+                    "SELECT 1 FROM categories
+                     WHERE regexp_replace(lower(description), '[^a-z0-9]', '', 'g') = ? AND id <> ?
+                     LIMIT 1",
+                    [$descKey, $ignoreId ?? 0]
+                )->getRow();
+                if ($dupDesc) return 'Deskripsi kategori sudah ada (harus unique)';
+            }
         }
 
         return null;
