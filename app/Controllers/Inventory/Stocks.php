@@ -17,11 +17,14 @@ class Stocks extends BaseController
         $warehouseId = $this->request->getGet('warehouse_id');
 
         // Nama produk ditambah varian (notes), supaya view lama tidak perlu diubah
+        // min_stock & max_stock diambil dari produk untuk status Perlu PO / Berlebih
         $sql = "
             SELECT
                 p.code AS product_code,
                 p.name || CASE WHEN sm.variant <> '' THEN ' (' || sm.variant || ')' ELSE '' END AS product_name,
                 p.unit_id,
+                p.min_stock,
+                p.max_stock,
                 w.name AS warehouse_name,
                 COALESCE(SUM(sm.quantity_change), 0) AS current_stock
             FROM
@@ -41,7 +44,8 @@ class Stocks extends BaseController
 
         $sql .= "
             GROUP BY
-                p.id, p.code, p.name, p.unit_id, w.id, w.name, sm.variant
+                p.id, p.code, p.name, p.unit_id, p.min_stock, p.max_stock,
+                w.id, w.name, sm.variant
             ORDER BY
                 p.name ASC, sm.variant ASC, w.name ASC
         ";
@@ -51,10 +55,10 @@ class Stocks extends BaseController
         $warehouses = (new WarehouseModel())->where('is_active', true)->orderBy('name')->findAll();
 
         return view('inventory/stocks/index', [
-            'title'         => 'Stok Gudang Saat Ini',
-            'rows'          => $rows,
-            'warehouses'    => $warehouses,
-            'warehouseId'   => $warehouseId,
+            'title'       => 'Stok Gudang Saat Ini',
+            'rows'        => $rows,
+            'warehouses'  => $warehouses,
+            'warehouseId' => $warehouseId,
         ]);
     }
 }

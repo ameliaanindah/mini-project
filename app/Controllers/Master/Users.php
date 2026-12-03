@@ -113,14 +113,16 @@ class Users extends BaseController
     {
         // Validasi dengan minimal password 8 karakter
         if (! $this->validate([
-            'username'  => "required|is_unique[users.username]|regex_match[/^[^']+$/]",
-            'full_name' => "required|regex_match[/^[^']+$/]",
-            'role_id'   => 'required|is_natural_no_zero',
-            'password'  => 'required|min_length[8]',
+            'username'   => "required|is_unique[users.username]|regex_match[/^[^']+$/]",
+            'full_name'  => "required|regex_match[/^[^']+$/]",
+            'role_id'    => 'required|is_natural_no_zero',
+            'password'   => 'required|min_length[8]',
+            'expires_at' => 'permit_empty|valid_date[Y-m-d]', // TAMBAHAN
         ], [
-            'username'  => ['regex_match' => "Username tidak boleh mengandung petik tunggal (')"],
-            'full_name' => ['regex_match' => "Nama tidak boleh mengandung petik tunggal (')"],
-            'password'  => ['min_length' => 'Password minimal 8 karakter.'],
+            'username'   => ['regex_match' => "Username tidak boleh mengandung petik tunggal (')"],
+            'full_name'  => ['regex_match' => "Nama tidak boleh mengandung petik tunggal (')"],
+            'password'   => ['min_length' => 'Password minimal 8 karakter.'],
+            'expires_at' => ['valid_date' => 'Format tanggal kedaluwarsa tidak valid.'], // TAMBAHAN
         ])) {
             return redirect()->back()->withInput()->with('error', implode(' ', $this->validator->getErrors()));
         }
@@ -130,12 +132,25 @@ class Users extends BaseController
             return $this->backWithError('Hanya Admin yang dapat menambah akun Admin.');
         }
 
+        // TAMBAHAN: masa berlaku akun, kosong berarti tanpa batas
+        $expiresAt = $this->request->getPost('expires_at') ?: null;
+
+        // TAMBAHAN: role Admin permanen, tidak ada masa berlaku
+        if ((int) $this->request->getPost('role_id') === $this->adminRoleId()) {
+            $expiresAt = null;
+        }
+
+        if ($expiresAt !== null && $expiresAt < date('Y-m-d')) {
+            return $this->backWithError('Tanggal kedaluwarsa tidak boleh di masa lalu.');
+        }
+
         $data = [
             'username'      => $this->request->getPost('username'),
             'full_name'     => $this->request->getPost('full_name'),
             'role_id'       => $this->request->getPost('role_id'),
             'password_hash' => password_hash($this->request->getPost('password'), PASSWORD_DEFAULT),
             'is_active'     => true,
+            'expires_at'    => $expiresAt, // TAMBAHAN
         ];
 
         $this->m->save($data);
@@ -170,8 +185,9 @@ class Users extends BaseController
         }
 
         $rules = [
-            'username'  => "required|is_unique[users.username,id,{$id}]|regex_match[/^[^']+$/]",
-            'full_name' => "required|regex_match[/^[^']+$/]",
+            'username'   => "required|is_unique[users.username,id,{$id}]|regex_match[/^[^']+$/]",
+            'full_name'  => "required|regex_match[/^[^']+$/]",
+            'expires_at' => 'permit_empty|valid_date[Y-m-d]', // TAMBAHAN
         ];
 
         // Role akun Admin terkunci, jadi tidak perlu divalidasi
@@ -185,7 +201,8 @@ class Users extends BaseController
         }
 
         if (! $this->validate($rules, [
-            'password' => ['min_length' => 'Password minimal 8 karakter.'],
+            'password'   => ['min_length' => 'Password minimal 8 karakter.'],
+            'expires_at' => ['valid_date' => 'Format tanggal kedaluwarsa tidak valid.'], // TAMBAHAN
         ])) {
             return redirect()->back()->withInput()->with('error', implode(' ', $this->validator->getErrors()));
         }
@@ -198,11 +215,31 @@ class Users extends BaseController
             return $this->backWithError('Role user lain tidak dapat diubah menjadi Admin.');
         }
 
+        // TAMBAHAN: masa berlaku akun, kosong berarti tanpa batas.
+        // Tanggal lampau hanya ditolak jika berbeda dari yang tersimpan, supaya akun
+        // yang sudah kedaluwarsa tetap bisa diedit datanya tanpa mengubah tanggal.
+        $expiresAt = $this->request->getPost('expires_at') ?: null;
+        $oldExpiry = $user['expires_at'] ?? null;
+
+        // TAMBAHAN: role Admin permanen, tidak ada masa berlaku
+        if ($isTargetAdmin) {
+            $expiresAt = null;
+        }
+
+        if (! $isSelf && $expiresAt !== null && $expiresAt < date('Y-m-d') && $expiresAt !== $oldExpiry) {
+            return $this->backWithError('Tanggal kedaluwarsa tidak boleh di masa lalu.');
+        }
+
         $data = [
             'username'  => $this->request->getPost('username'),
             'full_name' => $this->request->getPost('full_name'),
             'role_id'   => $roleId,
         ];
+
+        // TAMBAHAN: masa berlaku akun sendiri tidak bisa diubah (mencegah admin mengunci dirinya)
+        if (! $isSelf) {
+            $data['expires_at'] = $expiresAt;
+        }
 
         if (! empty($password)) {
             $data['password_hash'] = password_hash($password, PASSWORD_DEFAULT);

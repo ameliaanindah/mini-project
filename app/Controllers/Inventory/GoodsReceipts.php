@@ -333,6 +333,7 @@ class GoodsReceipts extends BaseController
 
     public function history()
     {
+        $db      = db_connect();
         $grModel = new GoodsReceiptModel();
 
         $rows = $grModel->select('goods_receipts.*, purchase_orders.po_number, suppliers.name as supplier_name, warehouses.name as warehouse_name, users.full_name as receiver_name')
@@ -343,9 +344,45 @@ class GoodsReceipts extends BaseController
                         ->orderBy('goods_receipts.created_at', 'DESC')
                         ->findAll();
 
+        // Ambil semua item GR sekaligus (satu query, bukan per baris)
+        $grIds = array_column($rows, 'id');
+        $itemsByGr = [];
+
+        if (! empty($grIds)) {
+            $itemRows = $db->table('goods_receipt_items gri')
+                ->select('gri.goods_receipt_id, gri.quantity_received, products.name AS product_name, poi.notes AS variant, units.name AS unit')
+                ->join('purchase_order_items poi', 'poi.id = gri.purchase_order_item_id')
+                ->join('products', 'products.id = poi.product_id', 'left')
+                ->join('units', 'units.id = products.unit_id', 'left')
+                ->whereIn('gri.goods_receipt_id', $grIds)
+                ->orderBy('gri.id', 'ASC')
+                ->get()
+                ->getResultArray();
+
+            foreach ($itemRows as $it) {
+                $name    = $it['product_name'] ?? '-';
+                $variant = trim((string) ($it['variant'] ?? ''));
+                if ($variant !== '') {
+                    $name .= ' (' . $variant . ')';
+                }
+
+                $itemsByGr[$it['goods_receipt_id']][] = [
+                    'name' => $name,
+                    'qty'  => (int) $it['quantity_received'],
+                    'unit' => $it['unit'] ?? '',
+                ];
+            }
+        }
+
+        // Tempel item ke setiap GR, supaya view bisa membacanya sebagai $r['items']
+        foreach ($rows as &$r) {
+            $r['items'] = $itemsByGr[$r['id']] ?? [];
+        }
+        unset($r);
+
         return view('inventory/gr/history', [
             'title' => 'Riwayat Penerimaan Barang',
-            'rows'  => $rows
+            'rows'  => $rows,
         ]);
     }
 }

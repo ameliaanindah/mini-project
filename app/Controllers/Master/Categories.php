@@ -30,6 +30,7 @@ class Categories extends BaseController
         ]);
     }
 
+
     public function store()
     {
         $data = $this->clean();
@@ -168,6 +169,7 @@ class Categories extends BaseController
         }
 
         $db = \Config\Database::connect();
+
 
         // 2) Duplikat nama: bandingkan versi ternormalisasi (abaikan spasi dan huruf besar/kecil)
         $nameKey = $this->normKey($data['name']);

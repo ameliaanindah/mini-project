@@ -242,7 +242,7 @@ foreach ($menuItems as $it) {
         </main>
 
         <footer class="main-footer">
-            <span>© <?= date('Y') ?> Nusantara Mini ERP</span>
+            <span>Ãƒâ€šÃ‚Â© <?= date('Y') ?> Nusantara Mini ERP</span>
             <span>Built for better business management <i class="bi bi-heart-fill"></i></span>
         </footer>
     </div>
@@ -277,5 +277,7 @@ foreach ($menuItems as $it) {
     </script>
 
     <?= $this->renderSection('scripts') ?>
+    <link rel="stylesheet" href="<?= base_url('assets/css/app.css') ?>">
+    <script src="<?= base_url('assets/js/app.js') ?>" defer></script>
 </body>
 </html>

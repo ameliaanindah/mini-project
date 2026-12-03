@@ -112,9 +112,22 @@ $cards = [
 ];
 ?>
 
-<div class="d-flex justify-content-end mb-3">
-    <a href="<?= site_url('sales/orders/new') ?>" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Buat SO</a>
-</div>
+
+<style>
+    .db-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .db-head-title { font-size: 15px; font-weight: 700; color: var(--text); }
+    .db-head-sub { margin-top: 2px; font-size: 11.5px; color: var(--muted); }
+
+    .db-btn-new {
+        display: inline-flex; align-items: center; gap: 8px;
+        padding: 10px 18px; border-radius: 12px;
+        color: #FFFFFF !important; background: var(--grad-brand);
+        font-size: 12px; font-weight: 700; text-decoration: none;
+        box-shadow: 0 6px 16px rgba(204, 58, 99, .25);
+        transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .db-btn-new:hover { color: #FFFFFF !important; transform: translateY(-1px); box-shadow: 0 10px 22px rgba(204, 58, 99, .32); }
+</style>
 
 <div class="row g-3 mb-3">
     <?php foreach ($cards as [$label, $nilai, $icon, $c]): ?>

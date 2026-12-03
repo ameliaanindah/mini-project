@@ -31,6 +31,11 @@ class Auth extends BaseController
             return redirect()->back()->withInput()->with('error', 'Username atau password salah');
         }
 
+        // TAMBAHAN: akun kedaluwarsa tidak bisa login (dicek setelah password benar)
+        if (model(UserModel::class)->isExpired($user)) {
+            return redirect()->back()->withInput()->with('error', 'Akun Anda sudah kedaluwarsa. Hubungi Admin untuk mengaktifkannya kembali.');
+        }
+
         session()->regenerate();
         session()->set([
             'isLoggedIn' => true,
@@ -71,6 +76,12 @@ public function verifyManager()
     if (! in_array($user['is_active'], [true, 't', 'true', 1, '1'], true)) {
         ActivityLogger::log('OTORISASI_GAGAL', 'auth', $user['id'], null, ['username_manajer' => $username, 'pesan' => 'Akun nonaktif']);
         return $this->response->setJSON(['status' => 'error', 'message' => 'Akun ini nonaktif.']);
+    }
+
+    // TAMBAHAN: akun kedaluwarsa tidak bisa memberi otorisasi
+    if ($userModel->isExpired($user)) {
+        ActivityLogger::log('OTORISASI_GAGAL', 'auth', $user['id'], null, ['username_manajer' => $username, 'pesan' => 'Akun kedaluwarsa']);
+        return $this->response->setJSON(['status' => 'error', 'message' => 'Akun ini sudah kedaluwarsa.']);
     }
 
     $role = $roleModel->find($user['role_id']);

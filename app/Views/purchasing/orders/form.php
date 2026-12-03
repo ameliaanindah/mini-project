@@ -15,11 +15,9 @@ $renderRow = function (array $r) use ($products): string {
             <select name="product_id[]" class="form-select product">
                 <option value="">Pilih produk</option>
                 <?php foreach ($products as $p): ?>
-                                        <option value="<?= esc($p['id']) ?>"
+                    <option value="<?= esc($p['id']) ?>"
                             data-price="<?= esc($p['purchase_price']) ?>"
                             data-unit="<?= esc($p['unit']) ?>"
-                            data-unit="<?= esc($p['unit']) ?>"
-data-limit="<?= esc($p['batas'] ?? '') ?>"
                             data-limit="<?= esc($p['batas'] ?? '') ?>"
                             data-max="<?= esc($p['max_stock'] ?? 0) ?>"
                             data-current-stock="<?= esc($p['stock'] ?? 0) ?>"
@@ -104,7 +102,7 @@ data-limit="<?= esc($p['batas'] ?? '') ?>"
                 <thead>
                     <tr>
                         <th>Produk</th>
-                        <th>Catatan Item</th> <!-- Header Baru -->
+                        <th>Catatan Item</th>
                         <th>Kuantitas</th>
                         <th>Harga satuan</th>
                         <th class="text-end">Subtotal</th>
@@ -144,57 +142,89 @@ data-limit="<?= esc($p['batas'] ?? '') ?>"
     <?= $renderRow(['product_id' => '', 'quantity' => 1, 'unit_price' => '', 'item_notes' => '']) ?>
 </template>
 
-<!-- Modal Otorisasi Manajer -->
-<div class="modal fade" id="modalAuthManager" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+<?= $this->endSection() ?>
+
+<?= $this->section('scripts') ?>
+<!-- Modal Otorisasi Manajer (DI LUAR FORM, DI BODY) -->
+<div class="modal fade" id="modalAuthManager" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
   <div class="modal-dialog">
     <div class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title text-danger"><i class="bi bi-shield-lock"></i> Otorisasi Manajer</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" id="btnCloseAuth"></button>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
         <p class="text-muted small">Anda mencoba mengubah harga. Masukkan kredensial Manajer untuk melanjutkan.</p>
         <div class="mb-3">
           <label class="form-label">Username Manajer</label>
-          <input type="text" id="mgr_username" class="form-control">
+          <input type="text" id="mgr_username" class="form-control" autocomplete="off">
         </div>
         <div class="mb-3">
           <label class="form-label">Password Manajer</label>
-          <input type="password" id="mgr_password" class="form-control">
+          <input type="password" id="mgr_password" class="form-control" autocomplete="off">
         </div>
         <div id="auth_error" class="alert alert-danger d-none py-1 px-2 small"></div>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="btnCancelAuth">Batal</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
         <button type="button" class="btn btn-primary" id="btnSubmitAuth">Verifikasi</button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- Script Form PO -->
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+    'use strict';
+
     const tbody   = document.getElementById('itemRows');
     const tpl     = document.getElementById('rowTemplate');
     const totalEl = document.getElementById('grandTotal');
-    if (!tbody) return; 
+    const form    = document.getElementById('poForm');
+    if (!tbody || !form) return;
+
+    // ==== Modal otorisasi (Bootstrap) ====
+    const modalEl   = document.getElementById('modalAuthManager');
+    // Pindah ke body supaya tidak terpengaruh transform/overflow parent
+    if (modalEl.parentElement !== document.body) {
+        document.body.appendChild(modalEl);
+    }
+    const authModal = new bootstrap.Modal(modalEl, { backdrop: 'static', keyboard: false });
+
+    const authError = document.getElementById('auth_error');
 
     const fmt = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
-    let previousPrices = {}; // Menyimpan harga lama sebelum diedit
-    let currentEditingRow = null; // Baris yang sedang diedit
 
+    let pendingInput = null;   // input price yang menunggu verifikasi
+    let pendingValue = null;   // nilai baru yang akan diterapkan jika sukses
+    let isVerifying  = false;
+
+    // ===========================
+    // Harga asli per baris
+    // ===========================
+    function markOriginalPrice(input) {
+        if (input.dataset.originalPrice === undefined) {
+            input.dataset.originalPrice = input.value || '';
+        }
+    }
+    function markAllOriginalPrices() {
+        tbody.querySelectorAll('.price').forEach(markOriginalPrice);
+    }
+
+    // ===========================
+    // Recalc total & info unit
+    // ===========================
     function recalc() {
         let total = 0;
-        tbody.querySelectorAll('tr').forEach((tr, index) => {
+        tbody.querySelectorAll('tr').forEach(tr => {
             const qty   = parseFloat(tr.querySelector('.qty').value) || 0;
             const price = parseFloat(tr.querySelector('.price').value) || 0;
             const opt   = tr.querySelector('.product').selectedOptions[0];
-            
+
             tr.querySelector('.unit').textContent = opt && opt.value
                 ? (opt.dataset.unit || '') + (opt.dataset.limit !== '' ? ' · maks pesan ' + opt.dataset.limit : '')
                 : '';
-            
+
             tr.querySelector('.subtotal').textContent = fmt(qty * price);
             total += qty * price;
         });
@@ -203,91 +233,139 @@ document.addEventListener('DOMContentLoaded', function () {
 
     tbody.addEventListener('input', recalc);
 
-    // Saat produk diganti, otomatis isi harga awal
-    tbody.addEventListener('change', e => {
-        if (e.target.classList.contains('product')) {
-            const opt = e.target.selectedOptions[0];
-            const tr = e.target.closest('tr');
-            if (opt && opt.value) {
-                tr.querySelector('.price').value = opt.dataset.price;
-                previousPrices[tr.rowIndex] = opt.dataset.price; // Simpan harga awal
-            }
-            recalc();
+    // ===========================
+    // Ganti produk → isi harga default
+    // ===========================
+    tbody.addEventListener('change', function (e) {
+        if (!e.target.classList.contains('product')) return;
+        const opt = e.target.selectedOptions[0];
+        const tr  = e.target.closest('tr');
+        const priceInput = tr.querySelector('.price');
+
+        if (opt && opt.value) {
+            priceInput.value = opt.dataset.price || '';
+            // Harga produk baru = baseline baru (tidak butuh otorisasi)
+            priceInput.dataset.originalPrice = opt.dataset.price || '';
+        } else {
+            priceInput.value = '';
+            priceInput.dataset.originalPrice = '';
         }
+        recalc();
     });
 
-    // LOGIKA OTORISASI MANAJER
-    tbody.addEventListener('focusin', e => {
-        if (e.target.classList.contains('price')) {
-            currentEditingRow = e.target.closest('tr');
-            // Simpan harga lama
-            previousPrices[currentEditingRow.rowIndex] = e.target.value;
-        }
+    // ===========================
+    // Perubahan harga → butuh otorisasi
+    // ===========================
+    tbody.addEventListener('change', function (e) {
+        if (!e.target.classList.contains('price')) return;
+        if (isVerifying) return;
+
+        const input    = e.target;
+        const original = input.dataset.originalPrice ?? '';
+        const current  = input.value;
+
+        // Tidak ada perubahan nyata → skip
+        if (current === original) return;
+
+        // Simpan state
+        pendingInput = input;
+        pendingValue = current;
+
+        // Reset input ke original dulu
+        input.value = original;
+
+        // Reset form modal
+        document.getElementById('mgr_username').value = '';
+        document.getElementById('mgr_password').value = '';
+        authError.classList.add('d-none');
+        authError.textContent = '';
+
+        authModal.show();
+        setTimeout(() => document.getElementById('mgr_username').focus(), 200);
     });
 
-    tbody.addEventListener('change', e => {
-        if (e.target.classList.contains('price')) {
-            const tr = e.target.closest('tr');
-            const oldVal = previousPrices[tr.rowIndex];
-            const newVal = e.target.value;
+    // ===========================
+    // Verifikasi (TOMBOL type=button, aman)
+    // ===========================
+    document.getElementById('btnSubmitAuth').addEventListener('click', function () {
+        if (isVerifying) return;
 
-            // Jika harga diubah (berbeda dari yang lama)
-            if (oldVal !== newVal) {
-                // Munculkan modal
-                const modal = new bootstrap.Modal(document.getElementById('modalAuthManager'));
-                modal.show();
-            }
-        }
-    });
-
-    // Tombol Verifikasi di Modal
-    document.getElementById('btnSubmitAuth').addEventListener('click', function() {
-        const btn = this;
-        const user = document.getElementById('mgr_username').value;
+        const btn  = this;
+        const user = document.getElementById('mgr_username').value.trim();
         const pass = document.getElementById('mgr_password').value;
-        const err  = document.getElementById('auth_error');
 
+        if (!user || !pass) {
+            authError.textContent = 'Username dan password wajib diisi.';
+            authError.classList.remove('d-none');
+            return;
+        }
+
+        isVerifying = true;
         btn.disabled = true;
         btn.textContent = 'Memverifikasi...';
-        err.classList.add('d-none');
+        authError.classList.add('d-none');
 
-        // Kirim request ke backend
         fetch('<?= site_url("auth/verify-manager") ?>', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'X-Requested-With': 'XMLHttpRequest' },
-            body: new URLSearchParams({ username: user, password: pass, '<?= csrf_token() ?>': '<?= csrf_hash() ?>' })
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+                'X-Requested-With': 'XMLHttpRequest'
+            },
+            body: new URLSearchParams({
+                username: user,
+                password: pass,
+                '<?= csrf_token() ?>': '<?= csrf_hash() ?>'
+            })
         })
         .then(res => res.json())
         .then(res => {
             if (res.status === 'success') {
-                // Jika sukses, tutup modal dan bersihkan form
-                bootstrap.Modal.getInstance(document.getElementById('modalAuthManager')).hide();
-                document.getElementById('mgr_username').value = '';
-                document.getElementById('mgr_password').value = '';
-                recalc(); // Hitung ulang total
+                if (pendingInput && pendingValue !== null) {
+                    pendingInput.value = pendingValue;
+                    pendingInput.dataset.originalPrice = pendingValue;
+                }
+                authModal.hide();
+                recalc();
             } else {
-                err.textContent = res.message;
-                err.classList.remove('d-none');
-                // Jika gagal, kembalikan harga ke angka semula
-                if(currentEditingRow) currentEditingRow.querySelector('.price').value = previousPrices[currentEditingRow.rowIndex];
+                authError.textContent = res.message || 'Verifikasi gagal.';
+                authError.classList.remove('d-none');
             }
         })
         .catch(() => {
-            err.textContent = 'Terjadi kesalahan sistem.';
-            err.classList.remove('d-none');
+            authError.textContent = 'Terjadi kesalahan sistem.';
+            authError.classList.remove('d-none');
         })
         .finally(() => {
+            isVerifying = false;
             btn.disabled = false;
             btn.textContent = 'Verifikasi';
         });
     });
 
-    // Jika Batal, kembalikan harga lama
-    document.getElementById('btnCancelAuth').addEventListener('click', function() {
-        if(currentEditingRow) currentEditingRow.querySelector('.price').value = previousPrices[currentEditingRow.rowIndex];
+    // Enter di password = submit
+    document.getElementById('mgr_password').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            document.getElementById('btnSubmitAuth').click();
+        }
     });
 
-    tbody.addEventListener('click', e => {
+    // Saat modal ditutup (batal) → pastikan input kembali ke original
+    modalEl.addEventListener('hidden.bs.modal', function () {
+        if (pendingInput) {
+            if (pendingInput.dataset.originalPrice !== undefined) {
+                pendingInput.value = pendingInput.dataset.originalPrice;
+            }
+        }
+        pendingInput = null;
+        pendingValue = null;
+        recalc();
+    });
+
+    // ===========================
+    // Tambah / hapus baris
+    // ===========================
+    tbody.addEventListener('click', function (e) {
         const btn = e.target.closest('.btn-remove');
         if (btn && tbody.querySelectorAll('tr').length > 1) {
             btn.closest('tr').remove();
@@ -295,13 +373,28 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
-    document.getElementById('btnAddRow').addEventListener('click', () => {
-        tbody.appendChild(tpl.content.cloneNode(true));
+    document.getElementById('btnAddRow').addEventListener('click', function () {
+        const clone = tpl.content.cloneNode(true);
+        tbody.appendChild(clone);
+        markAllOriginalPrices();
         recalc();
     });
 
+    // ===========================
+    // Cegah submit jika ada modal terbuka
+    // ===========================
+    form.addEventListener('submit', function (e) {
+        if (modalEl.classList.contains('show') || isVerifying) {
+            e.preventDefault();
+            return false;
+        }
+    });
+
+    // ===========================
+    // Init
+    // ===========================
+    markAllOriginalPrices();
     recalc();
 });
 </script>
 <?= $this->endSection() ?>
-
